@@ -5464,7 +5464,8 @@ function wb4Answer(i){
 function wb4Next(ok,typed,delay){
   const w=currentWord; if(!w) return;
   wb4Ans++; if(!ok) wb4Wrong++; else if(typed) wb4Typed++; else wb4Chose++;
-  const st=wbMark(bookPlay,w,ok); if(ok && st.s===3) wb4New++;
+  const st0=wbSt(bookPlay,w), w0=wbWeakSt(st0), g0=!!st0 && st0.s>=3;
+  const st=wbMark(bookPlay,w,ok), w1=wbWeakSt(st); if(ok && st.s===3) wb4New++;
   wbRes.push(ok); let gift="";
   if(ok){   // TOEIC と同じく、1問正解ごとに届ける(一本勝負は倍々・薔薇の種も)
     const g=wbGift(typed); wbGot.sc+=g.sc; wbGot.min+=g.min;
@@ -5480,7 +5481,12 @@ function wb4Next(ok,typed,delay){
   const s=$("wordQ").querySelector(".wq-wait"); if(s) s.textContent="";
   const fb=document.createElement("div"); fb.className="tq-fb "+(ok?"ok":"ng"); fb.textContent=(ok?(typed?"打てた! 倍":"正解!"):"✕ はずれ")+(gift?" ・ "+gift:"");   // TOEIC と同じく、選んだ答えの下に
   const wm=document.createElement("div"); wm.className="tq-wmsg";
-  wm.innerHTML = ok && st.s===3 ? `<span class="good">🎉 3回続けて正解! この言葉を覚えた!</span>` : ok && st.s>3 ? "" : ok ? `<span class="run">${st.s>1?`${st.s}回連続で正解`:"正解"} ・ あと${3-st.s}回続けて正解すると覚えられます</span>` : `<span class="weak">📌 苦手に追加しました ・ 3回続けて正解すると覚えられます</span>`;
+  wm.innerHTML = ok && st.s===3 ? `<span class="good">🎉 3回続けて正解! この言葉を覚えた!</span>`   // TOEIC と同じ知らせ(苦手は、苦手がどうなったかを先に)
+    : ok && w0 && !w1 ? `<span class="over">💪 苦手を解消しました</span>`
+    : ok && w0 ? `<span class="run">正解 ・ あと${2-st.s}回続けて正解すると苦手を解消できます</span>`
+    : !ok && w0 ? `<span class="weak">苦手のまま ・ 2回続けて正解すると解消できます</span>`
+    : !ok ? `<span class="weak">📌 ${g0?"覚えていたけれど、":""}苦手に追加しました</span>`
+    : st.s>3 ? "" : `<span class="run">${st.s>1?`${st.s}回連続で正解`:"正解"} ・ あと${3-st.s}回続けて正解すると覚えられます</span>`;
   $("romaji").appendChild(fb); if(wm.innerHTML) $("romaji").appendChild(wm);
   wbWstShow(w);   // 左上は、答えたあとの状態に書きかえる(TOEIC と同じ)
   wb4Busy=true;
@@ -6893,6 +6899,7 @@ function wbMark(b,w,ok){
   m[k]=st; wbMemStore(); return st;
 }
 const wbGood = (b,w) => { const st=wbSt(b,w); return !!st && st.s>=3; };
+const wbWeakSt = st => !!st && st.w>0 && st.s<2;   // 苦手: まちがえたあと、まだ2回続けて正解していない(TOEIC と同じ)
 const wbQWords = b => b.words.filter(w=>w.q);
 const wbAnsTxt = w => [w.t, ...(w.a||[]).map(x=>x.t)].join("／");   // 別解もまとめて見せる(4択・一覧)
 const wbCan4 = b => !!b && new Set(wbQWords(b).map(w=>w.t)).size>=4;
@@ -6913,8 +6920,8 @@ function wbAnnAllMem(b){
   if(!b || !b.id) return; const dir=wbDir(b), c=wbMemCount(b,dir);
   if(c.all>0 && c.good===c.all) annAllMemOnce(`wb:${b.id}:${dir}`, `${wbAnnName(b)}${dir==="r"?"(逆向き)":""}の言葉を全部覚えました(${c.all}語)`);
 }
-const wbStTxt = (b,w) => { const st=wbSt(b,w); return !st ? "まだ" : st.s>=3 ? "✓ 覚えた" : st.s>0 ? `${st.s}回続けて正解` : "✕ 苦手"; };
-const wbStCls = (b,w) => { const st=wbSt(b,w); return !st ? "new" : st.s>=3 ? "good" : st.s>0 ? "learn" : "weak"; };
+const wbStTxt = (b,w) => { const st=wbSt(b,w); return !st ? "まだ" : st.s>=3 ? "✓ 覚えた" : wbWeakSt(st) ? "✕ 苦手" : `${st.s}回続けて正解`; };
+const wbStCls = (b,w) => { const st=wbSt(b,w); return !st ? "new" : st.s>=3 ? "good" : wbWeakSt(st) ? "weak" : "learn"; };
 /* 遊んでいるあいだ: 出題している言葉の覚えぐあい(TOEIC と同じく左上に色つきで) */
 function wbWstShow(w){
   const el=$("wbWst"); if(!el) return;
@@ -7078,7 +7085,7 @@ function wbView(i,keep){
   $("wbVSum").textContent = `${b.words.length}語`+(can0 ? ` ・ 4択で覚えた ${c.good}/${c.all}(4択の正解・まちがいと、タイピングで答えを見ずに打てたときを記録します。3回続けて正解で「覚えた」、4択でまちがえると数え直し)` : " ・ 問題のある言葉が4つ以上あると、4択で遊べて、覚えぐあいがここに出ます");
   const rv=wbDir(b)==="r", mw=w=>rv ? wbRevWord(w) : w;   // 逆向きのときは、逆向きの記録を見せる
   if(can0 && rv) $("wbVSum").textContent+=" ・ いまは「答え → 問題」の記録です";
-  const can=can0, cat=w=>{ const st=wbSt(b,mw(w)); return !st ? "new" : st.s>=3 ? "good" : st.s===0 ? "weak" : "learn"; };
+  const can=can0, cat=w=>{ const st=wbSt(b,mw(w)); return !st ? "new" : st.s>=3 ? "good" : wbWeakSt(st) ? "weak" : "learn"; };
   const cats=[["all","すべて"],["good","覚えた"],["learn","練習中"],["weak","苦手"],["new","まだ"]];
   const cnt=k=>k==="all" ? b.words.length : b.words.filter(w=>w.q && cat(w)===k).length;
   $("wbVTabs").innerHTML = can ? cats.map(([k,n])=>`<button class="${wbVCat===k?"on":""} ${k}" data-vc="${k}">${k==="good"?"✓ ":k==="weak"?"✕ ":""}${n} ${cnt(k)}</button>`).join("") : "";
@@ -7556,7 +7563,7 @@ function buildBookQueue(){
     pool=wbPW.map(w=>({...w}));
     if(bookPlay.hideGood && wbPlayMode!=="one"){ const left=pool.filter(w=>!wbGood(bookPlay,w)); if(left.length) pool=left; }   // 覚えた言葉は出さない(全部覚えていたら全部)
     if(wbPlayMode==="10"){   // 10語を選ぶ: TOEICの10語セットと同じく、苦手・まだの言葉ほど出やすく、覚えた言葉は出にくい
-      const wt=w=>{ const st=wbSt(bookPlay,w); return !st ? 3 : st.s>=3 ? .5 : st.s===0 ? 4 : 2; }, out=[];
+      const wt=w=>{ const st=wbSt(bookPlay,w); return !st ? 3 : st.s>=3 ? .5 : wbWeakSt(st) ? 4 : 2; }, out=[];
       while(out.length<10 && pool.length){ let r=Math.random()*pool.reduce((a,w)=>a+wt(w),0), i=0; for(; i<pool.length-1; i++){ r-=wt(pool[i]); if(r<0) break; } out.push(pool.splice(i,1)[0]); }
       pool=out;
     } else for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -20249,16 +20256,19 @@ const tqBestKey = (f,lv) => f+"-"+lv;          // 自己ベストも出題形式
 let tqStat={}, tqStatF={}, tqStatR={}, tqBest={}, tqSec=5;   // tqStatF: 穴埋め4択の記録、tqStatR: 逆4択の記録(4択の記録とは別)
 const TQ_KEY_F=TQ_KEY+"-fill", TQ_KEY_R=TQ_KEY+"-rev";
 const tqStore = fmt => fmt==="fill" ? tqStatF : fmt==="rev" ? tqStatR : tqStat;   // 4択・穴埋め4択・逆4択は、それぞれ別の記録
-const tqRevealMs = () => tqSec*1000;
+const tqRevealMs = () => tqSecNow()*1000;
 const tqLoad = () => {
   try{ tqStat=JSON.parse(localStorage.getItem(TQ_KEY)||"{}")||{}; }catch(e){ tqStat=tqStat||{}; }
   try{ tqStatF=JSON.parse(localStorage.getItem(TQ_KEY_F)||"{}")||{}; }catch(e){ tqStatF=tqStatF||{}; }
   try{ const r=localStorage.getItem(TQ_KEY_R); tqStatR = r!=null ? (JSON.parse(r)||{}) : JSON.parse(JSON.stringify(tqStat)); }catch(e){ tqStatR=tqStatR||{}; }   // 分ける前の記録(4択と逆4択が一緒)は、はじめは両方に引き継ぐ
   try{ tqBest=JSON.parse(localStorage.getItem(TQ_BEST_KEY)||"{}")||{}; }catch(e){ tqBest=tqBest||{}; }
   try{ const o=JSON.parse(localStorage.getItem(TQ_OPEN_KEY)||"[]"); tqOpenLv=Array.isArray(o)?o:[]; }catch(e){}
-  try{ const o=JSON.parse(localStorage.getItem(TQ_OPT_KEY)||"{}")||{}; if(o.sec>=TQ_SEC_MIN && o.sec<=TQ_SEC_MAX) tqSec=o.sec|0; tqHideGood=!!o.hide; if(TQ_WG.some(x=>x[0]===o.wg)) tqWeakG=o.wg; if(o.voice) tqVPick={ q:o.voice.q||"", a:o.voice.a||"" }; }catch(e){}
+  try{ const o=JSON.parse(localStorage.getItem(TQ_OPT_KEY)||"{}")||{}; if(o.sec>=TQ_SEC_MIN && o.sec<=TQ_SEC_MAX) tqSec=o.sec|0; if(o.secRev>=0 && o.secRev<=TQ_SEC_MAX) tqSecRev=o.secRev|0; tqHideGood=!!o.hide; if(TQ_WG.some(x=>x[0]===o.wg)) tqWeakG=o.wg; if(o.voice) tqVPick={ q:o.voice.q||"", a:o.voice.a||"" };
+    if(!tqSelLoaded){ tqSelLoaded=true; if(TQ_FMTS.some(x=>x[0]===o.fmt) && !(window.IS_MOBILE && o.fmt==="type")) tqFmt=o.fmt; if(TQ_KINDS.some(x=>x[0]===o.kind)) tqKind=o.kind; }   // 前に選んだ出題形式・遊び方(開いたはじめの1回だけ)
+  }catch(e){}
 };
-const tqSaveOpt = () => { try{ localStorage.setItem(TQ_OPT_KEY,JSON.stringify({sec:tqSec, hide:tqHideGood, wg:tqWeakG, voice:tqVPick})); }catch(e){} };
+let tqSelLoaded=false;
+const tqSaveOpt = () => { try{ localStorage.setItem(TQ_OPT_KEY,JSON.stringify({sec:tqSec, secRev:tqSecRev, hide:tqHideGood, wg:tqWeakG, voice:tqVPick, fmt:tqBaseFmt||tqFmt, kind:tqKind})); }catch(e){} };
 let tqVPick={ q:"", a:"" };   // リスニングで選んだ声の名前(空はおまかせ)
 let tqHideGood=false;   // 覚えた単語を出さない(出せる単語が覚えた単語だけになったら出す)
 /* 苦手は、レベルのまとまり(ランキングと同じ3つ)ごとに選べる */
@@ -20267,7 +20277,13 @@ let tqWeakG="all";
 const tqWgOk = w => tqWeakG==="all" || ((TQ_RANK_GROUPS.find(g=>g[0]===tqWeakG)||[0,0,[]])[2]).includes(w.lv);
 const tqWgName = () => (TQ_WG.find(x=>x[0]===tqWeakG)||TQ_WG[0])[1];
 let tqRevTyped=false, tqRevStage="", tqRevBuf="";   // 逆4択: 打てたか・打つ段階か4択の段階か・打った文字
-function tqSetSec(d){ const v=Math.max(TQ_SEC_MIN,Math.min(TQ_SEC_MAX,tqSec+d)); if(v===tqSec){ sndMiss(); return; } tqSec=v; tqSaveOpt(); tqMenu(); }
+/* 逆4択は「4択になるまで」の秒数を別に持つ(0秒 = 打たずにすぐ4択)。タイピングの「訳が出るまで」はランキングに載るので混ぜない */
+let tqSecRev=null;
+const tqSecNow = () => tqFmt==="rev" ? (tqSecRev ?? tqSec) : tqSec;
+function tqSetSec(d){
+  if(tqFmt==="rev"){ const v=Math.max(0,Math.min(TQ_SEC_MAX,tqSecNow()+d)); if(v===tqSecNow()){ sndMiss(); return; } tqSecRev=v; tqSaveOpt(); tqMenu(); return; }
+  const v=Math.max(TQ_SEC_MIN,Math.min(TQ_SEC_MAX,tqSec+d)); if(v===tqSec){ sndMiss(); return; } tqSec=v; tqSaveOpt(); tqMenu();
+}
 const tqSaveStat = () => { try{ localStorage.setItem(TQ_KEY,JSON.stringify(tqStat)); localStorage.setItem(TQ_KEY_F,JSON.stringify(tqStatF)); localStorage.setItem(TQ_KEY_R,JSON.stringify(tqStatR)); }catch(e){} };
 const tqSaveBest = () => { try{ localStorage.setItem(TQ_BEST_KEY,JSON.stringify(tqBest)); }catch(e){} };
 const tqSt = (en,fmt=tqFmt) => tqStore(fmt)[en] || {c:0,w:0,s:0};
@@ -20359,6 +20375,7 @@ function tqToGarden(){ clearTimeout(tqTimer); tqHush(); openGarden(); }
 function tqMenu(){
   if(tqBaseFmt){ tqFmt=tqBaseFmt; tqBaseFmt=null; }   // バラバラの途中でやめたとき
   clearTimeout(tqTimer); tqHush(); tqPhase="menu"; tqView("tqMenu"); tqFarm();
+  tqSaveOpt();   // 選んだ出題形式・遊び方を覚えておく(次に開いたときも同じ)
   $("tqFmts").innerHTML=TQ_FMTS.map(([k,nm,d])=>`<button class="btn tq-mode${k===tqFmt?" on":""}" data-f="${k}">${nm}<small>${d}</small></button>`).join("");
   $("tqKinds").innerHTML=TQ_KINDS.map(([k,nm,d])=>`<button class="btn tq-mode${k===tqKind?" on":""}" data-k="${k}">${tqFmt==="listen"?nm.replace("10語","10問"):nm}<small>${tqFmt==="listen"?d.replace("10語","10問").replace("単語","問題"):d}</small></button>`).join("");
   $("tqLevels").innerHTML=tqLevels().map(([k,nm],i)=>{
@@ -20380,8 +20397,8 @@ function tqMenu(){
   $("tqOptRow").innerHTML = tqFmt==="listen" ? tqVoiceRow() :
     `<button class="btn${tqHideGood?" on":""}" id="tqHideBtn">覚えた単語を出さない: <b>${tqHideGood?"オン":"オフ"}</b> <span class="kbdh">H</span></button>`
     +` <span class="tq-wg">苦手のまとまり <span class="kbdh">W</span> ${TQ_WG.map(([k,nm])=>`<button class="btn${k===tqWeakG?" on":""}" data-wg="${k}">${nm}</button>`).join("")}</span>`;
-  $("tqSecV").textContent=tqSec;
-  $("tqSecL").textContent = tqFmt==="rev" ? "4択になるまで" : "訳が出るまで";
+  $("tqSecV").textContent=tqSecNow();
+  $("tqSecL").textContent = tqFmt==="rev" ? (tqSecNow()===0 ? "4択になるまで(0秒: 打たずにすぐ4択)" : "4択になるまで") : "訳が出るまで";
   $("tqNote").textContent =
     tqFmt==="type" && window.IS_MOBILE ? "入力はパソコンで遊べます。スマホでは4択か穴埋め4択を選んでください"
     : tqKind==="one" ? `選んだレベルの単語を全部正解でクリア(1問でも間違えたら終わり${tqFmt!=="type"?`・1問${TQ_LIMIT[tqFmt]}秒まで`:""})。正解ごとにキーと農園の時間と薔薇の種が届きます。キーと薔薇の種は${TQ_UP_N}問ごとに、時間は${TQ_UP_MIN}問ごとに倍(${TQ_UP_MAX}問まで)`+(tqFmt==="fill"?"(穴埋め4択はさらに倍)":tqFmt==="listen"?"(リスニングはさらに倍)":"")
@@ -20494,13 +20511,13 @@ function tqNext(){
     tqRevTyped=false; tqRevBuf=""; $("tqTyped").innerHTML="";
     $("tqWord").innerHTML=`<span class="tq-revja">${tqEsc(w.means.slice(0,2).map(m=>m.j).join("、"))}</span>`;
     $("tqMean").className="tq-mean"; $("tqMean").textContent="";
-    if(window.IS_MOBILE){ tqRevChoice(); return; }
+    if(window.IS_MOBILE || tqSecNow()===0){ tqRevChoice(); return; }   // スマホと0秒は、打たずにすぐ4択
     tqRevStage="type"; $("tqOpts").innerHTML=`<button class="btn tq-opt tq-idk tq-rev4" data-rev="1"><span class="no">Enter</span><span>思い出せない → すぐ4択にする</span></button>`; $("tqBarW").style.display="";
     const bar=$("tqBar"); bar.style.transition="none"; bar.style.transform="scaleX(1)"; void bar.offsetWidth;
     bar.style.transition=`transform ${tqRevealMs()}ms linear`; bar.style.transform="scaleX(0)";
     tqTimer=setTimeout(tqRevChoice,tqRevealMs());
     tqRevRender();
-    $("tqHint").textContent=`英単語を打つ ・ 打てたら倍 ・ ${tqSec}秒たつか Enter で4択 ・ Esc やめる`;
+    $("tqHint").textContent=`英単語を打つ ・ 打てたら倍 ・ ${tqSecNow()}秒たつか Enter で4択 ・ Esc やめる`;
     return;
   }
   if(tqFmt==="type"){
