@@ -20256,9 +20256,12 @@ const tqLoad = () => {
   try{ const r=localStorage.getItem(TQ_KEY_R); tqStatR = r!=null ? (JSON.parse(r)||{}) : JSON.parse(JSON.stringify(tqStat)); }catch(e){ tqStatR=tqStatR||{}; }   // 分ける前の記録(4択と逆4択が一緒)は、はじめは両方に引き継ぐ
   try{ tqBest=JSON.parse(localStorage.getItem(TQ_BEST_KEY)||"{}")||{}; }catch(e){ tqBest=tqBest||{}; }
   try{ const o=JSON.parse(localStorage.getItem(TQ_OPEN_KEY)||"[]"); tqOpenLv=Array.isArray(o)?o:[]; }catch(e){}
-  try{ const o=JSON.parse(localStorage.getItem(TQ_OPT_KEY)||"{}")||{}; if(o.sec>=TQ_SEC_MIN && o.sec<=TQ_SEC_MAX) tqSec=o.sec|0; tqHideGood=!!o.hide; if(TQ_WG.some(x=>x[0]===o.wg)) tqWeakG=o.wg; if(o.voice) tqVPick={ q:o.voice.q||"", a:o.voice.a||"" }; }catch(e){}
+  try{ const o=JSON.parse(localStorage.getItem(TQ_OPT_KEY)||"{}")||{}; if(o.sec>=TQ_SEC_MIN && o.sec<=TQ_SEC_MAX) tqSec=o.sec|0; tqHideGood=!!o.hide; if(TQ_WG.some(x=>x[0]===o.wg)) tqWeakG=o.wg; if(o.voice) tqVPick={ q:o.voice.q||"", a:o.voice.a||"" };
+    if(!tqSelLoaded){ tqSelLoaded=true; if(TQ_FMTS.some(x=>x[0]===o.fmt) && !(window.IS_MOBILE && o.fmt==="type")) tqFmt=o.fmt; if(TQ_KINDS.some(x=>x[0]===o.kind)) tqKind=o.kind; }   // 前に選んだ出題形式・遊び方(開いたはじめの1回だけ)
+  }catch(e){}
 };
-const tqSaveOpt = () => { try{ localStorage.setItem(TQ_OPT_KEY,JSON.stringify({sec:tqSec, hide:tqHideGood, wg:tqWeakG, voice:tqVPick})); }catch(e){} };
+let tqSelLoaded=false;
+const tqSaveOpt = () => { try{ localStorage.setItem(TQ_OPT_KEY,JSON.stringify({sec:tqSec, hide:tqHideGood, wg:tqWeakG, voice:tqVPick, fmt:tqBaseFmt||tqFmt, kind:tqKind})); }catch(e){} };
 let tqVPick={ q:"", a:"" };   // リスニングで選んだ声の名前(空はおまかせ)
 let tqHideGood=false;   // 覚えた単語を出さない(出せる単語が覚えた単語だけになったら出す)
 /* 苦手は、レベルのまとまり(ランキングと同じ3つ)ごとに選べる */
@@ -20359,6 +20362,7 @@ function tqToGarden(){ clearTimeout(tqTimer); tqHush(); openGarden(); }
 function tqMenu(){
   if(tqBaseFmt){ tqFmt=tqBaseFmt; tqBaseFmt=null; }   // バラバラの途中でやめたとき
   clearTimeout(tqTimer); tqHush(); tqPhase="menu"; tqView("tqMenu"); tqFarm();
+  tqSaveOpt();   // 選んだ出題形式・遊び方を覚えておく(次に開いたときも同じ)
   $("tqFmts").innerHTML=TQ_FMTS.map(([k,nm,d])=>`<button class="btn tq-mode${k===tqFmt?" on":""}" data-f="${k}">${nm}<small>${d}</small></button>`).join("");
   $("tqKinds").innerHTML=TQ_KINDS.map(([k,nm,d])=>`<button class="btn tq-mode${k===tqKind?" on":""}" data-k="${k}">${tqFmt==="listen"?nm.replace("10語","10問"):nm}<small>${tqFmt==="listen"?d.replace("10語","10問").replace("単語","問題"):d}</small></button>`).join("");
   $("tqLevels").innerHTML=tqLevels().map(([k,nm],i)=>{
