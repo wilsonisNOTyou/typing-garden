@@ -3902,7 +3902,7 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
       <p class="wb-share-note" id="wbShareNote" hidden></p>
       <div id="wbList" class="wb-list"></div>
       <p class="reg-status m-only">スマホでは、問題のある言葉が4つ以上ある単語帳を4択で遊べます(作成・編集・共有もできます)。タイピングはパソコンで遊べます</p>
-      <p class="keynav"><b>← → ↑ ↓</b> 本を選ぶ ・ <b>Enter</b> プレイ ・ <b>E</b> 編集 ・ <b>M</b> 遊び方(全部・10語) ・ <b>F</b> タイピング / 4択 ・ <b>D</b> 向き ・ <b>H</b> 覚えた言葉を出さない ・ <b>V</b> 単語リスト ・ <b>S</b> 共有 ・ <b>I</b> コードで取り込む ・ <b>Delete</b> 削除 ・ <b>1〜9</b> その単語帳をプレイ ・ <b>− +</b> 答えが出るまでの秒数 ・ <b>N</b> 新しい単語帳 ・ <b>Esc</b> タイトルへ</p>
+      <p class="keynav"><b>← → ↑ ↓</b> 本を選ぶ ・ <b>Enter</b> プレイ ・ <b>E</b> 編集 ・ <b>M</b> 遊び方(全部・10語・苦手など) ・ <b>F</b> タイピング / 4択 ・ <b>D</b> 向き ・ <b>H</b> 覚えた言葉を出さない ・ <b>V</b> 単語リスト ・ <b>S</b> 共有 ・ <b>I</b> コードで取り込む ・ <b>Delete</b> 削除 ・ <b>1〜9</b> その単語帳をプレイ ・ <b>− +</b> 答えが出るまでの秒数 ・ <b>N</b> 新しい単語帳 ・ <b>Esc</b> タイトルへ</p>
       <div class="btn-row">
         <button class="btn primary" id="wbNew">新しい単語帳を作る (N)</button>
         <button class="btn" id="wbImport">コードで取り込む (I)</button>
@@ -3941,7 +3941,7 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
       <label class="wb-lbl">遊び方の初期設定(一覧でも変えられ、変えたものが残ります)</label>
       <div class="wb-def">
         <label>出し方<select id="wbDefStyle"><option value="type">タイピング</option><option value="4">4択</option></select></label>
-        <label>出す数<select id="wbDefMode"><option value="all">全部</option><option value="10">10語</option><option value="one">ノーミス勝負(4択)</option></select></label>
+        <label>出す数<select id="wbDefMode"><option value="all">全部</option><option value="10">10語</option><option value="weak">苦手(10語まで)</option><option value="one">ノーミス勝負(4択)</option></select></label>
         <label>答えが出るまで(タイピング)<input id="wbDefSec" type="number" min="0" max="30" step="1">秒</label>
       </div>
       <p class="wb-hint">4択は、問題のある言葉が4つ以上(答えがちがうもの)あるときに遊べます。打たずに、すぐ4つの答えから選びます。英単語の意味のように、答えを1つに決めて打ちにくい単語帳や、打てない文字がある外国語の単語帳は「4択」にしておくのがおすすめです。共有するときも、この設定が一緒に届きます</p>
@@ -5448,20 +5448,20 @@ function wb4Open(){
   const mine=new Set([w.t, w.t2, ...(w.a||[]).map(x=>x.t)].filter(Boolean));
   const others=wb4Others(w, mine, mix);
   wb4Ch={ ch:mix([{ t:wbAnsTxt(w), ok:true }, ...others.map(t=>({ t, ok:false }))]) };
-  const s=$("wordQ").querySelector(".wq-wait"); if(s) s.textContent = window.IS_MOBILE ? "答えを選んでください" : "1〜4 で答えを選ぶ";
+  const s=$("wordQ").querySelector(".wq-wait"); if(s) s.textContent = window.IS_MOBILE ? "答えを選んでください" : "1〜4 で答えを選ぶ ・ 5 分からない";
   $("wordPanel").classList.add("quiz","wb4");
-  $("romaji").innerHTML=`<div class="tq-opts wb4opts">${wb4Ch.ch.map((c,i)=>`<button type="button" tabindex="-1" class="btn tq-opt bq${/^[\x20-\x7e\u00c0-\u024f]+$/.test(c.t)?" en":""}" data-i="${i}"><span class="no">${i+1}</span><span>${escH(c.t)}</span></button>`).join("")}</div>`;   // TOEIC と同じ 2×2 の大きなボタン
+  $("romaji").innerHTML=`<div class="tq-opts wb4opts">${wb4Ch.ch.map((c,i)=>`<button type="button" tabindex="-1" class="btn tq-opt bq${/^[\x20-\x7e\u00c0-\u024f]+$/.test(c.t)?" en":""}" data-i="${i}"><span class="no">${i+1}</span><span>${escH(c.t)}</span></button>`).join("")}<button type="button" tabindex="-1" class="btn tq-opt tq-idk bq" data-i="-1"><span class="no">5</span><span>分からない</span></button></div>`;   // TOEIC と同じく、当てずっぽうで正解にしたくないとき   // TOEIC と同じ 2×2 の大きなボタン
 }
 function wb4Answer(i){
-  const q=wb4Ch; if(!q || q.wait || !q.ch[i]) return;
+  const q=wb4Ch, idk=i===-1; if(!q || q.wait || (!idk && !q.ch[i])) return;   // -1: 分からない(まちがえと同じに数える)
   q.wait=true;
-  const ok=q.ch[i].ok;
-  $("romaji").querySelectorAll(".bq").forEach((b,j)=>b.classList.add(q.ch[j].ok?"ok":j===i?"ng":"x"));
+  const ok=!idk && q.ch[i].ok;
+  $("romaji").querySelectorAll(".bq").forEach(b=>{ const j=+b.dataset.i; b.classList.add(j<0 ? (idk?"ng":"x") : q.ch[j].ok?"ok":j===i?"ng":"x"); });
   if(ok) sndDone(); else { sndMiss(); miss++; $("miss").textContent=miss; }
-  wb4Next(ok,false, ok?900:3500);   // TOEIC と同じ(不正解は、答えを確かめられるように長め)
+  wb4Next(ok,false, ok?900:3500, idk);   // TOEIC と同じ(不正解は、答えを確かめられるように長め)
 }
 /* 1問終わり: 記録して、答えを見せてから次へ */
-function wb4Next(ok,typed,delay){
+function wb4Next(ok,typed,delay,idk){
   const w=currentWord; if(!w) return;
   wb4Ans++; if(!ok) wb4Wrong++; else if(typed) wb4Typed++; else wb4Chose++;
   const st0=wbSt(bookPlay,w), w0=wbWeakSt(st0), g0=!!st0 && st0.s>=3;
@@ -5479,7 +5479,7 @@ function wb4Next(ok,typed,delay){
   const remain=Math.max(taGoal-wb4Ans,0);
   $("score").textContent=remain; $("timefill").style.width=(wb4Ans/taGoal*100)+"%";
   const s=$("wordQ").querySelector(".wq-wait"); if(s) s.textContent="";
-  const fb=document.createElement("div"); fb.className="tq-fb "+(ok?"ok":"ng"); fb.textContent=(ok?(typed?"打てた! 倍":"正解!"):"✕ はずれ")+(gift?" ・ "+gift:"");   // TOEIC と同じく、選んだ答えの下に
+  const fb=document.createElement("div"); fb.className="tq-fb "+(ok?"ok":"ng"); fb.textContent=(ok?(typed?"打てた! 倍":"正解!"):idk?"？ 分からない":"✕ はずれ")+(gift?" ・ "+gift:"");   // TOEIC と同じく、選んだ答えの下に
   const wm=document.createElement("div"); wm.className="tq-wmsg";
   wm.innerHTML = ok && st.s===3 ? `<span class="good">🎉 3回続けて正解! この言葉を覚えた!</span>`   // TOEIC と同じ知らせ(苦手は、苦手がどうなったかを先に)
     : ok && w0 && !w1 ? `<span class="over">💪 苦手を解消しました</span>`
@@ -5961,7 +5961,7 @@ document.addEventListener("keydown",e=>{
   const key=e.key;
   if(diff==="book" && wb4){   // 単語帳の4択: 打たずに、1〜4 で答える
     if(wb4Busy) return;
-    if(wb4Ch){ if(/^[1-4]$/.test(key)){ e.preventDefault(); wb4Answer(+key-1); } return; }
+    if(wb4Ch){ if(/^[1-5]$/.test(key)){ e.preventDefault(); wb4Answer(key==="5" ? -1 : +key-1); } return; }
     if(key==="Enter"){ e.preventDefault(); wb4Open(); return; }
   }
   if(diff==="book" && !wb4 && key==="Enter"){ e.preventDefault(); wbPeek(); return; }   // 単語帳: Enter で待たずに答えを見る
@@ -6949,8 +6949,10 @@ function wbPreStore(){
 }
 const wbAll = () => wbBooks.concat(WB_PRESETS);   // 一覧の並び: 自分の単語帳 → おためし単語帳
 /* 遊び方: 全部(自分の単語帳だけ)/ 10語。ベストは遊び方ごと */
-const WB_MODES = { all:"全部", 10:"10語", one:"ノーミス勝負" };
-const wbModes = b => (b.pre ? ["10","all"] : ["all","10"]).concat(wbStyle(b)==="4" ? ["one"] : []);   // 一本勝負は4択のときだけ(1問まちがえたら終わり)
+const WB_MODES = { all:"全部", 10:"10語", weak:"苦手", one:"ノーミス勝負" };
+const wbModes = b => (b.pre ? ["10","all"] : ["all","10"]).concat(wbCan4(b) ? ["weak"] : [], wbStyle(b)==="4" ? ["one"] : []);   // 苦手: TOEIC と同じく、苦手な言葉から10語(覚えぐあいは4択で記録するので、4択で遊べる単語帳だけ)   // 一本勝負は4択のときだけ(1問まちがえたら終わり)
+const wbWeakWords = (b,ws) => ws.filter(w=>wbWeakSt(wbSt(b,w)));
+const wbWeakN = b => wbWeakWords(b, wbDir(b)==="r" ? wbQWords(b).map(wbRevWord) : wbQWords(b)).length;
 const wbOneKey = b => "one"+(wbDir(b)==="r"?"r":"");   // 一本勝負のベスト(連続正解の数)は向きごとに
 const wbMode = b => wbModes(b).includes(String(b.mode)) ? String(b.mode) : wbModes(b)[0];
 const wbBests = b => { if(!b.bests || typeof b.bests!=="object") b.bests={}; if(b.best!=null && b.bests.all==null){ b.bests.all=b.best; } return b.bests; };   // 前の「ベスト」は「全部」のベストにする
@@ -7127,7 +7129,7 @@ function renderBooks(){
       ${cnt?`<div class="wb-dprog"><span>覚えた ${cnt.good}/${cnt.all}</span><i><b style="width:${cnt.all?Math.round(cnt.good/cnt.all*100):0}%"></b></i></div>`:""}
       <div class="wb-dopts">
         ${wbCan4(b)&&!window.IS_MOBILE?`<span class="wb-mode">${[["type","タイピング"],["4","4択"]].map(([v,n])=>`<button class="${wbStyle(b)===v?"on":""}" data-style="${v}" title="${v==="4"?"打たずに、4つの答えから選ぶ":"答えを打つ"}">${n}</button>`).join("")}<span class="kbdh">F</span></span>`:""}
-        ${wbModes(b).length>1?`<span class="wb-mode">${wbModes(b).map(m=>`<button class="${m===wbMode(b)?"on":""}" data-mode="${m}">${WB_MODES[m]}</button>`).join("")}<span class="kbdh">M</span></span>`:""}
+        ${wbModes(b).length>1?`<span class="wb-mode">${wbModes(b).map(m=>`<button class="${m===wbMode(b)?"on":""}" data-mode="${m}">${WB_MODES[m]}${m==="weak"?` ${wbWeakN(b)}`:""}</button>`).join("")}<span class="kbdh">M</span></span>`:""}
         ${wbHasQ(b)?`<span class="wb-mode">${[["f","問題 → 答え"],["r","答え → 問題"]].map(([v,n])=>`<button class="${wbDir(b)===v?"on":""}" data-dir="${v}">${n}</button>`).join("")}<span class="kbdh">D</span></span>`:""}
         ${wbCan4(b)?`<span class="wb-mode"><button class="${b.hideGood?"on":""}" data-hidegood="1">覚えた言葉を出さない</button><span class="kbdh">H</span></span>`:""}
         ${wbHasQ(b)&&!window.IS_MOBILE&&!wb4o(b)?`<span class="wb-sec">答えが出るまで<button data-sd="-1" aria-label="1秒短く">−</button><b>${wbSec(b)}</b>秒<button data-sd="1" aria-label="1秒長く">+</button><span class="kbdh">− +</span></span>`:""}
@@ -7157,6 +7159,7 @@ function playBook(i){
   bookPlay=b; wb4=wbStyle(b)==="4"; wbShareMsg("");   // 中断のお知らせなどは、遊び始めたら消す
   if(!wbPlayWords(b,wb4).length && wbCan4(b)) wb4=true;   // 逆向きで打てる言葉がないときは、4択で遊ぶ
   if(!wbPlayWords(b,wb4).length){ uiTell("逆向きのタイピングで打てる言葉がありません。問題のよみがなを入れるか、4択で遊んでください"); return; }
+  if(wbMode(b)==="weak" && !wbWeakWords(b,wbPlayWords(b,wb4)).length){ uiTell("苦手な言葉は、まだありません。4択でまちがえた言葉が、2回続けて正解するまで苦手に入ります"); return; }
   startGame("book");
 }
 /* 問題のある単語帳: 答えとよみがなが出るまでの秒数(単語帳ごと) */
@@ -7210,7 +7213,8 @@ function editBook(i){
   wbEdit.orig=JSON.stringify({ name:wbEdit.name, words:wbEdit.words });
   wbWordCur=-1;
   $("wbListView").style.display="none"; $("wbEditor").style.display="";
-  $("wbDefStyle").value = b ? (b.style==="4"||b.style==="4o" ? "4" : "type") : WB_AI_KINDS[wbAiKind].st;   // 新しい単語帳は、AIに頼む形に合わせる $("wbDefMode").value = b && (String(b.mode)==="10"||String(b.mode)==="one") ? String(b.mode) : "all"; $("wbDefSec").value = b ? wbSec(b) : WB_SEC_DEF;
+  $("wbDefStyle").value = b ? (b.style==="4"||b.style==="4o" ? "4" : "type") : WB_AI_KINDS[wbAiKind].st;   // 新しい単語帳は、AIに頼む形に合わせる
+  $("wbDefMode").value = b && ["10","weak","one"].includes(String(b.mode)) ? String(b.mode) : "all"; $("wbDefSec").value = b && typeof b.sec==="number" ? b.sec : WB_SEC_DEF;   // 4択の本でも、タイピングのときの秒数をそのまま見せる
   wbEditIdx=-1; $("wbAdd").textContent="追加 (Enter)";
   $("wbTtl").value=wbEdit.name; $("wbQ").value=""; $("wbQK").value=""; $("wbT").value=""; $("wbK").value=""; $("wbBulk").value="";
   $("wbNote").textContent=""; $("wbBulkNote").hidden=true; $("wbAddNote").hidden=true; $("wbAiCopyNote").textContent="";
@@ -7437,7 +7441,7 @@ function wbSaveBook(){
   const name=$("wbTtl").value.trim();
   if(!name){ $("wbNote").textContent="単語帳のタイトルを入れてください"; $("wbTtl").focus(); return; }
   if(!wbEdit.words.length){ $("wbNote").textContent="言葉を1つ以上入れてください"; $("wbT").focus(); return; }
-  const def={ style:$("wbDefStyle").value==="4"?"4":"type", mode:["10","one"].includes($("wbDefMode").value)?$("wbDefMode").value:"all", sec:(v=>Number.isFinite(v)?Math.max(WB_SEC_MIN,Math.min(WB_SEC_MAX,Math.round(v))):WB_SEC_DEF)($("wbDefSec").value===""?NaN:+$("wbDefSec").value) };   // 遊び方の初期設定
+  const def={ style:$("wbDefStyle").value==="4"?"4":"type", mode:["10","weak","one"].includes($("wbDefMode").value)?$("wbDefMode").value:"all", sec:(v=>Number.isFinite(v)?Math.max(WB_SEC_MIN,Math.min(WB_SEC_MAX,Math.round(v))):WB_SEC_DEF)($("wbDefSec").value===""?NaN:+$("wbDefSec").value) };   // 遊び方の初期設定
   if(wbEdit.i>=0){
     const b=wbBooks[wbEdit.i];
     wbMemCarry(b, b.words, wbEdit.words);
@@ -7562,7 +7566,11 @@ function buildBookQueue(){
   else{
     pool=wbPW.map(w=>({...w}));
     if(bookPlay.hideGood && wbPlayMode!=="one"){ const left=pool.filter(w=>!wbGood(bookPlay,w)); if(left.length) pool=left; }   // 覚えた言葉は出さない(全部覚えていたら全部)
-    if(wbPlayMode==="10"){   // 10語を選ぶ: TOEICの10語セットと同じく、苦手・まだの言葉ほど出やすく、覚えた言葉は出にくい
+    if(wbPlayMode==="weak"){   // 苦手: 苦手な言葉から10語(TOEIC の「苦手」と同じ)
+      pool=wbWeakWords(bookPlay,pool);
+      for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+      pool=pool.slice(0,10);
+    }else if(wbPlayMode==="10"){   // 10語を選ぶ: TOEICの10語セットと同じく、苦手・まだの言葉ほど出やすく、覚えた言葉は出にくい
       const wt=w=>{ const st=wbSt(bookPlay,w); return !st ? 3 : st.s>=3 ? .5 : wbWeakSt(st) ? 4 : 2; }, out=[];
       while(out.length<10 && pool.length){ let r=Math.random()*pool.reduce((a,w)=>a+wt(w),0), i=0; for(; i<pool.length-1; i++){ r-=wt(pool[i]); if(r<0) break; } out.push(pool.splice(i,1)[0]); }
       pool=out;
@@ -7700,7 +7708,7 @@ function endBookGame(){
   wbLoad();
   const b=(bookPlay.pre?WB_PRESETS:wbBooks).find(x=>x.id===bookPlay.id);
   const bs=b ? wbBests(b) : {};
-  const fair = wbDir(bookPlay)==="f" && !bookPlay.hideGood;   // 逆向き・覚えた言葉を出さないときは、ベストに数えない
+  const fair = wbDir(bookPlay)==="f" && !bookPlay.hideGood && m!=="weak";   // 苦手は毎回ちがう言葉なので、ベストに数えない   // 逆向き・覚えた言葉を出さないときは、ベストに数えない
   const isNew = fair && !!b && (bs[m]==null || time<bs[m]);
   const had = !!b && bs[m]!=null;
   if(isNew){ bs[m]=time; delete b.best; if(b.pre) wbPreStore(); else wbStore(); bookPlay=b; }
