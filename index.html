@@ -7836,6 +7836,12 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-04", t:"お知らせを農園の画面に出すか選べるようになりました", items:[
+    "農園の左上の🔔(これまでのお知らせ)で、お知らせの種類ごとに農園の画面に出すかを選べるようになりました",
+    "選べるのは「村人の収穫」「村人の収穫(変異・超変異)」「届いた分・進んだ分」「今日だけお店に並ぶ種」の4つです",
+    "外した種類は画面に出さず、音も鳴らさずに、お知らせの一覧にだけ入ります。あとから🔔でまとめて読めます",
+    "演出ありのときの村人の収穫の音を、演出なしと同じ控えめな音にしました",
+  ]},
   { d:"2026-12-03", t:"12月限定イベント「クリスマス」", items:[
     "12月のあいだ、日替わりのご褒美が1つ増えます。スコアアタックかタイムアタックのどれかに「クリスマスツリーの苗木」が付きます(1日3本まで。大木が解放されてから)",
     "苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになります",
@@ -12363,7 +12369,7 @@ const toastImp=(text,kind)=>/warn|mut|sup/.test(kind) || /手に入れました|
 const toastWarn=kind=>/warn/.test(kind) && !/mut|sup/.test(kind);
 const IMP_MAX=2;
 /* お知らせの種類ごとに、農園の画面に出すかを選べる(出さないものは、お知らせの一覧にだけ入れ、音も鳴らさない) */
-const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の収穫(変異・超変異)"],["make","🧑‍🍳 村人の作り置き(工房・料理番)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC など)"],["day","📅 今日だけお店に並ぶ種"]];
+const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の収穫(変異・超変異)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC など)"],["day","📅 今日だけお店に並ぶ種"]];
 const toastOff = c => !!(S.toastOff && S.toastOff[c]);
 function toastC(cat,text,kind="",ms=2600,html=false){ if(toastOff(cat)){ toastLogOnly(text,kind,html); return false; } toast(text,kind,ms,html); return true; }
 let toastWait=[], toastLog=[], toastUnread=0;   // 順番待ち / これまでのお知らせ(新しい順・60件まで。記録には残さない) / まだ一覧で見ていない大事なお知らせの数
@@ -15223,7 +15229,7 @@ function yzAutoMakeTick(){
     }
     if(k) made.push(`${ico(FOOD[out])} ${esc(FOOD[out].name)}×${fmtNum(k)}`);
   }
-  if(made.length){ toastC("make",`${ico(YZ_NEWK.kobo)} 村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); }
+  if(made.length){ toast(`${ico(YZ_NEWK.kobo)} 村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); }
 }
 /* 小判の雨(千両箱ガチャの演出) */
 function yzCoinRain(n){
@@ -17152,7 +17158,7 @@ function autoCookTick(){
     }
     if(k) made.push(`${dishIco(d,a.g)} ${esc(dishName(d,a.g))}×${fmtNum(k)}`);
   }
-  if(made.length){ toastC("make",`🧑‍🍳 料理番の村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); if(modal==="cook") renderCook(); }
+  if(made.length){ toast(`🧑‍🍳 料理番の村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); if(modal==="cook") renderCook(); }
 }
 /* 時間を進める(β): 水の有無にかかわらず、すべての畑の作物と村人の区画を進める */
 function advanceAll(ms,wetOnly){   // wetOnly: 水が効いている区画だけ進める(時間を進める料理)
