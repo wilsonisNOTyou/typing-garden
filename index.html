@@ -7759,7 +7759,7 @@ const NEWS=[
     "12月のあいだ、お店に「クリスマスケーキ」のレシピが並びます。材料はプレゼントの箱・小麦・卵・さとうきび・いちご・生クリームです",
     "クリスマスケーキを食べると「サンタの気分」になります。そのあいだに農園の寄り合いへ投げた料理はプレゼントになり、受け取った人の効果の時間が半分になりません",
     "変異・超変異のクリスマスケーキなら、投げた自分にも同じ料理の効果が、もらった料理の枠でかかります",
-    "期間限定の品は、手に入れると図鑑と料理図鑑に「イベント」の印付きで載ります。図鑑や実績の数には入りません",
+    "期間限定の品は、手に入れると図鑑と料理図鑑に「イベント」の印付きで載ります。図鑑と料理図鑑の数には入り、実績の数には入りません",
   ]},
   { d:"2026-11-29", t:"TOEIC 英単語", items:[
     "選んだ出題形式と遊び方を覚えておき、次に開いたときも同じものが選ばれているようにしました",
@@ -17110,8 +17110,8 @@ function buyRecipe(id){
 
 /* ---- 料理図鑑(Space の2番目) ---- */
 let dbookCur=0, dbookTier=0;
-const dishesN = () => DISHES.filter(d=>!d.ev).length;   // 料理図鑑・実績で数える料理(期間限定は数えない)
-const dishBookGot = () => DISHES.reduce((a,d)=>a+(d.ev?0:1)*[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
+const dishesN = (ev=true) => DISHES.filter(d=>ev || !d.ev).length;   // 数える料理(実績では期間限定を数えない)
+const dishBookGot = (ev=true) => DISHES.reduce((a,d)=>a+(d.ev && !ev?0:1)*[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
 const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).length>0;
 /* ---- 図鑑の検索: 名前の一部で絞り込む ----
    ひらがな・カタカナ、全角・半角、大文字・小文字は区別しない。まだ見つけていない名前(変異・超変異・上位種も)では見つからない */
@@ -17498,10 +17498,10 @@ const LORE_Q3 = {
 };
 const loreOf = (c,t) => t===0 ? c.lore : t===5 ? SUPER[c.id].lore : (t===3 ? MUTANT[c.id].lore : (t===4 ? LORE_Q3[c.id] : LORE_Q[c.id][t-1]));
 /* 図鑑の埋まり具合: got 埋まった項目 / all 全項目(作物×品質・変異・貴重品) */
-function bookProgress(){
+function bookProgress(ev=true){   // ev: 期間限定の品も数えるか(図鑑の表示・番付は数える。実績は数えない)
   let got=0, all=0;
   for(const c of BOOK_ALL){
-    if(c.ev) continue;   // 期間限定の品は数えない
+    if(c.ev && !ev) continue;
     if(c.rosebook){ for(const t of [0,3,5]){ all++; if(ROSE_ALL.some(r=>roseSeen(r.id,t))) got++; }   /* 薔薇は ふつう・変異・超変異 の3項目(どの色でもよい) */ continue; }
     if(c.bigtree){ for(const q of [0,3,5]){ all++; if(btBookQ(c.id,q)) got++; } continue; }   // 大木は ふつう・変異・超変異 の3項目
     if(c.food){ for(const f of [c, upOf(c.id)]){ if(!f) continue; all++; if(bookSeen(f)) got++; } continue; }
@@ -17727,15 +17727,15 @@ const GOALS = [
   { cat:"ガチャ", ser:"r", id:"rHR",   ic:"💎", nm:"ひと味ちがう",     ds:"ガチャでHRの種を引く",        need:1, now:()=>gotRarity("HR"),  rw:3000 },
   { cat:"ガチャ", ser:"r", id:"rUR",   ic:"💎", nm:"ウルトラレア",     ds:"ガチャでURの種を引く",        need:1, now:()=>gotRarity("UR"),  rw:10000 },
   { cat:"ガチャ", ser:"r", id:"rGSR",  ic:"👑", nm:"黄金の引き",       ds:"ガチャでGSRの種を引く",       need:1, now:()=>gotRarity("GSR"), rw:30000 },
-  { cat:"図鑑", id:"b10",  ic:"📖", nm:"図鑑づくり",       ds:"図鑑を10項目うめる",           need:10,  now:()=>bookProgress().got, rw:3000 },
-  { cat:"図鑑", id:"b30",  ic:"📖", nm:"図鑑が育ってきた", ds:"図鑑を30項目うめる",           need:30,  now:()=>bookProgress().got, rw:10000 },
-  { cat:"図鑑", id:"b60",  ic:"📖", nm:"分厚い図鑑",       ds:"図鑑を60項目うめる",           need:60,  now:()=>bookProgress().got, rw:30000 },
-  { cat:"図鑑", id:"b100", ic:"📚", nm:"図鑑の大家",       ds:"図鑑を100項目うめる",          need:100, now:()=>bookProgress().got, rw:100000 },
-  { cat:"図鑑", id:"b200", ic:"📚", nm:"図鑑の生き字引",   ds:"図鑑を200項目うめる",          need:200, now:()=>bookProgress().got, rw:500000 },
-  { cat:"図鑑", id:"b300", ic:"📚", nm:"図鑑の守り人",     ds:"図鑑を300項目うめる",          need:300, now:()=>bookProgress().got, rw:2000000 },
-  { cat:"図鑑", id:"bAll", ic:"🏆", nm:"図鑑コンプリート", ds:"図鑑をすべてうめる",           need:()=>bookProgress().all, now:()=>bookProgress().got, rw:5000000 },
-  { cat:"図鑑", id:"cb35", ic:"📖", nm:"料理図鑑づくり",     ds:"料理図鑑を35項目うめる",       need:35,   now:()=>dishBookGot(), rw:50000 },
-  { cat:"図鑑", id:"cbAll",ic:"🏆", nm:"料理図鑑コンプリート", ds:"料理図鑑をすべてうめる",     need:()=>dishesN()*3+3, now:()=>dishBookGot(), rw:3000000 },
+  { cat:"図鑑", id:"b10",  ic:"📖", nm:"図鑑づくり",       ds:"図鑑を10項目うめる",           need:10,  now:()=>bookProgress(false).got, rw:3000 },
+  { cat:"図鑑", id:"b30",  ic:"📖", nm:"図鑑が育ってきた", ds:"図鑑を30項目うめる",           need:30,  now:()=>bookProgress(false).got, rw:10000 },
+  { cat:"図鑑", id:"b60",  ic:"📖", nm:"分厚い図鑑",       ds:"図鑑を60項目うめる",           need:60,  now:()=>bookProgress(false).got, rw:30000 },
+  { cat:"図鑑", id:"b100", ic:"📚", nm:"図鑑の大家",       ds:"図鑑を100項目うめる",          need:100, now:()=>bookProgress(false).got, rw:100000 },
+  { cat:"図鑑", id:"b200", ic:"📚", nm:"図鑑の生き字引",   ds:"図鑑を200項目うめる",          need:200, now:()=>bookProgress(false).got, rw:500000 },
+  { cat:"図鑑", id:"b300", ic:"📚", nm:"図鑑の守り人",     ds:"図鑑を300項目うめる",          need:300, now:()=>bookProgress(false).got, rw:2000000 },
+  { cat:"図鑑", id:"bAll", ic:"🏆", nm:"図鑑コンプリート", ds:"図鑑をすべてうめる(イベントの品を除く)",           need:()=>bookProgress(false).all, now:()=>bookProgress(false).got, rw:5000000 },
+  { cat:"図鑑", id:"cb35", ic:"📖", nm:"料理図鑑づくり",     ds:"料理図鑑を35項目うめる",       need:35,   now:()=>dishBookGot(false), rw:50000 },
+  { cat:"図鑑", id:"cbAll",ic:"🏆", nm:"料理図鑑コンプリート", ds:"料理図鑑をすべてうめる(イベントの品を除く)",     need:()=>dishesN(false)*3+3, now:()=>dishBookGot(false), rw:3000000 },
   { cat:"料理", id:"ce1",  ic:"🍽️", nm:"いただきます",       ds:"料理を食べる",                 need:1,    now:()=>S.ateCount||0,  rw:500 },
   { cat:"料理", id:"ce1000",ic:"🍽️", nm:"食いしん坊",        ds:"料理を合計1,000回食べる",      need:1000, now:()=>S.ateCount||0,  rw:500000 },
   { cat:"料理", id:"cm1",  ic:"🍳", nm:"はじめての料理",     ds:"料理を作る",                   need:1,    now:()=>S.cookCount||0, rw:1000 },
@@ -17744,10 +17744,10 @@ const GOALS = [
   { cat:"料理", id:"cr10", ic:"📜", nm:"レシピ集め",         ds:"10種類のレシピを買う",         need:10,   now:()=>Object.keys(S.recipes||{}).length+(S.roseTeaRecipe?1:0), rw:10000 },
   { cat:"料理", id:"cm100",ic:"🍳", nm:"料理人",             ds:"料理を合計100回作る",          need:100,  now:()=>S.cookCount||0, rw:30000 },
   { cat:"料理", ser:"cmx", id:"cmm",  ic:"✦",  nm:"ふしぎな味",         ds:"変異の料理を作る",             need:1,    now:()=>DISHES.some(d=>(S.dishMade[d.id]||{})[3])?1:0, rw:30000 },
-  { cat:"料理", id:"crAll",ic:"📜", nm:"レシピ全集",         ds:"すべてのレシピを買う",         need:()=>dishesN()+1, now:()=>Object.keys(S.recipes||{}).filter(k=>!(DISH[k]&&DISH[k].ev)).length+(S.roseTeaRecipe?1:0), rw:100000 },
+  { cat:"料理", id:"crAll",ic:"📜", nm:"レシピ全集",         ds:"すべてのレシピを買う(イベントの品を除く)",         need:()=>dishesN(false)+1, now:()=>Object.keys(S.recipes||{}).filter(k=>!(DISH[k]&&DISH[k].ev)).length+(S.roseTeaRecipe?1:0), rw:100000 },
   { cat:"料理", id:"cm1000",ic:"👨‍🍳", nm:"料理長",           ds:"料理を合計1,000回作る",        need:1000, now:()=>S.cookCount||0, rw:100000 },
   { cat:"料理", id:"cm10k",ic:"👨‍🍳", nm:"料理の鉄人",         ds:"料理を合計10,000回作る",       need:1e4,  now:()=>S.cookCount||0, rw:1000000 },
-  { cat:"料理", id:"cdAll",ic:"🏆", nm:"全メニュー制覇",     ds:"すべての料理を作る(段階はどれでも)", need:()=>dishesN()+1, now:()=>DISHES.filter(d=>!d.ev && dishMadeAny(d)).length+(roseTeaN()?1:0), rw:1000000 },
+  { cat:"料理", id:"cdAll",ic:"🏆", nm:"全メニュー制覇",     ds:"すべての料理を作る(段階はどれでも・イベントの品を除く)", need:()=>dishesN(false)+1, now:()=>DISHES.filter(d=>!d.ev && dishMadeAny(d)).length+(roseTeaN()?1:0), rw:1000000 },
   { cat:"料理", ser:"cmx", id:"cms",  ic:"🌈", nm:"奇跡の味",           ds:"超変異の料理を作る",           need:1,    now:()=>DISHES.some(d=>(S.dishMade[d.id]||{})[5])?1:0, rw:200000 },
   { cat:"農園づくり", id:"o1", ic:"💦", nm:"畑の道具",     ds:"スプリンクラーか案山子を置く", need:1, now:()=>FS().some(f=>KEYS.some(k=>f[k].obj))?1:0, rw:500 },
   { cat:"農園づくり", id:"f2", ic:"🎫", nm:"畑を広げる",   ds:"畑を2枚にする",                need:2, now:()=>FS().length, rw:1000 },
