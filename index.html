@@ -521,6 +521,10 @@ body.baraT #screen-title h1, body.baraT #screen-title .logo{transform:scaleX(-1)
 @keyframes bScatter{to{transform:translate(var(--dx),-50px) rotate(var(--dr)); opacity:0; letter-spacing:.8em; filter:blur(2px)}}
 .tq-card.bara .tq-word, .tq-card.bara #tqWord{animation:baraWob 1.8s ease-in-out infinite}
 @keyframes baraWob{0%,100%{transform:rotate(-1.2deg)} 50%{transform:rotate(1.2deg) translateY(-1px)}}
+.evnote{margin:.4rem auto .2rem; padding:.3rem 1rem; width:fit-content; max-width:40rem; border-radius:999px; background:linear-gradient(90deg,rgba(216,50,62,.28),rgba(46,138,70,.28)); border:1px solid rgba(255,210,74,.6); color:#fff3c8; font-size:.9rem; line-height:1.5; text-align:center}
+.evnote b{color:#ffd24a}
+.dbtag.xm{color:#ffd0d4}
+.diff-btn.dbon.xm{border-color:#e8344a; box-shadow:0 0 0 2px rgba(232,52,74,.4),0 0 18px rgba(46,160,80,.5),0 4px 0 #10131a}
 .baranote{margin:.4rem auto .2rem; padding:.45rem .8rem; max-width:40rem; border-radius:10px; background:rgba(232,56,79,.18); border:1px solid rgba(232,56,79,.55); color:#ffd6dc; font-size:.9rem; text-align:center}
 .rank-tabs .btn.bara{border-color:#e8384f; color:#ffb0bc}
 #roseFx i, #roseFx b{position:absolute; display:block}
@@ -690,6 +694,47 @@ h1.logo .gd::after{content:'🌱'; position:absolute; right:-.55em; top:-.55em; 
 /* ---- ゲーム画面 ---- */
 .hud{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:.6rem; font-size:1rem; color:var(--steel)}
 .hud b{color:var(--amber); font-size:1.6rem; margin:0 .15em}
+/* ---- クリスマスの演出: 12月、クリスマスツリーの苗木が付いたモードのプレイ画面 ---- */
+#xmasDeco{display:none}
+body.xmas-play{background:radial-gradient(ellipse at 70% -10%, #2a3c78 0%, #14204a 45%, #090f26 100%) fixed !important}
+body.xmas-play #xmasDeco{display:block; position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+body.xmas-play #app{position:relative; z-index:2}
+#xmasDeco::before,#xmasDeco::after{content:""; position:absolute; left:0; right:0; top:-320px; bottom:0; background-image:radial-gradient(2.2px 2.2px at 20px 30px,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 90px 120px,#fff 50%,transparent 52%),radial-gradient(2.6px 2.6px at 150px 60px,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 60px 170px,#fff 50%,transparent 52%),radial-gradient(2px 2px at 175px 150px,#fff 50%,transparent 52%); background-size:200px 200px; animation:xmSnow 13s linear infinite; opacity:.85}
+#xmasDeco::after{background-size:320px 320px; animation:xmSnow2 21s linear infinite; opacity:.45; transform-origin:center}
+@keyframes xmSnow{from{transform:translate(0,0)}to{transform:translate(-40px,200px)}}
+@keyframes xmSnow2{from{transform:translate(0,0) scale(1.6)}to{transform:translate(60px,320px) scale(1.6)}}
+#xmasDeco .xm-land{position:absolute; left:0; bottom:0; width:100%; height:30vh}
+#xmasDeco .xm-moon{position:absolute; top:7vh; right:9vw; width:74px; height:74px; border-radius:50%; box-shadow:inset -18px 10px 0 0 #fff3c4; filter:drop-shadow(0 0 18px rgba(255,240,190,.55)); transform:rotate(-20deg)}
+#xmasDeco .xm-stars i{position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; animation:xmTw 3s ease-in-out infinite}
+@keyframes xmTw{0%,100%{opacity:.25}50%{opacity:1}}
+#xmasDeco .xm-sleigh{position:absolute; top:13vh; left:0; width:190px; opacity:0; animation:xmFly 28s linear infinite 3s}
+@keyframes xmFly{0%{transform:translate(-220px,30px); opacity:0}2%{opacity:.9}36%{transform:translate(calc(100vw + 40px),-50px); opacity:.9}37%,100%{transform:translate(calc(100vw + 40px),-50px); opacity:0}}
+body.xmas-play #screen-game .xm-banner{display:block}
+.xm-banner,.xm-cap,.xm-lights,.xm-bow,.xm-holly{display:none}
+body.xmas-play #screen-game .xm-banner{margin:0 auto .5rem; width:fit-content; padding:.15rem 1.6rem; font-size:.95rem; letter-spacing:.2em; color:#fff6d8; background:linear-gradient(90deg,transparent,#a8162a 12%,#c81e3a 50%,#a8162a 88%,transparent); clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%); text-shadow:0 1px 0 #5a0a14}
+body.xmas-play #screen-game .hud b:not(#miss){color:#ffd24a !important; text-shadow:0 0 10px rgba(255,210,74,.55)}
+body.xmas-play #screen-game .timebar{border-color:#d8b04a; background:#1a1430}
+body.xmas-play #screen-game .timebar>i{background:repeating-linear-gradient(-45deg,#e8344a 0 7px,#fff6ec 7px 14px); background-size:19.8px 19.8px; animation:xmCane .8s linear infinite}
+@keyframes xmCane{to{background-position:19.8px 0}}
+body.xmas-play #screen-game .word-panel{margin-top:18px; background:linear-gradient(180deg,#1f4a33,#163a2a 55%,#1c412f); border:2px solid #d8b04a; box-shadow:0 0 0 3px #8a1626, inset 0 1px 0 rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.5), 0 0 34px rgba(255,214,110,.22)}
+body.xmas-play #screen-game .word-panel::before,body.xmas-play #screen-game .word-panel::after,body.xmas-play #screen-game .word-panel .corner::before,body.xmas-play #screen-game .word-panel .corner::after{width:15px; height:15px; border-radius:50%; background:radial-gradient(circle at 35% 32%,#fff 0 12%,#ff7a8a 22%,#c81e3a 72%); box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 8px rgba(255,90,110,.5)}
+body.xmas-play #screen-game .word-panel::after,body.xmas-play #screen-game .word-panel .corner::before{background:radial-gradient(circle at 35% 32%,#fff 0 12%,#ffe58a 22%,#d89a1a 72%); box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 8px rgba(255,210,74,.55)}
+body.xmas-play #screen-game .word-panel::before,body.xmas-play #screen-game .word-panel::after{top:22px}
+body.xmas-play #screen-game #wordText{color:#fffaf0; text-shadow:0 0 12px rgba(255,240,200,.35)}
+body.xmas-play #screen-game #romaji .done{color:#ffd24a}
+body.xmas-play #screen-game .xm-cap{display:block; position:absolute; left:-8px; right:-8px; top:-14px; height:24px; pointer-events:none}
+body.xmas-play #screen-game .xm-lights{display:block; position:absolute; left:30px; right:30px; top:4px; height:22px; pointer-events:none}
+.xm-lights svg{position:absolute; inset:0; width:100%; height:100%}
+.xm-lights i{position:absolute; top:var(--y); left:var(--x); width:7px; height:10px; margin-left:-3.5px; border-radius:50% 50% 45% 45%; background:var(--c); box-shadow:0 0 8px 2px var(--c); animation:xmBlink 1.6s ease-in-out infinite; animation-delay:var(--d)}
+.xm-lights i::before{content:""; position:absolute; left:1.5px; top:-3px; width:4px; height:3px; background:#3a3a3a; border-radius:1px}
+@keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35; box-shadow:none}}
+body.xmas-play #screen-game .xm-bow{display:block; position:absolute; left:50%; top:-26px; width:58px; height:40px; margin-left:-29px; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+body.xmas-play #screen-game .xm-holly{display:block; position:absolute; top:-18px; width:62px; height:44px; pointer-events:none}
+.xm-holly.l{left:-20px}
+.xm-holly.r{right:-20px; transform:scaleX(-1)}
+body.xmas-play #screen-game #nextWord{color:#b8c8f0}
+body.xmas-play #screen-game .plate{background:linear-gradient(90deg,transparent calc(50% - 9px),#e0b040 calc(50% - 9px) calc(50% + 9px),transparent calc(50% + 9px)),linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%),linear-gradient(180deg,#9a1a2a,#741220); border-color:#d8b04a; box-shadow:0 6px 0 #3a0a10, inset 0 2px 0 rgba(255,255,255,.12), 0 0 26px rgba(232,52,74,.25)}
+@media (prefers-reduced-motion:reduce){ #xmasDeco::before,#xmasDeco::after,#xmasDeco .xm-sleigh,#xmasDeco .xm-stars i,.xm-lights i,body.xmas-play #screen-game .timebar>i{animation:none} #xmasDeco .xm-sleigh{display:none} }
 .timebar{height:8px; background:#0d0f13; border-radius:4px; overflow:hidden; border:1px solid var(--line); margin-bottom:1.2rem}
 .timebar>i{display:block; height:100%; background:linear-gradient(90deg,var(--amber),#ffd75e); width:100%; transition:width .1s linear}
 .timebar>i.low{background:linear-gradient(90deg,#ff5c5c,#ff8a5c)}
@@ -2004,7 +2049,7 @@ html:not(.mobile) #screen-garden:has(.modal.open) .toast{font-size:.78rem; paddi
 #screen-garden .bookdetail dl{display:grid; grid-template-columns:auto 1fr; gap:.25rem .8rem; font-size:.9rem; margin-bottom:.7rem}
 #screen-garden .bookdetail dt{color:var(--ink-l)}
 #screen-garden .bookdetail dd{font-weight:700}
-#screen-garden .bookdetail .lore{line-height:1.9; font-size:.95rem; border-top:1px dashed #d9ccb0; padding-top:.6rem}
+#screen-garden .bookdetail .lore{line-height:1.85; font-size:.95rem; border-bottom:1px dashed #d9ccb0; padding-bottom:.6rem; margin-bottom:.6rem}
 #screen-garden .bookdetail .lore.unknown{color:var(--ink-l)}
 
 /* ---- 庭 第3段階: 村人・番付・閉じるボタン ---- */
@@ -2631,6 +2676,9 @@ body:has(#screen-garden .modal.open){overflow:hidden}
 }
 #screen-garden .btab.on{background:var(--sun); color:#3a2c08}
 #screen-garden .btab.dim{opacity:.45}
+#screen-garden .broles{display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; margin:-.1rem 0 .45rem}
+#screen-garden .brl{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:#e8efe0; color:#4a6a3a; border:1px solid #c8d8b8}
+#screen-garden .bev{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:linear-gradient(90deg,#d8323e,#2e8a46); color:#fff}
 
 /* ---- 庭: 描き起こした作物の絵・GHR ---- */
 #screen-garden .cart{display:inline-flex; width:1em; height:1em; vertical-align:-.14em}
@@ -3342,6 +3390,7 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
     <div class="yzbtnrow" id="yzBtnRow" hidden><button class="yzbtn" id="yzBtn" type="button"><span class="yzcap">⌨️</span><span class="yzt" id="yzBtnT"></span></button></div>
     <div class="syncnote" id="syncNote" style="display:none"></div>
 
+    <div class="evnote" id="evNote" hidden></div>
     <div class="baranote" id="baraNote" hidden></div>
     <div class="mode-group">
       <div class="mode-head"><span class="sa">スコアアタック</span></div>
@@ -3771,13 +3820,13 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
         <button class="sbtn xbtn" data-close>閉じる ✕</button>
       </div>
       <div class="tabs sptabs"></div>
-      <div class="bookq"><input id="g-bookQ" type="search" placeholder="名前で探す(F)" autocomplete="off" enterkeyhint="search"><span id="g-bookQn"></span></div>
+      <div class="bookq"><input id="g-bookQ" type="search" placeholder="名前・ロールで探す(F)" autocomplete="off" enterkeyhint="search"><span id="g-bookQn"></span></div>
       <div class="book">
         <button class="sbtn bback" type="button">◀ 一覧にもどる</button>
         <div id="g-bookList" class="plist booklist"></div>
         <div id="g-bookDetail" class="bookdetail"></div>
       </div>
-      <div class="keyhint"><b>↑ ↓</b> 作物を選ぶ ・ <b>← →</b> 品質(ふつう / ☆ / ☆☆ / ☆☆☆ / 変異 / 超変異)を切り替え ・ <b>F</b> 名前で探す ・ <b>Tab</b> 料理図鑑・実績へ ・ <b>Space</b> / <b>Esc</b> 閉じる</div>
+      <div class="keyhint"><b>↑ ↓</b> 作物を選ぶ ・ <b>← →</b> 品質(ふつう / ☆ / ☆☆ / ☆☆☆ / 変異 / 超変異)を切り替え ・ <b>F</b> 名前・ロールで探す ・ <b>Tab</b> 料理図鑑・実績へ ・ <b>Space</b> / <b>Esc</b> 閉じる</div>
     </div>
   </div>
 
@@ -3790,13 +3839,13 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
         <button class="sbtn xbtn" data-close>閉じる ✕</button>
       </div>
       <div class="tabs sptabs"></div>
-      <div class="bookq"><input id="g-dbookQ" type="search" placeholder="名前で探す(F)" autocomplete="off" enterkeyhint="search"><span id="g-dbookQn"></span></div>
+      <div class="bookq"><input id="g-dbookQ" type="search" placeholder="名前・ロールで探す(F)" autocomplete="off" enterkeyhint="search"><span id="g-dbookQn"></span></div>
       <div class="book">
         <button class="sbtn bback" type="button">◀ 一覧にもどる</button>
         <div id="g-dbookList" class="plist booklist"></div>
         <div id="g-dbookDetail" class="bookdetail"></div>
       </div>
-      <div class="keyhint"><b>↑ ↓</b> 料理を選ぶ ・ <b>← →</b> ふつう / 変異 / 超変異を切り替え ・ <b>F</b> 名前で探す ・ <b>Tab</b> 実績・図鑑へ ・ <b>Space</b> / <b>Esc</b> 閉じる</div>
+      <div class="keyhint"><b>↑ ↓</b> 料理を選ぶ ・ <b>← →</b> ふつう / 変異 / 超変異を切り替え ・ <b>F</b> 名前・ロールで探す ・ <b>Tab</b> 実績・図鑑へ ・ <b>Space</b> / <b>Esc</b> 閉じる</div>
     </div>
   </div>
 
@@ -5120,6 +5169,7 @@ function show(name){
   if(prev==="ranking" && name!=="ranking"){ try{ if(syncDirty) syncPush(false); syncMaybePull(); }catch(e){} }   // ランキングを見ているあいだ待っていた同期を、閉じたときに送る
   if(prev!==name){ try{ window.scrollTo(0,0); }catch(e){} }   // 同じ画面のまま(ランキングのタブの切りかえなど)は、上に戻さない
   for(const k in screens) screens[k].classList.toggle("active",k===name);
+  if(name!=="game") document.body.classList.remove("xmas-play");   // クリスマスの演出は、プレイ画面のあいだだけ
   document.body.classList.toggle("garden", name==="garden");
   if(!(mtOn() || mtRes)){ try{ Garden.applyTheme(); }catch(e){} }   // 料理の色(ホーム画面とタイピング)。対戦中は付けない
   if(name==="title"){ dbShown=""; refreshDaily(); refreshBara(true); refreshStatsLine(); refreshGardenStat(); syncOnTitle(); }
@@ -5140,6 +5190,7 @@ const DB_TREEN = ["十年梅","三十年葡萄","百年杉"];
 const DB_KINDS = [["neji",25],["min",20],["fuyo",15],["rose",15],["mut",12],["sup",8],["own",5]];   // くじの重み(%)
 const DB_VAL = { min:[10,20,40], fuyo:[1,2,3], rose:[3,6,12], mut:[6,12,24], sup:[.6,1.2,2.4], own:[.5,1,2], neji:[10,20,40] };
 const dbDay = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const xmasNow = (day=dbDay()) => day.slice(5,7)==="12";   // 12月(日本時間)
 function dbRand(seed){ let h=2166136261; for(const c of seed){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return ()=>{ h=(h+0x6D2B79F5)|0; let t=h; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
 function dailyBonus(day=dbDay()){
   const r=dbRand("daily-bonus-"+day), sapTa=r()<.5, out={};
@@ -5151,6 +5202,10 @@ function dailyBonus(day=dbDay()){
   }
   const alt=DB_KINDS.filter(([k])=>k!=="fuyo"), aw=alt.reduce((a,[,w])=>a+w,0);   // 大木が開く前の代わり(苗木と腐葉土の代わりに出す)
   for(const d in out){ let x=r()*aw; out[d].alt=(alt.find(([,w])=>(x-=w)<0)||alt[0])[0]; }
+  if(xmasNow(day)){   // 12月だけの3つ目: 残りのスコアアタック・タイムアタックのどれかに、クリスマスツリーの苗木
+    const free=Object.keys(DB_LVS).filter(d=>!out[d]), d=free[Math.floor(r()*free.length)]; let x=r()*aw;
+    out[d]={ kind:"xmas", lv:DB_LVS[d], alt:(alt.find(([,w])=>(x-=w)<0)||alt[0])[0] };
+  }
   return out;
 }
 /* その人に見えるご褒美: 累計収穫100で始まる。大木が開くまでは、苗木と腐葉土のかわりに別のご褒美 */
@@ -5158,13 +5213,13 @@ function myBonus(day){
   let open=false, bt=false; try{ open=Garden.dailyOpen(); bt=Garden.btOpen(); }catch(e){ return null; }   // 庭の記録がまだ読めないとき: 分からないので null
   if(!open) return {};
   const out=dailyBonus(day);
-  if(!bt) for(const d in out) if(out[d].kind==="sap" || out[d].kind==="fuyo") out[d].kind=out[d].alt;
+  if(!bt) for(const d in out) if(out[d].kind==="sap" || out[d].kind==="fuyo" || out[d].kind==="xmas") out[d].kind=out[d].alt;
   return out;
 }
 const dbNeji = lv => { try{ return Garden.dailyNeji(lv); }catch(e){ return 0; } };
 function dbLabel(b){
   const v=DB_VAL[b.kind], x=v?v[b.lv]:0;
-  return b.kind==="sap" ? `${DB_TREEN[b.lv]}の苗木`
+  return b.kind==="xmas" ? "クリスマスツリーの苗木" : b.kind==="sap" ? `${DB_TREEN[b.lv]}の苗木`
     : b.kind==="neji" ? `キー ${jpNum(dbNeji(b.lv))}`
     : b.kind==="min" ? `最後まで遊ぶと 1打の時間 +${x}分`
     : b.kind==="fuyo" ? `腐葉土 ${x}個`
@@ -5175,19 +5230,27 @@ function dbLabel(b){
 }
 /* タイトル: ご褒美の付いたモードを光らせて、中身を出す */
 let dbShown="";
+/* 期間限定のイベント(12月: クリスマス)をトップ画面に出す(中身は更新情報に) */
+function refreshEvent(){
+  const el=$("evNote"); if(!el) return;
+  if(!xmasNow()){ el.hidden=true; return; }
+  const html=`🎄 12月限定イベント「<b>クリスマス</b>」開催中 🎅`;
+  if(el.innerHTML!==html) el.innerHTML=html; el.hidden=false;
+}
 function refreshDaily(){
+  try{ refreshEvent(); }catch(e){}
   const day=dbDay(), bon=baraOn() ? {} : myBonus(day); if(!bon) return;   // バラバラ中はもらえないので出さない   // 読めないときは、出ている表示をそのまま残す
-  const sig=JSON.stringify(bon)+"|"+(()=>{ try{ return Garden.dailySapLeft(); }catch(e){ return ""; } })()+"|"+dbNeji(2);
+  const sig=JSON.stringify(bon)+"|"+(()=>{ try{ return Garden.dailySapLeft()+"/"+Garden.dailyXmasLeft(); }catch(e){ return ""; } })()+"|"+dbNeji(2);
   const lost=Object.keys(bon).some(d=>{ const b=document.querySelector(`#screen-title .diff-btn[data-diff="${d}"]`); return b && !b.querySelector(".dbtag"); });   // 表示が消えていたら描き直す
   if(sig===dbShown && !lost) return; dbShown=sig;
   dbInfoMaybe(bon); mtInfoMaybe(); wbInfoMaybe();
   document.querySelectorAll("#screen-title .diff-btn[data-diff]").forEach(b=>{
-    const x=bon[b.dataset.diff]; b.classList.toggle("dbon",!!x);
+    const x=bon[b.dataset.diff]; b.classList.toggle("dbon",!!x); b.classList.toggle("xm",!!x && x.kind==="xmas");
     let t=b.querySelector(".dbtag"); if(!x){ if(t) t.remove(); return; }
-    if(!t){ t=document.createElement("div"); t.className="dbtag"; b.appendChild(t); }
-    const left = x.kind==="sap" ? (()=>{ try{ return Garden.dailySapLeft(); }catch(e){ return 3; } })() : null;
+    if(!t){ t=document.createElement("div"); t.className="dbtag"; b.appendChild(t); } t.classList.toggle("xm",x.kind==="xmas");
+    const left = x.kind==="sap" ? (()=>{ try{ return Garden.dailySapLeft(); }catch(e){ return 3; } })() : x.kind==="xmas" ? (()=>{ try{ return Garden.dailyXmasLeft(); }catch(e){ return 3; } })() : null;
     const lb=dbLabel(x);
-    t.textContent = `🎁 今日のご褒美${/^最後まで/.test(lb)?"\n":" "}${lb}` + (left!=null ? (left>0 ? ` ・ あと${left}本` : " ・ 今日はもらいました") : "");
+    t.textContent = `${x.kind==="xmas"?"🎄":"🎁"} 今日のご褒美${/^最後まで/.test(lb)?"\n":" "}${lb}` + (left!=null ? (left>0 ? ` ・ あと${left}本` : " ・ 今日はもらいました") : "");
   });
 }
 /* 日替わりのご褒美が始まったお知らせ: 初めて付いたときに1回だけ(大木の解放のお知らせで話している人には出さない) */
@@ -5221,6 +5284,7 @@ let typePk=null;   // このプレイの届け物に付ける印(大木の10倍�
 function dbPk(d,done){
   if(!(d in DB_LVS)) return null;
   const lv=DB_LVS[d], pk={ t:DB_TREE[lv] }, b=done && (myBonus()||{})[d];
+  if(xmasNow() && ((myBonus()||{})[d]||{}).kind==="xmas") pk.x="bt_xmas";   // 12月: 苗木が付いたモードでは、クリスマスツリーも10倍で育つ
   if(b && b.kind==="min") pk.a=DB_VAL.min[lv];
   if(b && b.kind==="mut") pk.m=DB_VAL.mut[lv]/100;
   if(b && b.kind==="sup") pk.s=DB_VAL.sup[lv]/100;
@@ -5652,11 +5716,44 @@ function refreshBara(reroll){
   if(reroll || baraTitleOn!==(left>0)){ baraTitleOn=left>0; baraTitle(left>0); }
 }
 setInterval(()=>{ if(scene==="title") refreshBara(); },15000);
+/* ---- クリスマスの演出: 12月、日替わりのご褒美にクリスマスツリーの苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになる ---- */
+const xmasPlayOn = d => { try{ return !gameBara && !mtOn() && (d in DB_LVS) && xmasNow() && ((myBonus()||{})[d]||{}).kind==="xmas"; }catch(e){ return false; } };
+function xmasPlaySet(on){
+  document.body.classList.toggle("xmas-play",!!on);
+  if(!on || $("xmasDeco")) return;
+  const f1=n=>n.toFixed(1), R=(()=>{ let x=7; return ()=>(x=(x*16807)%2147483647)/2147483647; })();
+  const tree=(x,y,h,c,snow)=>{ let o=`<rect x="${f1(x-h*.05)}" y="${f1(y-h*.18)}" width="${f1(h*.1)}" height="${f1(h*.2)}" fill="#3a2a2a"/>`;
+    for(let i=0;i<3;i++){ const w=h*(.26+i*.12), t=y-h+i*h*.26, b=t+h*.42; o+=`<path d="M${f1(x)} ${f1(t)} L${f1(x+w)} ${f1(b)} L${f1(x-w)} ${f1(b)}Z" fill="${c}"/>`; if(snow) o+=`<path d="M${f1(x)} ${f1(t)} L${f1(x+w*.45)} ${f1(t+h*.19)} Q${f1(x)} ${f1(t+h*.13)} ${f1(x-w*.45)} ${f1(t+h*.19)}Z" fill="#f4f8ff"/>`; }
+    return o; };
+  let land=`<path d="M0 140 Q150 100 300 130 T600 118 T900 136 T1200 112 V260 H0Z" fill="#9fb0d8" opacity=".35"/>`;
+  for(let i=0;i<16;i++){ const x=40+i*75+R()*30; land+=tree(x,138+R()*12,40+R()*26,"#24405a",false); }
+  land+=`<path d="M0 176 Q200 150 420 172 T820 162 T1200 178 V260 H0Z" fill="#dfe8f6"/>`;
+  const hx=930, hy=178; land+=`<rect x="${hx}" y="${hy-44}" width="64" height="44" fill="#6a4a3a"/><path d="M${hx-8} ${hy-42} L${hx+32} ${hy-74} L${hx+72} ${hy-42}Z" fill="#8a2a2a"/><path d="M${hx-8} ${hy-42} L${hx+32} ${hy-74} L${hx+72} ${hy-42} L${hx+64} ${hy-40} L${hx+32} ${hy-66} L${hx} ${hy-40}Z" fill="#fff"/><rect x="${hx+44}" y="${hy-80}" width="10" height="22" fill="#5a3a30"/><rect x="${hx+10}" y="${hy-32}" width="16" height="14" fill="#ffd27a"/><rect x="${hx+38}" y="${hy-32}" width="16" height="14" fill="#ffd27a"/><rect x="${hx+26}" y="${hy-26}" width="12" height="26" fill="#3a241a"/><circle cx="${hx+49}" cy="${hy-90}" r="5" fill="#fff" opacity=".4"/><circle cx="${hx+55}" cy="${hy-102}" r="7" fill="#fff" opacity=".28"/>`;
+  for(let i=0;i<9;i++){ const x=30+i*140+R()*40; if(Math.abs(x-hx-32)<80) continue; land+=tree(x,196+R()*16,56+R()*30,"#1e4a34",true); }
+  land+=`<path d="M0 214 Q300 196 600 212 T1200 206 V260 H0Z" fill="#f6f9ff"/>`;
+  let stars=""; for(let i=0;i<40;i++) stars+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*48).toFixed(1)}%;animation-delay:${(-R()*3).toFixed(2)}s;transform:scale(${(.5+R()).toFixed(2)})"></i>`;
+  const sleigh=`<svg viewBox="0 0 190 56" fill="#fff3c4">${[0,42].map(x=>`<g transform="translate(${x} 0)"><ellipse cx="18" cy="30" rx="12" ry="5.5"/><path d="M8 33l-4 10M12 34l-1 10M24 34l3 9M28 33l6 8" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/><path d="M28 27q4-6 8-7l2 3q-3 3-6 6z"/><path d="M35 20l-2-7m2 7l4-6m-6-1l-3-3m7 3l3-4" stroke="#fff3c4" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`).join("")}<path d="M64 26 L100 30" stroke="#fff3c4" stroke-width="1.2"/><path d="M100 22 h40 q14 0 16 -14 l6 2 q-4 22 -24 24 h-36 z"/><path d="M96 40 h52 q10 0 12 -6" stroke="#fff3c4" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="122" cy="10" r="5"/><path d="M114 20 q8 -10 16 0z"/><path d="M128 6 l8 -4 2 4z"/><rect x="140" y="8" width="12" height="10" rx="2"/></svg>`;
+  const deco=document.createElement("div"); deco.id="xmasDeco"; deco.setAttribute("aria-hidden","true");
+  deco.innerHTML=`<div class="xm-stars">${stars}</div><div class="xm-moon"></div><div class="xm-sleigh">${sleigh}</div><svg class="xm-land" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">${land}</svg>`;
+  document.body.insertBefore(deco, document.body.firstChild);
+  // 言葉の板: 積もった雪・電飾・リボン・ひいらぎ
+  const wp=$("wordPanel"), add=(cls,html)=>{ const e=document.createElement("div"); e.className=cls; e.setAttribute("aria-hidden","true"); e.innerHTML=html; wp.appendChild(e); };
+  let cap="M0 14 "; for(let i=0;i<=24;i++){ const x=i*100/24; cap+=`Q${f1(x-2)} ${i%2?22:18} ${f1(x)} ${i%2?16:19} `; } cap+="V6 Q50 -2 0 6 Z";
+  add("xm-cap",`<svg viewBox="0 0 100 24" preserveAspectRatio="none" width="100%" height="100%"><path d="${cap}" fill="#f6faff" stroke="#c4d6ea" stroke-width=".4" vector-effect="non-scaling-stroke"/></svg>`);
+  const N=16, cols=["#ff4a5e","#ffd24a","#4ab8ff","#6aff8a","#ff8ad8"]; let bulbs="", wire="M0 2";
+  for(let i=0;i<N;i++){ const a=i/N*100, b=(i+1)/N*100; wire+=` Q${f1((a+b)/2)} 14 ${f1(b)} 2`; const t=(i+.5)/N*100; bulbs+=`<i style="--x:${f1(t)}%;--y:7px;--c:${cols[i%cols.length]};--d:${(-(i%5)*.32).toFixed(2)}s"></i>`; }
+  add("xm-lights",`<svg viewBox="0 0 100 16" preserveAspectRatio="none"><path d="${wire}" stroke="#2a3a2a" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>${bulbs}`);
+  add("xm-bow",`<svg viewBox="0 0 58 40"><path d="M29 18 C20 2 2 4 6 16 C9 24 22 22 29 18Z M29 18 C38 2 56 4 52 16 C49 24 36 22 29 18Z" fill="#d8202e" stroke="#7a0a14" stroke-width="1"/><path d="M29 18 l-9 20 l6 -3 l3 -17z M29 18 l9 20 l-6 -3 l-3 -17z" fill="#b01020"/><circle cx="29" cy="18" r="5" fill="#ff4a5e" stroke="#7a0a14" stroke-width="1"/><path d="M12 10 q6 -3 12 4" stroke="#ff8a96" stroke-width="1.5" fill="none"/></svg>`);
+  const holly=`<svg viewBox="0 0 62 44"><path d="M6 30 q6 -14 22 -12 q-4 4 -2 8 q-6 -2 -8 4 q-3 -3 -6 2 q-2 -4 -6 -2z" fill="#2e8a46" stroke="#14502a" stroke-width=".8"/><path d="M24 34 q4 -16 22 -18 q-2 5 1 8 q-6 0 -6 6 q-4 -2 -6 3 q-3 -3 -7 0z" fill="#3aa056" stroke="#14502a" stroke-width=".8"/><circle cx="26" cy="22" r="4" fill="#e8263c" stroke="#7a0a14" stroke-width=".7"/><circle cx="32" cy="25" r="3.6" fill="#e8263c" stroke="#7a0a14" stroke-width=".7"/><circle cx="25" cy="29" r="3.4" fill="#d81e30" stroke="#7a0a14" stroke-width=".7"/><circle cx="25" cy="20.8" r="1" fill="#fff" opacity=".8"/></svg>`;
+  add("xm-holly l",holly); add("xm-holly r",holly);
+  const ban=document.createElement("div"); ban.className="xm-banner"; ban.textContent="🎄 メリークリスマス 🎄"; const scr=$("screen-game"); scr.insertBefore(ban, scr.firstChild);
+}
 function startGame(d){
   if(window.IS_MOBILE && !(d==="book" && wb4)) return;   // スマホではタイピングできない(単語帳の4択だけ遊べる)
   if(d==="barabara") d="normal";
   gameBara = baraOn() && d!=="book" && !mtOn(); baraQ=null; baraN=0;   // 対戦中はバラバラにしない
   diff=d;
+  xmasPlaySet(xmasPlayOn(d));   // 12月: クリスマスツリーの苗木が付いたモードは、プレイ画面がクリスマスに
   $("wordPanel").classList.toggle("bara", gameBara); $("wordPanel").classList.remove("quiz");
   $("wbWst").className="wb-wst"; $("wbWst").textContent=""; $("wbMemPop").classList.remove("on");
   const ta=isQ(d), oneshot=(d==="oneshot");
@@ -7732,6 +7829,20 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-03", t:"12月限定イベント「クリスマス」", items:[
+    "12月のあいだ、日替わりのご褒美が1つ増えます。スコアアタックかタイムアタックのどれかに「クリスマスツリーの苗木」が付きます(1日3本まで。大木が解放されてから)",
+    "苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになります",
+    "クリスマスツリーは10年で育ち、そのあとは毎年プレゼントの箱が実ります。苗木が付いたモードで遊ぶと、10倍早く育ちます。斧で切ると、もみの木材が取れます",
+    "工房で、もみの木材からもプレゼントの箱を作れます",
+    "12月のあいだ、お店に「クリスマスケーキ」のレシピが並びます",
+    "クリスマスケーキを食べると「サンタの気分」になります",
+    "期間限定の品は、手に入れると図鑑と料理図鑑に「イベント」の印付きで載ります。図鑑と料理図鑑の数には入り、実績の数には入りません",
+  ]},
+  { d:"2026-12-03", t:"図鑑にロールが付きました", items:[
+    "図鑑と料理図鑑の品に、作物・大木・木の実・木材・食材・仕込み・工房・貴重品・料理・飲み物・酒・おつまみなどのロールが付き、名前の下に出るようになりました",
+    "検索窓にロールの名前を打つと、そのロールの品がまとめて出ます。「上位種」「変異」「超変異」で探すと、見つけたものが出て、その段階のページが開きます",
+    "図鑑の詳しい欄は、名前・ロール・説明文・数字の表の順に並べ、説明文を読みやすくしました",
+  ]},
   { d:"2026-11-29", t:"TOEIC 英単語", items:[
     "選んだ出題形式と遊び方を覚えておき、次に開いたときも同じものが選ばれているようにしました",
     "逆4択の「4択になるまで」を0秒にできるようになりました。0秒にすると、パソコンでも打たずにすぐ4択になります",
@@ -8066,8 +8177,8 @@ function wcStart(){
     if(wcMsgs.some(m=>m.key===snap.key)) return;   // 同じ報告は1回だけ
     v.key=snap.key; wcMsgs.push(v); wcMsgs.sort((a,b)=>a.t-b.t); while(wcMsgs.length>WC_KEEP) wcMsgs.shift();
     if(v.t>wcT0-2000 && v.o!==myId() && v.d && !wcOpen){   // 開いているときに料理が飛んできたら知らせる
-      const lb=Garden.wcLabel(v.d,+v.g||0);
-      if(lb) wcPopup(`🍳 <b>${wcEsc(v.n)}</b>さんが ${lb.html} を投げました! 30分以内なら「農園の寄り合い」で受け取れます`);
+      const lb=Garden.wcLabel(v.d,+v.g||0,v.pr);
+      if(lb) wcPopup(`${v.pr?"🎁":"🍳"} <b>${wcEsc(v.n)}</b>さんが ${lb.html} を${v.pr?"プレゼントしました":"投げました"}! 30分以内なら「農園の寄り合い」で受け取れます`);
     }
     else if(v.t>wcT0-2000 && v.o!==myId() && !wcOpen && v.c){
       wcPopup(`🏅 <b>${wcEsc(v.n)}</b>さんが 自慢のカードを貼りました`);
@@ -8128,10 +8239,10 @@ function wcMsgHTML(m){
   if(m.mr && Array.isArray(m.rs)) return `<div class="wc-msg dish mtm">${head}⚔️ 対戦の結果(${wcEsc(mtLabel(m.mo||"type",m.md))}) ${m.rs.map((x,i)=>`<span class="mt-rsn">${["🥇","🥈","🥉","4位"][i]||""} ${wcEsc(x.n)} ${x.s<0?"やめました":wcEsc(x.s)+mtUnit(m.mo||"type",m.md)}</span>`).join("")}${wcRxHTML(m)}</div>`;   // 対戦の結果
   if(m.mt) return wcMatchHTML(m,head);   // 対戦の募集
   if(m.d){
-    const lb=Garden.wcLabel(m.d,+m.g||0); if(!lb) return "";
+    const lb=Garden.wcLabel(m.d,+m.g||0,m.pr); if(!lb) return "";
     const left=WC_GIFT_MS-(Date.now()-m.t), got=Garden.wcTaken(m.key);
-    const act = me ? `<span class="wc-got">投げました</span>` : got ? `<span class="wc-got">受け取りました</span>` : left>0 ? `<button class="btn primary" data-wcget="${wcEsc(m.key)}">受け取る</button><span class="wc-got">あと${Math.ceil(left/60000)}分</span>` : `<span class="wc-got">受け取りの時間は終わりました</span>`;
-    return `<div class="wc-msg dish${me?" me":""}">${head}🍳 ${lb.html} を投げました!${act}<span class="wc-eff">${wcEsc(lb.eff)}${lb.min?`(${lb.min})`:""}${m.x?` ・ ${wcEsc(m.x)}`:""}${wcRxHTML(m)}</span></div>`;
+    const act = me ? `<span class="wc-got">${m.pr?"プレゼントしました":"投げました"}</span>` : got ? `<span class="wc-got">受け取りました</span>` : left>0 ? `<button class="btn primary" data-wcget="${wcEsc(m.key)}">受け取る</button><span class="wc-got">あと${Math.ceil(left/60000)}分</span>` : `<span class="wc-got">受け取りの時間は終わりました</span>`;
+    return `<div class="wc-msg dish${me?" me":""}">${head}${m.pr?"🎁":"🍳"} ${lb.html} を${m.pr?"プレゼントしました":"投げました"}!${act}<span class="wc-eff">${wcEsc(lb.eff)}${lb.min?`(${lb.min})`:""}${m.x?` ・ ${wcEsc(m.x)}`:""}${wcRxHTML(m)}</span></div>`;
   }
   if(m.s) return `<div class="wc-msg sys">${head.replace('<span class="wc-n">','<span class="wc-n">📣 ')}さんが ${wcEsc(m.x)}${wcRxHTML(m)}</div>`;   // 自動のお知らせ
   if(!m.x) return "";
@@ -8227,7 +8338,7 @@ function wcDishToggle(){
   if(!box.hidden){ box.hidden=true; return; }
   wcPaneShow("wcDish");
   const list=Garden.wcDishes();
-  box.innerHTML = list.length ? list.map((x,i)=>{ const lb=Garden.wcLabel(x.id,x.g); return `<button class="btn" data-wcd="${x.id}" data-wcg="${x.g}"><span class="wdn">${i<9?`<span class="kbdh">${i+1}</span> `:""}${x.html} ×${x.n}</span><span class="wde">${lb?wcEsc(lb.eff)+(lb.min?` ・ もらった人は${lb.min}`:""):""}</span></button>`; }).join("") : `<span class="bk-p">投げられる作り置きの料理がありません</span>`;
+  box.innerHTML = list.length ? list.map((x,i)=>{ const lb=Garden.wcLabel(x.id,x.g,(()=>{ try{ return Garden.wcPresentG()>=0; }catch(e){ return false; } })()); return `<button class="btn" data-wcd="${x.id}" data-wcg="${x.g}"><span class="wdn">${i<9?`<span class="kbdh">${i+1}</span> `:""}${x.html} ×${x.n}</span><span class="wde">${lb?wcEsc(lb.eff)+(lb.min?` ・ もらった人は${lb.min}`:""):""}</span></button>`; }).join("") : `<span class="bk-p">投げられる作り置きの料理がありません</span>`;
   box.hidden=false;
 }
 /* 自慢のカード: 収穫した変異・超変異の作物、農園のようす、自己ベスト */
@@ -8370,9 +8481,15 @@ function wcPrizeShow(it,k=1){
   el.addEventListener("click",close); setTimeout(close,6000);
 }
 async function wcThrow(id,g){
+  const pr=(()=>{ try{ return Garden.wcPresentG(); }catch(e){ return -1; } })();   // サンタの気分(クリスマスケーキ)のあいだは、プレゼントになる
   if(!Garden.wcUse(id,g)){ $("wcNote").textContent="その料理はもうありません"; return; }
   const x=$("wcText").value.trim().slice(0,200);
-  if(await wcPost(Object.assign({ d:id, g }, x?{ x }:{}))){ $("wcText").value=""; $("wcDish").hidden=true; $("wcNote").textContent="料理を投げました! 30分以内に開いた人が受け取れます"; }
+  if(await wcPost(Object.assign({ d:id, g }, pr>=0?{ pr:1 }:{}, x?{ x }:{}))){
+    $("wcText").value=""; $("wcDish").hidden=true;
+    let note = pr>=0 ? "料理をプレゼントしました! 30分以内に開いた人が、時間が半分にならずに受け取れます" : "料理を投げました! 30分以内に開いた人が受け取れます";
+    if(pr>=3){ const sm=(()=>{ try{ return Garden.wcSelfGift(id,g); }catch(e){ return ""; } })(); if(sm) note+=` ・ 自分にも: ${sm}`; }   // 変異・超変異のケーキ: 自分にも同じ効果
+    $("wcNote").textContent=note;
+  }
   else Garden.wcRefund(id,g);
 }
 $("wcBtn").addEventListener("click",openWorld);
@@ -10026,6 +10143,10 @@ const BTF_ART = (()=>{
   const leaf = (a,b,g) => `<svg viewBox="0 0 32 32">${glow(g)}<path d="M6 27L26 5" stroke="#7a5232" stroke-width="1.8"/>${[0,1,2,3,4,5].map(i=>{ const x=8+i*3.2, y=24.5-i*3.6; return `<path d="M${x} ${y} l-5 -2 M${x} ${y} l2 5 M${x} ${y} l-4 2 M${x} ${y} l1 -5" stroke="${i%2?a:b}" stroke-width="1.6" stroke-linecap="round"/>`; }).join("")}</svg>`;
   const wood = (bark,core,ring,g) => `<svg viewBox="0 0 32 32">${glow(g)}<path d="M5 11h18v12H5z" fill="${bark}"/><path d="M5 13h18M5 17h18M5 21h18" stroke="rgba(0,0,0,.18)" stroke-width="1"/><ellipse cx="5" cy="17" rx="3" ry="6" fill="${bark}"/><ellipse cx="23" cy="17" rx="4" ry="6" fill="${core}"/><ellipse cx="23" cy="17" rx="2.6" ry="4" fill="none" stroke="${ring}" stroke-width=".8"/><ellipse cx="23" cy="17" rx="1.2" ry="2" fill="none" stroke="${ring}" stroke-width=".8"/><path d="M14 11c1-3 4-4 6-3" stroke="#6aa83a" stroke-width="1.4" fill="none"/></svg>`;
   return {
+    present:`<svg viewBox="0 0 32 32">${glow(0)}<rect x="6" y="14" width="20" height="13" rx="1.5" fill="#d8323e"/><rect x="5" y="10.5" width="22" height="5" rx="1.2" fill="#ea4552"/><rect x="14.6" y="10.5" width="2.8" height="16.5" fill="#ffd24a"/><path d="M16 10.6c-3-5-8.4-4-6.2-.8 1.2 1.4 4.2 1.4 6.2.8zM16 10.6c3-5 8.4-4 6.2-.8-1.2 1.4-4.2 1.4-6.2.8z" fill="#ffd24a" stroke="rgba(0,0,0,.25)" stroke-width=".6"/></svg>`,
+    present2:`<svg viewBox="0 0 32 32">${glow(2)}<path d="M6.5 14v11c0 1.8 4.3 3.2 9.5 3.2s9.5-1.4 9.5-3.2V14z" fill="#fdf6e8" stroke="#d8b060" stroke-width=".5"/><g fill="#e8b83a"><circle cx="9" cy="19" r=".7"/><circle cx="12" cy="23.6" r=".7"/><circle cx="21" cy="20.6" r=".7"/><circle cx="23.4" cy="24.4" r=".7"/><circle cx="10.4" cy="26" r=".6"/></g><path d="M14.8 15.4h2.4v12.7h-2.4z" fill="#e0a820"/><path d="M5.6 11.6v2.6c0 1.9 4.6 3.4 10.4 3.4s10.4-1.5 10.4-3.4v-2.6z" fill="#fffaf0" stroke="#d8b060" stroke-width=".5"/><ellipse cx="16" cy="11.6" rx="10.4" ry="3.4" fill="#ffffff" stroke="#d8b060" stroke-width=".5"/><path d="M16 11.4c-2-4.6-8.2-4.8-6.4-1.2 1 1.8 4.2 1.8 6.4 1.2zM16 11.4c2-4.6 8.2-4.8 6.4-1.2-1 1.8-4.2 1.8-6.4 1.2z" fill="#f2c44a" stroke="#a87a10" stroke-width=".6"/><path d="M16 11.6l-2.2 4.4M16 11.6l2.2 4.4" stroke="#e0a820" stroke-width="1.4"/><circle cx="16" cy="11.3" r="1.6" fill="#ffd24a" stroke="#a87a10" stroke-width=".5"/><path d="M24 6l.5 1.3 1.3.5-1.3.5L24 9.6l-.5-1.3-1.3-.5 1.3-.5z" fill="#fff"/></svg>`,
+    momiwood:wood("#5e3a24","#efd8b4","#a8784a",0),
+    momiwood2:wood("#7a7070","#f6f2ea","#b8aca0",2),
     ume:fruit("#cfe070","#9ab236",0),
     ume2:`<svg viewBox="0 0 32 32">${glow(1)}<path d="M15 9c-1-3 1-6 4-6" stroke="#5a7a2a" stroke-width="1.5" fill="none"/>${[[5,6],[9,3],[13,6],[11,10],[7,10]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#ff9ab8"/>`).join("")}<circle cx="9" cy="7" r="1.3" fill="#ffe27a"/><defs><radialGradient id="u2g" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ffb040"/><stop offset="1" stop-color="#e0483a"/></radialGradient></defs><circle cx="12" cy="20" r="7" fill="url(#u2g)"/><circle cx="21" cy="19" r="6.4" fill="url(#u2g)"/><path d="M21 13v-2" stroke="#6a4a2a" stroke-width="1.2"/><path d="M12 13.5q1.2 6 0 13M21 13q1 5.5 0 12" stroke="#d0602a" stroke-width=".7" fill="none" opacity=".6"/><circle cx="9.5" cy="17" r="1.6" fill="#fff" opacity=".7"/><circle cx="19" cy="16.5" r="1.3" fill="#fff" opacity=".7"/><path d="M24 26q1.2 2 0 3.2q-1.2-1.2 0-3.2z" fill="#bfe8ff"/></svg>`,
     vgrape2:`<svg viewBox="0 0 32 32">${glow(2)}<path d="M16 2v5" stroke="#c8962a" stroke-width="1.8"/><path d="M16 5c3-3 8-2 9 1-4 1-7 0-9-1z" fill="#5fc08a"/><path d="M16 5c-3-2-7-1-8 1 3 1 6 0 8-1z" fill="#3a9a6a"/>${[[10,10,0],[16,9,1],[22,10,2],[13,15,3],[19,15,4],[10,20,1],[16,20,2],[22,20,0],[13,25,4],[19,25,3],[16,29,1]].map(([x,y,k])=>{ const c=[["#ff8aa8","#c8204a"],["#ffd27a","#d0801a"],["#9af08a","#2a9a3a"],["#8ac8ff","#2a5ad0"],["#d6a8ff","#7a3ad0"]][k]; return `<path d="M${x} ${y-3.4}L${x+3} ${y-1.2}L${x+2.2} ${y+2.6}L${x-2.2} ${y+2.6}L${x-3} ${y-1.2}Z" fill="${c[1]}"/><path d="M${x} ${y-3.4}L${x+3} ${y-1.2}L${x} ${y+.3}L${x-3} ${y-1.2}Z" fill="${c[0]}"/><circle cx="${x-1}" cy="${y-1.7}" r=".6" fill="#fff"/>`; }).join("")}</svg>`,
@@ -10063,6 +10184,10 @@ const BT_FOODS = [
   { id:"grapewood2", r:"GSR", name:"銘木の葡萄株", icon:"🪵", price:160000, up:"grapewood", src:"変異・超変異の三十年葡萄を斧で切る", lore:"変わった葡萄の古株。燻すと甘い香りがする。" },
   { id:"sugiwood", r:"HR", name:"百年杉の木材", icon:"🪵", price:80000, up:null, src:"百年杉を斧で切る", lore:"まっすぐで香りのよい杉の木材。工房で樽になる。" },
   { id:"sugiwood2", r:"GSR", name:"御神木の木材", icon:"🪵", price:320000, up:"sugiwood", src:"変異・超変異の百年杉を斧で切る", lore:"御神木から取れた木材。手に持つと、背すじが伸びる。" },
+  { id:"present", ev:true, r:"SR", name:"プレゼントの箱", icon:"🎁", price:5000, up:null, src:"クリスマスツリー ・ 工房", lore:"赤い紙に金色のリボン。開けると、なぜか甘いにおいがする。クリスマスケーキの材料になる。" },
+  { id:"present2", ev:true, r:"UR", name:"きらめくプレゼントの箱", icon:"🎁", price:20000, up:"present", src:"変異・超変異のクリスマスツリー ・ 工房", lore:"リボンが光の糸でできている箱。振ると、鈴の音がする。" },
+  { id:"momiwood", ev:true, r:"HR", name:"もみの木材", icon:"🪵", price:30000, up:null, src:"クリスマスツリーを斧で切る", lore:"まっすぐなもみの木材。工房で組むと、プレゼントの箱になる。" },
+  { id:"momiwood2", ev:true, r:"GSR", name:"雪のもみの木材", icon:"🪵", price:120000, up:"momiwood", src:"変異・超変異のクリスマスツリーを斧で切る", lore:"雪をまとったまま切り出した木材。いつまでも冷たく、きらきらしている。" },
   { id:"chip", r:"SR", name:"燻製チップ", icon:"🪵", price:10000, up:null, src:"工房", lore:"葡萄の古株を砕いたチップ。燻すと、おつまみになる。" },
   { id:"taru", r:"HR", name:"杉樽", icon:"🛢️", price:50000, up:null, src:"工房", lore:"百年杉で組んだ樽。お酒を仕込むと、杉の香りがうつる。" },
   { id:"chip2", r:"UR", name:"香木チップ", icon:"🪵", price:40000, up:"chip", src:"工房", lore:"銘木の葡萄株を砕いた、甘い香りのチップ。燻すと、煙まで紫に色づく。" },
@@ -10592,6 +10717,7 @@ const BTS = {
   bt_ume:  { id:"bt_ume", l0:"十年かけて根を張る梅の木。早春に白い花を咲かせ、そのあとは毎年、青い実をたっぷりつける。実は梅干しや梅酒に、古い幹は工房で炭になる。", l3:"花も実もほんのり紅い梅。香りが強く、梅酒にすると色まで美しく仕上がる。", l5:"枝の先まで金色に光る梅。実はひと粒ずつ蜜のように甘く、農園の守り木と呼ばれる。", mode:"イージー",   name:"十年梅",     n3:"紅梅",     n5:"金の梅",       icon:"🌸", kind:"ume",   yrs:10,  cost:1000000,  fruit:"ume",      wood:"umewood",   fN:5,  wN:3,  st:["芽","若木","成木","古木","実り"] },
   bt_grape:{ id:"bt_grape", l0:"格子に絡みながら、三十年かけて太くなる葡萄の古木。三年ごとに房いっぱいに実をつけ、ワインや干し葡萄になる。古い株は燻製のチップにも。", l3:"翡翠のように透きとおる緑の葡萄。冷やすと香りが立ち、すっきりとしたお酒になる。", l5:"ひと粒ごとに色の違う、宝石のような葡萄。光にかざすと虹のようにきらめく。", mode:"ノーマル", name:"三十年葡萄", n3:"翡翠葡萄", n5:"宝石葡萄",     icon:"🍇", kind:"grape", yrs:30,  cost:3000000,  fruit:"vgrape",   wood:"grapewood", fN:5,  wN:3,  st:["芽","つる","格子","古株","実り"] },
   bt_sugi: { id:"bt_sugi", l0:"百年かけて空へまっすぐ伸びる杉。落ちる葉は腐葉土に、切り出した木は樽や工房の材料になる。", l3:"幹も葉も銀色に光る杉。月の夜には、畑全体が白く照らされる。", l5:"百年を越えて神様が宿った杉。金色の葉が風に鳴り、そばにいるだけで心が落ち着く。", mode:"ハード",  name:"百年杉",     n3:"銀杉",     n5:"黄金の御神木", icon:"🌲", kind:"sugi",  yrs:100, cost:10000000, fruit:"sugileaf", wood:"sugiwood",  fN:5,  wN:3, st:["芽","若木","成木","古木","御神木"] },
+  bt_xmas: { id:"bt_xmas", ev:true, l0:"十年かけて育つもみの木。育ちきると飾りがともり、毎年、根もとにプレゼントの箱が届く。切り出した木は、工房で新しい箱になる。", l3:"雪の積もった段に、雪うさぎが集まってくるもみの木。根もとのかまくらには、いつも小さな灯りがともっている。", l5:"夜空ごと根づいたもみの木。枝先に星が宿り、てっぺんの三日月の下を、流れ星がひっきりなしに横切っていく。", mode:"日替わりのご褒美に苗木が付いたモード", name:"クリスマスツリー", n3:"雪うさぎのツリー", n5:"星降る夜のツリー", icon:"🎄", kind:"xmas", yrs:10, cost:1000000, fruit:"present", wood:"momiwood", fN:2, wN:3, st:["芽","若木","もみの木","ツリー","プレゼント"] },
 };
 for(const b of Object.values(BTS)){
   OBJS[b.id]={ id:b.id, name:b.name+"の苗木", icon:b.icon, area:null, cost:b.cost, unlock:BT_UNLOCK, tree:true,
@@ -10673,8 +10799,8 @@ function btGrow(t,ms){
   t.fr=(t.fr||0)+ms;
   if(t.fr>=btReNeed(t)){ t.fr=0; t.ready=true; }
 }
-let dbTree=null, dbMutAdd=0, dbSupAdd=0;   // 日替わり: いま届いているプレイの大木(10倍)・変異・超変異の上乗せ
-const btRate = t => effGrowth()*(t.mul||1)*(t.id===dbTree?10:1);
+let dbTree=null, dbTree2=null, dbMutAdd=0, dbSupAdd=0;   // 日替わり: いま届いているプレイの大木(10倍)・変異・超変異の上乗せ
+const btRate = t => effGrowth()*(t.mul||1)*(t.id===dbTree||t.id===dbTree2?10:1);
 /* dt のうち、9マスのどれかに水が効いていた時間 */
 function btWetMs(fi,gi,last,now,cov){
   const f=S.fields[fi]; let w=0;
@@ -10897,6 +11023,9 @@ const PAL={
   sugi:[ {leaf:["#1c4630","#2c6640","#4f9a58"], bark:["#b0603a","#5e2812"]},
          {leaf:["#365a6a","#5f8d9e","#a9d0dc"], bark:["#9a8a80","#4e403a"]},
          {leaf:["#8a6612","#c99a28","#ffe07a"], bark:["#c08a3a","#6e4612"]} ],
+  xmas:[ {leaf:["#174a2c","#23643a","#3f8c52"], bark:["#7a4a2a","#3e2412"], orn:["#e8344a","#ffd24a","#4aa8ff","#ffffff","#e8344a"], gar:"#ffd24a"},
+         {leaf:["#2e5a52","#4a7e74","#86b0a6"], bark:["#8a8078","#4a403a"], orn:["#eaf6ff","#9ac8ff","#c8d4e4","#ffffff","#7ab0ff"], gar:"#eef6ff"},
+         {leaf:["#1e3466","#284282","#4a6ab8"], bark:["#5a4e78","#241c3a"], orn:["#ffe07a","#ffffff","#bcd8ff","#ffe07a","#c8b8ff"], gar:"#eef6ff"} ],
 };
 const GEMS=[["#ff8aa8","#c8204a"],["#ffd27a","#d0801a"],["#9af08a","#2a9a3a"],["#8ac8ff","#2a5ad0"],["#d6a8ff","#7a3ad0"]];
 
@@ -10916,11 +11045,117 @@ function treeSVG(t,stage,v,W,H,cx,base){
     if(v===2) for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; o.push(`<path d="M${f1(cx)} ${f1(base-ht*.55)} L${f1(cx+Math.cos(a-.08)*W*.55)} ${f1(base-ht*.55+Math.sin(a-.08)*H*.55)} L${f1(cx+Math.cos(a+.08)*W*.55)} ${f1(base-ht*.55+Math.sin(a+.08)*H*.55)} Z" fill="#fff3b0" opacity=".14"/>`); }
     o.push(`<ellipse cx="${f1(cx)}" cy="${f1(base-ht*.55)}" rx="${f1(W*.62)}" ry="${f1(ht*.62)}" fill="url(#${id}g)"/>`);
   }
-  if(t==="sugi") (v===2?sugiGold:v===1?sugiSilver:sugi)(); else if(t==="ume") ume(); else (v===2?grapeGem:v===1?grapeJade:grape)();   // 葡萄と杉は、変異・超変異で形から変わる
+  if(t==="xmas") xmas(); else if(t==="sugi") (v===2?sugiGold:v===1?sugiSilver:sugi)(); else if(t==="ume") ume(); else (v===2?grapeGem:v===1?grapeJade:grape)();   // 葡萄と杉は、変異・超変異で形から変わる
   // きらめき
   if(v>0 && stage>=2) for(let i=0;i<(v===2?16:9);i++) o.push(star(cx+(R()-.5)*W*.95, base-ht*(.1+R()*.95), 2.5+R()*4, v===2?"#fffbd0":"#f0e0ff", R()*2));
   return o.join("");
 
+  /* --- クリスマスツリー: ふつう(飾りの木)・変異(雪うさぎ)・超変異(星降る夜)は、それぞれ別の形 --- */
+  function starD(x,y,r,ri,n=5){ const p=[]; for(let i=0;i<n*2;i++){ const a=-Math.PI/2+i*Math.PI/n, rr=i%2?ri:r; p.push(`${f1(x+Math.cos(a)*rr)} ${f1(y+Math.sin(a)*rr)}`); } return "M"+p.join(" L")+"Z"; };
+  function twinkle(x,y,r,c){ return `<path d="M${f1(x)} ${f1(y-r)} Q${f1(x+r*.15)} ${f1(y-r*.15)} ${f1(x+r)} ${f1(y)} Q${f1(x+r*.15)} ${f1(y+r*.15)} ${f1(x)} ${f1(y+r)} Q${f1(x-r*.15)} ${f1(y+r*.15)} ${f1(x-r)} ${f1(y)} Q${f1(x-r*.15)} ${f1(y-r*.15)} ${f1(x)} ${f1(y-r)}Z" fill="${c}"/>` }
+  function gift(x,w,h,c,rb,yb=base+2){ w*=1.35; h*=1.35; const y=yb-h;
+    return `<rect x="${f1(x-w/2)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="1" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>`
+      +`<rect x="${f1(x-w/2+1.2)}" y="${f1(y+2)}" width="${f1(w*.16)}" height="${f1(h-3.5)}" fill="#fff" opacity=".2"/>`
+      +`<rect x="${f1(x-w/2-1)}" y="${f1(y-2.2)}" width="${f1(w+2)}" height="3.6" rx="1" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>`
+      +`<rect x="${f1(x-1.3)}" y="${f1(y-2.2)}" width="2.6" height="${f1(h+2.2)}" fill="${rb}"/>`
+      +`<path d="M${f1(x)} ${f1(y-2.2)} c-2 -5.5 -7.5 -4.5 -5.4 -.6 1.2 1.7 3.6 1.2 5.4 .6z M${f1(x)} ${f1(y-2.2)} c2 -5.5 7.5 -4.5 5.4 -.6 -1.2 1.7 -3.6 1.2 -5.4 .6z" fill="${rb}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/><circle cx="${f1(x)}" cy="${f1(y-2.4)}" r="1.4" fill="${rb}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>`; };
+  function xmas(){
+    if(v===1){ xmasSnow(); return; } if(v===2){ xmasNight(); return; }
+    sugi();
+    if(stage<4) return;
+    const y1=base-ht*.3, cw=W*[0,.36,.6,.84,.86][stage-1], tri=t=>[top+(y1-top)*t, cw/2*(.28+.72*Math.pow(t,.85))];
+    const bez=(a,b,q,s)=>[(1-s)*(1-s)*a[0]+2*s*(1-s)*q[0]+s*s*b[0], (1-s)*(1-s)*a[1]+2*s*(1-s)*q[1]+s*s*b[1]];
+    for(let i=0;i<4;i++){   // 金のモールと電飾
+      const [ya,wa]=tri(.14+i*.21), [yb,wb]=tri(.3+i*.21), a=i%2?[cx+wa*.9,ya+3]:[cx-wa*.9,ya+3], b=i%2?[cx-wb*.9,yb+3]:[cx+wb*.9,yb+3], q=[cx,(a[1]+b[1])/2+10];
+      o.push(`<path d="M${f1(a[0])} ${f1(a[1])} Q${f1(q[0])} ${f1(q[1])} ${f1(b[0])} ${f1(b[1])}" stroke="#a87a10" stroke-width="3.4" fill="none" opacity=".6"/><path d="M${f1(a[0])} ${f1(a[1])} Q${f1(q[0])} ${f1(q[1])} ${f1(b[0])} ${f1(b[1])}" stroke="#ffd24a" stroke-width="2.2" stroke-dasharray="1.4 1" fill="none"/>`);
+      for(let k=1;k<9;k++){ const [x,y]=bez(a,b,[q[0],q[1]-6],k/9), c=["#ffe36a","#ff6a7a","#7ad0ff","#9af08a"][(k+i)%4]; o.push(`<circle cx="${f1(x)}" cy="${f1(y-3)}" r="3.4" fill="${c}" opacity=".3"/><circle cx="${f1(x)}" cy="${f1(y-3)}" r="1.4" fill="${c}"/><circle cx="${f1(x-.4)}" cy="${f1(y-3.4)}" r=".5" fill="#fff"/>`); }
+    }
+    const n=stage===5?16:11;
+    for(let i=0;i<n;i++){ const t=.18+R()*.78, [y0,w]=tri(t), x=cx+(R()*2-1)*w*.75, y=y0+5, k=i%4, c=P.orn[i%P.orn.length];
+      if(k===1){ o.push(`<path d="M${f1(x+2)} ${f1(y+6)} v-6 a2 2 0 0 0 -4 0" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M${f1(x+2)} ${f1(y+6)} v-6 a2 2 0 0 0 -4 0" stroke="#e8344a" stroke-width="1.9" stroke-dasharray="1.2 1.2" fill="none"/>`); continue; }   // 杖のキャンディ
+      if(k===3){ o.push(`<path d="M${f1(x)} ${f1(y)} l-4 -2.4 v4.8z M${f1(x)} ${f1(y)} l4 -2.4 v4.8z" fill="#d8323e" stroke="#7a1018" stroke-width=".5"/><path d="M${f1(x-.6)} ${f1(y)} l-2 5 M${f1(x+.6)} ${f1(y)} l2 5" stroke="#d8323e" stroke-width="1.2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.2" fill="#ff5a66"/>`); continue; }   // リボン
+      const r=2.6+R()*1.6;
+      o.push(`<rect x="${f1(x-1)}" y="${f1(y-r-1.6)}" width="2" height="1.8" fill="#d8b44a"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/><path d="M${f1(x-r)} ${f1(y)} q${f1(r)} ${f1(r*.6)} ${f1(r*2)} 0" stroke="#fff" stroke-width=".6" fill="none" opacity=".6"/><circle cx="${f1(x-r*.38)}" cy="${f1(y-r*.38)}" r="${f1(r*.3)}" fill="#fff" opacity=".8"/>`);
+    }
+    const sr=W*.065, sy=top-3;   // てっぺんの星と光
+    for(let i=0;i<8;i++){ const a=i*Math.PI/4+.2; o.push(`<path d="M${f1(cx)} ${f1(sy)} L${f1(cx+Math.cos(a-.12)*sr*2.6)} ${f1(sy+Math.sin(a-.12)*sr*2.6)} L${f1(cx+Math.cos(a+.12)*sr*2.6)} ${f1(sy+Math.sin(a+.12)*sr*2.6)}Z" fill="#fff4b0" opacity=".45"/>`); }
+    o.push(`<circle cx="${f1(cx)}" cy="${f1(sy)}" r="${f1(sr*1.6)}" fill="#fff4b0" opacity=".45"/><path d="${starD(cx,sy,sr,sr*.45)}" fill="#ffd24a" stroke="#b8820e" stroke-width=".9"/><path d="${starD(cx,sy-.5,sr*.5,sr*.22)}" fill="#fff6c8"/>`);
+    if(stage===5){   // ツリースカートとプレゼント
+      o.push(`<ellipse cx="${f1(cx)}" cy="${f1(base+1)}" rx="${f1(W*.3)}" ry="6.5" fill="#b01c2c"/><ellipse cx="${f1(cx)}" cy="${f1(base+1)}" rx="${f1(W*.3)}" ry="6.5" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 2.4"/>`);
+      o.push(gift(cx-W*.27,16,13,"#2e9a4a","#ffd24a"), gift(cx+W*.27,14,17,"#3a8ad8","#fff"), gift(cx-W*.1,22,15,"#d8323e","#ffd24a"), gift(cx+W*.1,18,10,"#ffd24a","#d8323e"), gift(cx+W*.4,10,8,"#f4f0e8","#2e9a4a"));
+    }
+  }
+  /* 変異: 雪うさぎのツリー。丸く垂れた雪の段に雪うさぎが乗り、根もとにかまくら */
+  function usagi(x,y,s=1,dir=1){   // 雪うさぎ(y は足もと)
+    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(dir*s)} ${f1(s)})"><path d="M-2.2 -5.4q-3.6-6-.6-7.6q2.2 2.6 1.6 7.2z" fill="#3e9a4a" stroke="#1e6a2e" stroke-width=".4"/><path d="M.4 -5.6q.6-6.8 3.8-6.6q.4 3.4-2.6 7z" fill="#52b85e" stroke="#1e6a2e" stroke-width=".4"/><path d="M-6.2 0q0-6.6 6.6-6.6q6.2 0 6.6 5q0 1.6-1.6 1.6z" fill="#fff" stroke="#b8cce0" stroke-width=".5"/><path d="M-4.6 -3q1.2-2.4 3.6-2.8" stroke="#eef6ff" stroke-width="1.1" fill="none"/><circle cx="3.6" cy="-3.6" r=".9" fill="#e8263c"/><circle cx="5.6" cy="-1.6" r=".5" fill="#ffb0b8" opacity=".8"/></g>`;
+  }
+  function xmasSnow(){
+    if(stage<3){ sugi(); return; }
+    const tw=[3,6,8,12,13][stage-1], bk=`url(#${id}b)`;
+    o.push(`<ellipse cx="${f1(cx)}" cy="${f1(base+3)}" rx="${f1(W*.44)}" ry="8" fill="#eef6ff"/><ellipse cx="${f1(cx-W*.05)}" cy="${f1(base+1)}" rx="${f1(W*.28)}" ry="4.5" fill="#fff"/>`);
+    o.push(limb([[cx,base+2],[cx,base-ht*.5],[cx,top+8]],tw,tw*.2,bk));
+    const n=[0,0,4,5,6][stage-1], cw=W*[0,0,.62,.8,.84][stage-1], tiers=[];
+    for(let i=0;i<n;i++){
+      const y=top+ht*(.02+i*.64/n), w=cw/2*(.32+.68*(i+1)/n), h=ht*.64/n*1.35;
+      const body=`M${f1(cx)} ${f1(y)} C${f1(cx+w*.35)} ${f1(y+h*.3)} ${f1(cx+w*.8)} ${f1(y+h*.65)} ${f1(cx+w)} ${f1(y+h)} Q${f1(cx)} ${f1(y+h*1.22)} ${f1(cx-w)} ${f1(y+h)} C${f1(cx-w*.8)} ${f1(y+h*.65)} ${f1(cx-w*.35)} ${f1(y+h*.3)} ${f1(cx)} ${f1(y)}Z`;
+      o.push(`<path d="${body}" fill="#163c38" transform="translate(1.5 3)" opacity=".5"/><path d="${body}" fill="${P.leaf[i%2?1:0]}"/>`);
+      let d=`M${f1(cx)} ${f1(y-1.5)} C${f1(cx+w*.35)} ${f1(y+h*.28)} ${f1(cx+w*.8)} ${f1(y+h*.6)} ${f1(cx+w*1.03)} ${f1(y+h*.95)}`;
+      const k=8+i*2; for(let j=k;j>=0;j--){ const x=cx-w*1.03+2.06*w*j/k, e=Math.abs(x-cx)/w; d+=` L${f1(x)} ${f1(y+h*(.42+.5*e*e)+(j%2?3.2:0))}`; }
+      d+=` C${f1(cx-w*.8)} ${f1(y+h*.6)} ${f1(cx-w*.35)} ${f1(y+h*.28)} ${f1(cx)} ${f1(y-1.5)}Z`;
+      o.push(`<path d="${d}" fill="#fbfdff" stroke="#c4d8ea" stroke-width=".6"/><path d="M${f1(cx-w*.15)} ${f1(y+h*.2)} Q${f1(cx-w*.5)} ${f1(y+h*.45)} ${f1(cx-w*.8)} ${f1(y+h*.78)}" stroke="#dcecf8" stroke-width="1.6" fill="none"/>`);
+      for(let j=0;j<3+i;j++){ const x=cx-w*.9+1.8*w*(j+.5)/(3+i), e=Math.abs(x-cx)/w, yy=y+h*(1-.08*(1-e*e))+1, l=3+R()*5; o.push(`<path d="M${f1(x-1.1)} ${f1(yy)} L${f1(x)} ${f1(yy+l)} L${f1(x+1.1)} ${f1(yy)}Z" fill="#e2f2ff" stroke="#a8c8e0" stroke-width=".4"/>`); }   // つらら
+      tiers.push([y,w,h]);
+    }
+    if(stage>=4){
+      for(let i=0;i<(stage===5?14:10);i++){ const [y,w,h]=tiers[Math.floor(R()*n)], x=cx+(R()*2-1)*w*.7, yy=y+h*(.7+R()*.2), c=P.orn[i%P.orn.length];
+        if(i%3===2){ o.push(`<g stroke="#ffffff" stroke-width="1.1" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M${f1(x-3.6)} ${f1(yy)} h7.2" transform="rotate(${a} ${f1(x)} ${f1(yy)})"/>`).join("")}</g><circle cx="${f1(x)}" cy="${f1(yy)}" r="1" fill="#9ac8ff"/>`); continue; }   // 雪の結晶の飾り
+        const r=2.4+R()*1.5; o.push(`<circle cx="${f1(x)}" cy="${f1(yy)}" r="${f1(r)}" fill="${c}" opacity=".85" stroke="#8aa8c4" stroke-width=".5"/><circle cx="${f1(x-r*.35)}" cy="${f1(yy-r*.35)}" r="${f1(r*.35)}" fill="#fff"/>`);
+      }
+      for(const [y,w,h] of tiers.slice(1)) for(let k=0;k<6;k++){ const s=(k+.5)/6, x=cx-w*.8+1.6*w*s, yy=y+h*(.55+.25*Math.pow(2*s-1,2)); o.push(`<circle cx="${f1(x)}" cy="${f1(yy)}" r="1.1" fill="#f4fbff" stroke="#b8cce0" stroke-width=".3"/>`); }   // 銀の玉の連なり
+      const sy=top-4, r=W*.075;   // てっぺんの雪の結晶
+      o.push(`<circle cx="${f1(cx)}" cy="${f1(sy)}" r="${f1(r*1.7)}" fill="#dff2ff" opacity=".55"/><g stroke="#f4fbff" stroke-width="2" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M${f1(cx-r)} ${f1(sy)} h${f1(r*2)}" transform="rotate(${a} ${f1(cx)} ${f1(sy)})"/>`).join("")}</g><g stroke="#9ac8ff" stroke-width="1" stroke-linecap="round">${[0,60,120,180,240,300].map(a=>`<path d="M${f1(cx+r*.6)} ${f1(sy)} l${f1(r*.28)} ${f1(-r*.24)} M${f1(cx+r*.6)} ${f1(sy)} l${f1(r*.28)} ${f1(r*.24)}" transform="rotate(${a} ${f1(cx)} ${f1(sy)})"/>`).join("")}</g><circle cx="${f1(cx)}" cy="${f1(sy)}" r="2" fill="#fff"/>`);
+      for(let i=0;i<18;i++) o.push(`<circle cx="${f1(cx+(R()-.5)*W*.95)}" cy="${f1(top+R()*(base-top))}" r="${f1(.8+R()*1.3)}" fill="#fff" opacity="${f1(.5+R()*.5)}"/>`);   // 降る雪
+      tiers.forEach(([y,w,h],i)=>{ if(i%2===0 && i<n-1) return; const s=i%3===0?-1:1, x=cx+s*w*(.38+R()*.18), e=Math.abs(x-cx)/w; o.push(usagi(x, y+h*(.42+.5*e*e)-.5, 1.25+.1*i, s)); });   // 段に乗った雪うさぎ
+    }
+    if(stage===5){
+      const kx=cx-W*.3, kb=base+2, kr=W*.14;   // かまくら
+      o.push(`<path d="M${f1(kx-kr)} ${f1(kb)} A${f1(kr)} ${f1(kr*.9)} 0 0 1 ${f1(kx+kr)} ${f1(kb)}Z" fill="#fbfdff" stroke="#b0c6dc" stroke-width=".8"/><path d="M${f1(kx-kr*.75)} ${f1(kb-kr*.35)} Q${f1(kx)} ${f1(kb-kr*.62)} ${f1(kx+kr*.75)} ${f1(kb-kr*.35)} M${f1(kx-kr*.45)} ${f1(kb-kr*.7)} Q${f1(kx)} ${f1(kb-kr*.85)} ${f1(kx+kr*.45)} ${f1(kb-kr*.7)}" stroke="#dbe8f4" stroke-width="1" fill="none"/><path d="M${f1(kx-kr*.36)} ${f1(kb)} A${f1(kr*.36)} ${f1(kr*.46)} 0 0 1 ${f1(kx+kr*.36)} ${f1(kb)}Z" fill="#4a2e1e"/><ellipse cx="${f1(kx)}" cy="${f1(kb-kr*.12)}" rx="${f1(kr*.26)}" ry="${f1(kr*.2)}" fill="#ffb84a" opacity=".75"/><circle cx="${f1(kx)}" cy="${f1(kb-kr*.14)}" r="${f1(kr*.08)}" fill="#fff2b0"/>`, usagi(kx+kr*1.2,kb,1.7,-1), usagi(kx-kr*1.1,kb,1.4,1));
+      o.push(gift(cx+W*.14,16,12,"#dfe9f5","#5a8ad8"), gift(cx+W*.33,12,16,"#7ab0e8","#ffffff"), gift(cx-W*.08,13,9,"#f4f8ff","#9ab6cc"));
+    }
+  }
+  /* 超変異: 星降る夜のツリー。夜空とオーロラを背に、月明かりの縁どりの細い段、星の飾り、てっぺんに三日月、流れ星 */
+  function xmasNight(){
+    if(stage<3){ sugi(); return; }
+    const tw=[3,6,8,11,12][stage-1], bk=`url(#${id}b)`, my=base-ht*.55;
+    o.push(`<radialGradient id="${id}n" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#34488e"/><stop offset=".7" stop-color="#16214f"/><stop offset="1" stop-color="#0a1030" stop-opacity="0"/></radialGradient><ellipse cx="${f1(cx)}" cy="${f1(my)}" rx="${f1(W*.52)}" ry="${f1(ht*.64)}" fill="url(#${id}n)"/>`);
+    if(stage>=4) ["#5affc8","#7ab8ff","#c88aff"].forEach((c,k)=>{ const y=my-ht*.36+k*8, d=`M${f1(cx-W*.44)} ${f1(y+6)} C${f1(cx-W*.2)} ${f1(y-10)} ${f1(cx)} ${f1(y+14)} ${f1(cx+W*.2)} ${f1(y-2)} S${f1(cx+W*.4)} ${f1(y-8)} ${f1(cx+W*.46)} ${f1(y+2)}`;
+      o.push(`<path d="${d}" stroke="${c}" stroke-width="8" fill="none" opacity=".16" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>`); });   // オーロラ
+    for(let i=0;i<22;i++){ const a=R()*Math.PI*2, rr=Math.sqrt(R()); o.push(`<circle cx="${f1(cx+Math.cos(a)*rr*W*.46)}" cy="${f1(my+Math.sin(a)*rr*ht*.56)}" r="${f1(.5+R()*.8)}" fill="#fff" opacity="${f1(.4+R()*.5)}"/>`); }   // 夜空の星
+    o.push(limb([[cx,base+2],[cx,base-ht*.5],[cx,top+8]],tw,tw*.2,bk));
+    const n=[0,0,5,7,7][stage-1], cw=W*[0,0,.5,.66,.68][stage-1], tiers=[];
+    for(let i=0;i<n;i++){
+      const y=top+ht*(.03+i*.66/n), w=cw/2*(.25+.75*(i+1)/n), h=ht*.66/n*1.5;
+      const d=`M${f1(cx)} ${f1(y)} Q${f1(cx+w*.45)} ${f1(y+h*.5)} ${f1(cx+w*1.05)} ${f1(y+h*.8)} q${f1(-w*.12)} ${f1(h*.2)} ${f1(-w*.32)} ${f1(h*.14)} Q${f1(cx)} ${f1(y+h*1.12)} ${f1(cx-w*.73)} ${f1(y+h*.94)} q${f1(-w*.2)} ${f1(h*.06)} ${f1(-w*.32)} ${f1(-h*.14)} Q${f1(cx-w*.45)} ${f1(y+h*.5)} ${f1(cx)} ${f1(y)}Z`;
+      o.push(`<path d="${d}" fill="#060c26" transform="translate(1.5 3)" opacity=".5"/><path d="${d}" fill="${P.leaf[i%2?1:0]}"/>`);
+      o.push(`<path d="M${f1(cx+w*.1)} ${f1(y+h*.08)} Q${f1(cx+w*.48)} ${f1(y+h*.52)} ${f1(cx+w*1.02)} ${f1(y+h*.8)}" stroke="#9ac0ff" stroke-width="1.3" fill="none" opacity=".75" stroke-linecap="round"/>`);   // 月明かりの縁
+      for(let k=0;k<3;k++){ const xx=cx+(R()-.4)*w*.9, yy=y+h*(.45+R()*.35); o.push(`<path d="M${f1(xx)} ${f1(yy)} l3 3.4 l3 -3.4" stroke="${P.leaf[2]}" stroke-width="1" fill="none" opacity=".55"/>`); }
+      tiers.push([y,w,h]);
+    }
+    if(stage>=4){
+      for(const [y,w,h] of tiers.slice(1)) for(let k=0;k<7;k++){ const s=(k+.5)/7, x=cx-w*.8+1.6*w*s, yy=y+h*(.62+.22*Math.pow(2*s-1,2)); o.push(`<circle cx="${f1(x)}" cy="${f1(yy)}" r="2.4" fill="#bcd8ff" opacity=".25"/><circle cx="${f1(x)}" cy="${f1(yy)}" r=".9" fill="#eef6ff"/>`); }   // 青白い電飾
+      for(let i=0;i<(stage===5?16:11);i++){ const [y,w,h]=tiers[1+Math.floor(R()*(n-1))], x=cx+(R()*2-1)*w*.72, yy=y+h*(.4+R()*.4), r=2.6+R()*1.6, c=["#ffe07a","#ffffff","#bcd8ff"][i%3];
+        o.push(`<circle cx="${f1(x)}" cy="${f1(yy)}" r="${f1(r*1.6)}" fill="${c}" opacity=".25"/><path d="${starD(x,yy,r,r*.45)}" fill="${c}" stroke="rgba(0,0,40,.35)" stroke-width=".4"/>`); }   // 星の飾り
+      const mr=W*.075, mx=cx, myy=top-7;   // 三日月と小さな星
+      o.push(`<circle cx="${f1(mx)}" cy="${f1(myy)}" r="${f1(mr*1.9)}" fill="#fff6c8" opacity=".25"/><path d="M${f1(mx)} ${f1(myy-mr)} A${f1(mr)} ${f1(mr)} 0 1 0 ${f1(mx)} ${f1(myy+mr)} A${f1(mr*.6)} ${f1(mr)} 0 1 1 ${f1(mx)} ${f1(myy-mr)}Z" fill="#fff4c0" stroke="#d8b860" stroke-width=".6" transform="rotate(-25 ${f1(mx)} ${f1(myy)})"/><path d="${starD(mx+mr*.9,myy-mr*.5,mr*.38,mr*.16)}" fill="#fff"/>`);
+      for(let i=0;i<3;i++){ const x=cx+W*(.18+R()*.24)*(i%2?-1:1), y=top+ht*(.05+R()*.3), dx=-(i%2?-1:1)*W*.12, dy=ht*.08;   // 流れ星
+        for(let k=0;k<6;k++) o.push(`<path d="M${f1(x+dx*k/6)} ${f1(y+dy*k/6)} L${f1(x+dx*(k+1)/6)} ${f1(y+dy*(k+1)/6)}" stroke="#fff" stroke-width="${f1(1.6-k*.22)}" opacity="${f1(.9-k*.14)}" stroke-linecap="round"/>`);
+        o.push(twinkle(x,y,2.6,"#fffbe0")); }
+    }else o.push(`<path d="${starD(cx,top-3,W*.04,W*.018)}" fill="#fff4c0"/>`);
+    if(stage===5){
+      o.push(gift(cx-W*.26,15,12,"#1c2e6e","#ffd24a"), gift(cx-W*.06,19,14,"#e8eeff","#6a5ad8"), gift(cx+W*.15,14,10,"#6a4ab8","#e8eeff"), gift(cx+W*.33,12,15,"#0e1a4a","#bcd8ff"));
+      for(let i=0;i<6;i++) o.push(twinkle(cx+(R()-.5)*W*.8, base-4-R()*18, 1.4+R()*1.4, "#fffbe0"));
+    }
+  }
   /* --- 銀杉: 平たい銀の葉の段が枝垂れる。てっぺんに三日月 --- */
   function sugiSilver(){
     if(stage<3){ sugi(); return; }
@@ -11050,8 +11285,8 @@ function treeSVG(t,stage,v,W,H,cx,base){
       o.push(`<path d="M${f1(cx-w*.15)} ${f1(ya+(yb-ya)*.35)} Q${f1(cx-w*.45)} ${f1(ya+(yb-ya)*.6)} ${f1(cx-w*.75)} ${f1(yb-5)}" stroke="${L[2]}" stroke-width="2.2" fill="none" opacity=".75" stroke-linecap="round"/>`);
       for(let k=0;k<3;k++){ const xx=cx+(R()-.3)*w*.9, yy=ya+(yb-ya)*(.4+R()*.4); o.push(`<path d="M${f1(xx)} ${f1(yy)} l4 4 l4 -4" stroke="${L[2]}" stroke-width="1.4" fill="none" opacity=".6"/>`); }
     }
-    if(stage>=4) for(let i=0;i<10;i++){ const yy=y0+(y1-y0)*(.3+R()*.65), xx=cx+(R()-.5)*cw*.55; o.push(`<ellipse cx="${f1(xx)}" cy="${f1(yy)}" rx="2.4" ry="3.2" fill="${v===2?"#fff2a8":"#9a6a3a"}"/><path d="M${f1(xx-2)} ${f1(yy)} h4" stroke="rgba(0,0,0,.25)"/>`); }
-    if(stage===5){   // しめ縄・紙垂・小さな札
+    if(stage>=4 && t!=="xmas") for(let i=0;i<10;i++){ const yy=y0+(y1-y0)*(.3+R()*.65), xx=cx+(R()-.5)*cw*.55; o.push(`<ellipse cx="${f1(xx)}" cy="${f1(yy)}" rx="2.4" ry="3.2" fill="${v===2?"#fff2a8":"#9a6a3a"}"/><path d="M${f1(xx-2)} ${f1(yy)} h4" stroke="rgba(0,0,0,.25)"/>`); }
+    if(stage===5 && t!=="xmas"){   // しめ縄・紙垂・小さな札
       const y=base-ht*.2, wl=tw*.62+3;
       o.push(`<path d="M${f1(cx-wl)} ${f1(y)} Q${f1(cx)} ${f1(y+11)} ${f1(cx+wl)} ${f1(y)}" stroke="#d9c38c" stroke-width="7" fill="none" stroke-linecap="round"/>`);
       for(let i=0;i<7;i++){ const t2=(i+.5)/7, x=cx-wl+2*wl*t2, yy=y+11*4*t2*(1-t2)*.5; o.push(`<path d="M${f1(x-2)} ${f1(yy-3)} L${f1(x+2)} ${f1(yy+3)}" stroke="#a88a50" stroke-width="1.6"/>`); }
@@ -11906,9 +12141,18 @@ const DB_OPEN_HARVEST = 100;   // 日替わりのご褒美が始まる累計収�
 const dailyOpen = () => S.totalHarvest>=DB_OPEN_HARVEST;
 const btOpen = () => S.totalHarvest>=BT_UNLOCK.harvest;
 const dailySapLeft = () => DBG_SAP_MAX - (S.dbSap && S.dbSap.d===dbgDay() ? S.dbSap.n : 0);
+const evXmas = () => new Date(Date.now()+9*3600000).getUTCMonth()===11;   // 12月(日本時間): クリスマスのイベント
+const dailyXmasLeft = () => DBG_SAP_MAX - (S.dbXmas && S.dbXmas.d===dbgDay() ? S.dbXmas.n : 0);
 function dailyGive(kind,lv){
   lv=Math.max(0,Math.min(2,lv|0)); let msg="";
-  if(kind==="sap"){
+  if(kind==="xmas"){   // 12月だけ: クリスマスツリーの苗木(ほかの苗木とは別に、1日3本まで)
+    const id="bt_xmas", b=BTS[id];
+    if(!btOpen()) return "";
+    if(dailyXmasLeft()<=0) return `${b.name}の苗木は、今日はもう${DBG_SAP_MAX}本もらいました`;
+    if(!(S.dbXmas && S.dbXmas.d===dbgDay())) S.dbXmas={ d:dbgDay(), n:0 };
+    S.dbXmas.n++; S.seeds[id]=(S.seeds[id]||0)+1; btBookMark(id); S.dbSapGot=(S.dbSapGot||0)+1;
+    msg=`${b.icon} ${b.name}の苗木を受け取りました ・ 今日はあと${dailyXmasLeft()}本`;
+  }else if(kind==="sap"){
     const id=DBG_TREE[lv], b=BTS[id];
     if(!btOpen()) return "";   // 大木が開くまでは苗木を渡さない
     if(dailySapLeft()<=0) return `${b.name}の苗木は、今日はもう${DBG_SAP_MAX}本もらいました`;
@@ -11945,8 +12189,8 @@ function consumeInbox(){
   for(const pk of pks){   // プレイごとに: そのプレイの大木だけ10倍・時短の上乗せ・変異の上乗せ
     const k=Math.max(0,Math.floor(Number(pk.k)||0)), a=Math.max(0,Number(pk.a)||0);
     const mm=Math.round(k*(minPerKey()+a)*otsuMul("Z3"));
-    dbTree=BTS[pk.t] ? pk.t : null; dbMutAdd=Math.min(.24,Math.max(0,Number(pk.m)||0)); dbSupAdd=Math.min(.024,Math.max(0,Number(pk.s)||0));
-    try{ if(mm>0) n=Math.max(n,applySkip(mm)); }finally{ dbTree=null; dbMutAdd=0; dbSupAdd=0; }
+    dbTree=BTS[pk.t] ? pk.t : null; dbTree2=BTS[pk.x] ? pk.x : null; dbMutAdd=Math.min(.24,Math.max(0,Number(pk.m)||0)); dbSupAdd=Math.min(.024,Math.max(0,Number(pk.s)||0));
+    try{ if(mm>0) n=Math.max(n,applySkip(mm)); }finally{ dbTree=null; dbTree2=null; dbMutAdd=0; dbSupAdd=0; }
     minutes+=mm; pkKeys+=k;
   }
   const nk=yzv("neko"), scr=nk ? Math.floor(screws*(1+nk/100)) : screws;   // 招き猫
@@ -14788,7 +15032,7 @@ yzAdd("R",{ id:"yz:fuyo", name:"腐葉土 ×5", art:FUYO.art, give:()=>{ S.fuyo=
 yzAdd("R",{ id:"yz:bincho", name:"備長炭 ×3", art:BINCHO.art, give:()=>{ S.bincho=(S.bincho||0)+3; S.workSeen=S.workSeen||{}; S.workSeen.bincho=1; return ""; } });
 yzAdd("R",{ id:"yz:rseed", name:"薔薇の種 ×5", art:roseSeedArt("#e8384f"), give:x=>{ const l=yzPick(YZ_ROSE_LV); roseGive(l,5); x.lab=`${CROP["rose_"+l].name}の種 ×5`; x.ic=ico({ art:roseSeedArt(CROP["rose_"+l].c1) }); return ""; } });
 yzAdd("R",{ id:"yz:coin", name:"薔薇ガチャコイン ×1万", icon:"🪙", give:()=>{ xAdd(S,"roseCoin",10000); S.roseCoinTotal=(S.roseCoinTotal||0)+10000; return ""; } });
-const yzDishes = () => DISHES.filter(d=>!d.bt && !d.rose && !d.secret && !/^rt_/.test(d.id));   // 千両箱から出る料理(ローズティーは出ない)
+const yzDishes = () => DISHES.filter(d=>!d.bt && !d.ev && !d.rose && !d.secret && !/^rt_/.test(d.id));   // 千両箱から出る料理(ローズティーは出ない)
 yzAdd("R",{ id:"yz:dish", name:"料理 ×3", icon:"🍱", give:x=>{ const d=yzPick(yzDishes()); if(!d) return ""; S.dishes[d.id]=S.dishes[d.id]||{}; S.dishes[d.id][0]=(S.dishes[d.id][0]||0)+3; x.lab=`${dishName(d,0)} ×3`; x.ic=dishIco(d,0); return ""; } });
 yzAdd("SR",{ id:"yz:fuyo2", name:"御神木の腐葉土 ×5", art:FUYO2.art, give:()=>{ S.fuyo2=(S.fuyo2||0)+5; S.workSeen=S.workSeen||{}; S.workSeen.fuyo2=1; return ""; } });
 yzAdd("SR",{ id:"yz:sap", name:"大木の苗木", icon:"🌳", give:x=>{ const id=yzPick(DBG_TREE), b=BTS[id]; S.seeds[id]=(S.seeds[id]||0)+1; btBookMark(id); x.lab=`${b.name}の苗木`; x.ic=b.icon; return ""; } });
@@ -15913,6 +16157,13 @@ const DISHES = [
     art:[`<svg viewBox="0 0 32 32"><path d="M9 6h14l-2 22c-.1 1.2-1 2-2.2 2h-5.6c-1.2 0-2.1-.8-2.2-2z" fill="#fdeef6" fill-opacity=".7" stroke="#b8d4e4" stroke-width=".7"/><path d="M9.7 12h12.6l-1.5 16c-.1 1-.9 1.6-1.9 1.6h-5.8c-1 0-1.8-.6-1.9-1.6z" fill="#e83a8a"/><ellipse cx="16" cy="12" rx="6.3" ry="1.2" fill="#ff7ab0"/><g fill="#3a1a1a"><circle cx="13" cy="16" r=".4"/><circle cx="17" cy="18" r=".4"/><circle cx="19" cy="22" r=".4"/><circle cx="14" cy="24" r=".4"/><circle cx="16" cy="21" r=".4"/></g><path d="M20 6l3-4 1 4z" fill="#8fd16a"/><path d="M19 13l4-10" stroke="#5fd08a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
          `<svg viewBox="0 0 32 32"><path d="M9 6h14l-2 22c-.1 1.2-1 2-2.2 2h-5.6c-1.2 0-2.1-.8-2.2-2z" fill="#fff0e8" fill-opacity=".7" stroke="#b8d4e4" stroke-width=".7"/><path d="M9.7 12h12.6l-1.5 16c-.1 1-.9 1.6-1.9 1.6h-5.8c-1 0-1.8-.6-1.9-1.6z" fill="#ff4a2a"/><ellipse cx="16" cy="12" rx="6.3" ry="1.2" fill="#ffb03a"/><path d="M12 26c0-4 2-6 4-6s4 2 4 6" fill="#ffcf3a" opacity=".8"/><path d="M16 6c-3-3-8-3-10 0 3 0 5 1 6 3 1-2 2-3 4-3zM16 6c3-3 8-3 10 0-3 0-5 1-6 3-1-2-2-3-4-3z" fill="#ff8a2a"/></svg>`,
          `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1e2448"/><path d="M24 3a3 3 0 1 0 2.6 4.6 2.4 2.4 0 1 1-2.6-4.6z" fill="#f4e7a4"/><circle cx="5" cy="6" r="0.5" fill="#ffffff"/><circle cx="9" cy="3" r="0.4" fill="#ffffff"/><circle cx="28" cy="16" r="0.4" fill="#ffffff"/><path d="M9 6h14l-2 22c-.1 1.2-1 2-2.2 2h-5.6c-1.2 0-2.1-.8-2.2-2z" fill="#e8ecf8" fill-opacity=".7" stroke="#b8d4e4" stroke-width=".7"/><path d="M9.7 12h12.6l-1.5 16c-.1 1-.9 1.6-1.9 1.6h-5.8c-1 0-1.8-.6-1.9-1.6z" fill="#f8f0ff"/><ellipse cx="16" cy="12" rx="6.3" ry="1.2" fill="#ffffff"/><g fill="#3a1a1a"><circle cx="13" cy="17" r=".35"/><circle cx="17" cy="19" r=".35"/><circle cx="19" cy="23" r=".35"/><circle cx="14" cy="24" r=".35"/><circle cx="16" cy="21" r=".35"/></g><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(0 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(45 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(90 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(135 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(180 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(225 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(270 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(315 9 8.4)"/><circle cx="9" cy="8.4" r="1.2" fill="#fff2a0"/></svg>`] },
+  { id:"xmascake", ev:true, name:"クリスマスケーキ", n3:"雪の女王のケーキ", n5:"聖夜のケーキ", icon:"🎂", ing:[["present",1],["wheat",1],["egg",1],["sugarcane",1],["strawberry",1],["cream",1]], eff:"XM", cost:300000, color:"#e8344a",
+    l0:"いちごと生クリームのケーキ。ひと口食べると、だれかに何かを贈りたくなる。",
+    l3:"雪の女王のケーキ。粉砂糖の雪がふわりと舞い、贈るほどに自分の心もあたたまる。",
+    l5:"聖夜のケーキ。ろうそくの灯りが消えないかぎり、贈りものは何度でもかえってくる。",
+    art:[`<svg viewBox="0 0 32 32"><ellipse cx="16" cy="27.6" rx="14.4" ry="3.3" fill="#e2d8cc"/><ellipse cx="16" cy="27.2" rx="13" ry="2.6" fill="#f8f4ee"/><path d="M4.5 17v7.8c0 2.1 5.2 3.6 11.5 3.6s11.5-1.5 11.5-3.6V17z" fill="#fffaf2"/><path d="M4.5 21.2c0 2.1 5.2 3.6 11.5 3.6s11.5-1.5 11.5-3.6" stroke="#f2c49a" stroke-width="1.3" fill="none"/><path d="M4.5 21.2c0 2.1 5.2 3.6 11.5 3.6s11.5-1.5 11.5-3.6" stroke="#e8344a" stroke-width=".7" stroke-dasharray="1.4 2.2" fill="none"/><path d="M22 18.5v8.6" stroke="#f4ece0" stroke-width="1.4"/><ellipse cx="16" cy="17" rx="11.5" ry="3.9" fill="#fff"/><g fill="#fff" stroke="#ead8c8" stroke-width=".4"><circle cx="5.6" cy="17.6" r="1.4"/><circle cx="8.4" cy="19.6" r="1.4"/><circle cx="12" cy="20.6" r="1.4"/><circle cx="16" cy="20.9" r="1.4"/><circle cx="20" cy="20.6" r="1.4"/><circle cx="23.6" cy="19.6" r="1.4"/><circle cx="26.4" cy="17.6" r="1.4"/></g><g fill="#e8263c" stroke="#9a1020" stroke-width=".4"><path d="M8.6 14.2c-1.6 0-2.2 1.9-1.2 3 .5.6 1.9.6 2.4 0 1-1.1.4-3-1.2-3z"/><path d="M23.4 14.2c-1.6 0-2.2 1.9-1.2 3 .5.6 1.9.6 2.4 0 1-1.1.4-3-1.2-3z"/><path d="M11.6 17.2c-1.5 0-2.1 1.8-1.1 2.8.5.5 1.7.5 2.2 0 1-1 .4-2.8-1.1-2.8z"/><path d="M20.4 17.2c-1.5 0-2.1 1.8-1.1 2.8.5.5 1.7.5 2.2 0 1-1 .4-2.8-1.1-2.8z"/></g><g fill="#ffd8a0"><circle cx="8.2" cy="15.6" r=".25"/><circle cx="9.1" cy="16.2" r=".25"/><circle cx="23" cy="15.6" r=".25"/><circle cx="23.9" cy="16.2" r=".25"/></g><g fill="#3e9a4a"><path d="M7.6 14.4l1-1.1 1 1.1z"/><path d="M22.4 14.4l1-1.1 1 1.1z"/></g><path d="M13.2 17.6l2.8-7.4 2.8 7.4c-1.8.7-3.8.7-5.6 0z" fill="#d8202e"/><path d="M13.6 16.8c1.6.5 3.2.5 4.8 0" stroke="#fff" stroke-width="1"/><circle cx="16" cy="10.6" r="1.8" fill="#ffd8b8"/><path d="M14.2 10.9c0 2.4 3.6 2.4 3.6 0-.6.6-3 .6-3.6 0z" fill="#fff"/><path d="M14.1 10c.2-2.6 3.6-2.6 3.8 0z" fill="#d8202e"/><path d="M17.9 9.9c.8-.6 1.6-.2 2 .8" stroke="#d8202e" stroke-width="1.1" fill="none"/><circle cx="20" cy="10.9" r=".8" fill="#fff"/><path d="M13.9 10h4.2" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><g fill="#2e8a46"><path d="M24.6 22.4c1.4-1.4 3-.6 3.4.4-1.2-.2-1.8.6-3.4-.4z"/><path d="M24.6 22.4c-.2-1.9 1.2-2.8 2.2-2.4-.8.8-.4 1.6-2.2 2.4z"/></g><circle cx="24.4" cy="22.6" r=".75" fill="#e8263c"/><circle cx="25.2" cy="23.2" r=".7" fill="#e8263c"/></svg>`,
+         `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.5" fill="#cfe4ff" opacity=".5"/><ellipse cx="16" cy="27.8" rx="14.4" ry="3.2" fill="#c8d4e2"/><ellipse cx="16" cy="27.4" rx="13" ry="2.5" fill="#eef3f8"/><path d="M4.2 26.6C4.2 15 9.2 8.6 16 8.6S27.8 15 27.8 26.6z" fill="#f6fbff" stroke="#a8c0d8" stroke-width=".6"/><path d="M16 8.6c4.6 1.6 8.6 7 9.4 18H27.8C27.8 15 22.8 8.6 16 8.6z" fill="#dbe9f6"/><path d="M4.2 24.6c1.4 1.6 2.6-.4 3.8 1.2 1.3-1.6 2.6.4 4 0 1.3 1.6 2.6-.6 4 .2 1.4-.8 2.7 1.4 4 0 1.3.6 2.6-1.6 4 .2 1.2-1 2.4.4 3.8-1.6v2H4.2z" fill="#e2f0ff" stroke="#b8d0e8" stroke-width=".4"/><g stroke="#7aa8dc" stroke-width="1.1" stroke-linecap="round"><path d="M11.6 18.2h8.8"/><path d="M13.8 14.4l4.4 7.6"/><path d="M18.2 14.4l-4.4 7.6"/></g><g stroke="#7aa8dc" stroke-width=".7" stroke-linecap="round"><path d="M19.2 18.2l1-1M19.2 18.2l1 1M12.8 18.2l-1-1M12.8 18.2l-1 1"/></g><circle cx="16" cy="18.2" r="1.1" fill="#b8d8ff"/><g fill="#eef4fa" stroke="#8a9cb0" stroke-width=".35"><circle cx="7.4" cy="21" r=".9"/><circle cx="9.6" cy="15.6" r=".9"/><circle cx="22.4" cy="15.6" r=".9"/><circle cx="24.6" cy="21" r=".9"/><circle cx="16" cy="12.4" r=".9"/><circle cx="16" cy="24.2" r=".9"/></g><path d="M11.4 9.4l1.2-4.6 2.2 2.4L16 3.2l1.2 4 2.2-2.4 1.2 4.6c-3 .9-6.2.9-9.2 0z" fill="#eef8ff" stroke="#7aa8dc" stroke-width=".6"/><circle cx="16" cy="3.4" r=".9" fill="#8ac8ff"/><circle cx="12.6" cy="5.2" r=".6" fill="#b8a8ff"/><circle cx="19.4" cy="5.2" r=".6" fill="#b8a8ff"/><g fill="#fff"><path d="M4 9l.5 1.3 1.3.5-1.3.5L4 12.6l-.5-1.3-1.3-.5 1.3-.5z"/><path d="M28 7l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z"/><circle cx="26" cy="13" r=".7"/><circle cx="6.4" cy="14.6" r=".6"/></g></svg>`,
+         `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.5" fill="#ffe27a" opacity=".45"/><g fill="#fff4b0" opacity=".6"><path d="M16 1l1.2 6-1.2 1-1.2-1z"/><path d="M3 9l5.6 2.6-.3 1.5-1.5-.1z"/><path d="M29 9l-5.6 2.6.3 1.5 1.5-.1z"/></g><ellipse cx="16" cy="28.2" rx="14.6" ry="3" fill="#c8921a"/><ellipse cx="16" cy="27.7" rx="13.2" ry="2.3" fill="#ffe07a"/><rect x="4.6" y="20.4" width="22.8" height="7" rx="1.6" fill="#fff8e8" stroke="#d8b060" stroke-width=".5"/><rect x="4.6" y="25.2" width="22.8" height="1.6" fill="#e0a820"/><g fill="#c81e3a"><circle cx="7.6" cy="22.6" r=".9"/><circle cx="12" cy="22.6" r=".9"/><circle cx="20" cy="22.6" r=".9"/><circle cx="24.4" cy="22.6" r=".9"/></g><path d="M16 21.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#ffd24a" stroke="#a86a0a" stroke-width=".4"/><rect x="8" y="14.6" width="16" height="6.4" rx="1.4" fill="#fffaf0" stroke="#d8b060" stroke-width=".5"/><rect x="8" y="18.8" width="16" height="1.3" fill="#e0a820"/><path d="M8 16.4h16" stroke="#c81e3a" stroke-width="1.4"/><path d="M16 16.4c-1.6-2.2-4-1.4-2.6.2.8.6 1.8.2 2.6-.2zM16 16.4c1.6-2.2 4-1.4 2.6.2-.8.6-1.8.2-2.6-.2z" fill="#e8344a" stroke="#8a1020" stroke-width=".35"/><rect x="11" y="9.6" width="10" height="5.6" rx="1.2" fill="#fffdf6" stroke="#d8b060" stroke-width=".5"/><rect x="11" y="13.4" width="10" height="1.1" fill="#e0a820"/><g fill="#fff6dc"><circle cx="13" cy="11.6" r=".7"/><circle cx="16" cy="11.6" r=".7"/><circle cx="19" cy="11.6" r=".7"/></g><g fill="#f2e6ff" stroke="#c8a8e8" stroke-width=".3"><rect x="12.6" y="5.6" width="1.4" height="4.2" rx=".3"/><rect x="15.3" y="4.6" width="1.4" height="5.2" rx=".3"/><rect x="18" y="5.6" width="1.4" height="4.2" rx=".3"/></g><g fill="#ffb02a"><path d="M13.3 3.4c.9 1 1 1.8 0 2.3-1-.5-.9-1.3 0-2.3z"/><path d="M16 2.2c.9 1 1 1.8 0 2.3-1-.5-.9-1.3 0-2.3z"/><path d="M18.7 3.4c.9 1 1 1.8 0 2.3-1-.5-.9-1.3 0-2.3z"/></g><g fill="#fffbe0"><path d="M27 15l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/><path d="M4.6 15.4l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/><circle cx="25" cy="6" r=".7"/><circle cx="7" cy="6.6" r=".6"/></g></svg>`] },
   { id:"pancake", name:"キーの木シロップのパンケーキ", n3:"千年パンケーキ", n5:"世界樹パンケーキ", icon:"🥞", ing:[["keytree", 1], ["wheat", 1], ["egg", 1], ["milk", 1], ["butter", 1]], eff:"N",
     l0:"キーの木の樹液から作ったシロップをたっぷり。一語打つごとのキーが、農園でいちばん高い作物ひとつぶんの値打ちになる。",
     l3:"千年キーの木のシロップ。打った言葉が、倍の重さのキーになって農園に届く。",
@@ -16161,10 +16412,10 @@ const roseTeaRecipeRow = () => ({ ic:"📜", nm:`ローズティーのレシピ 
   ds:"効果: ホーム画面とタイピングが、使った薔薇の色に染まる<br>材料: 🌹 薔薇×1(収穫したことのある色ごとに作れる)",
   keys:"<b>Enter</b> 買う", enter:buyRoseTea, shift:buyRoseTea });
 const roseTeaSeen = d => (S.harvestBy[d.rose]||0)>0 || Object.values(S.dishes[d.id]||{}).some(n=>n>0);
-const dishesAll = () => DISHES.filter(d=>!d.bt).concat(ROSE_TEAS.filter(roseTeaSeen), DISHES.filter(d=>d.bt));   // 大木の料理はローズティーの後
+const dishesAll = () => DISHES.filter(d=>!d.bt && !d.ev).concat(ROSE_TEAS.filter(roseTeaSeen), DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev));   // 大木の料理はローズティーの後。期間限定の料理は一番下
 /* 料理図鑑: ローズティーは料理のあとに1行にまとめ、色のマスを ← → で選ぶ(シークレットは作ってから載る) */
 const TEA_BOOK = { id:"teabook", teabook:true, name:"ローズティー", icon:"🌹", eff:"M", ing:[], art:ROSE_TEAS[4].art };
-const DBK = () => DISHES.filter(d=>!d.bt).concat([TEA_BOOK], DISHES.filter(d=>d.bt));
+const DBK = () => DISHES.filter(d=>!d.bt && !d.ev).concat([TEA_BOOK], DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev && dishMadeAny(d)));   // 期間限定の料理は一番下(作ってはじめて載る)
 const teaCells = () => ROSE_TEAS.filter(d=>!d.one).flatMap(d=>[[d,0],[d,3],[d,5]]).concat(ROSE_TEAS.filter(d=>d.one).map(d=>[d,0]));
 const teaMadeQ = () => ({0:teaCells().some(([d,t])=>t===0&&(S.dishMade[d.id]||{})[0]), 3:teaCells().some(([d,t])=>t===3&&(S.dishMade[d.id]||{})[3]), 5:teaCells().some(([d,t])=>t===5&&(S.dishMade[d.id]||{})[5])});
 let teaCur=0;
@@ -16176,14 +16427,14 @@ function teaBookDetail(quick){
   const lore = t===5 ? d.l5 : t===3 ? d.l3 : d.l0;
   const head=`<div class="btabs"><span class="btab on">ローズティー ${roseTeaN()} / ${cells.length}色</span></div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
-    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>
+    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>${made?roleRowOf(["ローズティー"]):""}
+    <div class="lore ${made?"":"unknown"}">${made?esc(lore):"その色の薔薇でローズティーを作ると、ここに載ります。"}</div>
     <dl>
-      <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
       <dt>効果</dt><dd>${made?effLine(d,t):"？？？"}</dd>
       <dt>効く時間</dt><dd>${fmtMin(dishMinOf(d,t))}</dd>
+      <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
       <dt>レシピ</dt><dd>${S.roseTeaRecipe?"持っている":`お店で買えます(${fmtNum(ROSE_TEA_COST)}キー)`}</dd>
-    </dl>
-    <div class="lore ${made?"":"unknown"}">${made?esc(lore):"その色の薔薇でローズティーを作ると、ここに載ります。"}</div>`;
+    </dl>`;
   return quick ? head : `<div class="rhead">${head}</div><div class="rgrid">${grid}</div>`;
 }
 /* 永遠のかまど: ローズティーは段階ごとに色が違うので「id@段階」で持つ(ふつうは id だけ) */
@@ -16361,6 +16612,7 @@ const EFFS = {
   V:{ nm:"ノーミス勝負のお守り", n:"ノーミス勝負(タイピング・TOEIC)でミスしても1回まで続く(効果中はランキングに載りません)", s:"ノーミス勝負(タイピング・TOEIC)でミスしても3回まで続く(効果中はランキングに載りません)" },
   "α":{ nm:"種が戻る",           n:"収穫すると20%で同じ種が1つ戻る(貴重品は除く)", s:"収穫すると、かならず同じ種が1つ戻る(貴重品は除く)" },
   "β":{ nm:"時間を進める",       n:"食べた瞬間、水が効いている畑が3時間進む",    m:"食べた瞬間、水が効いている畑が12時間進む", s:"食べた瞬間、水が効いている畑が1日進む" },
+  XM:{ nm:"サンタの気分", n:"効いているあいだに農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の効果の時間が半分にならない", s:"効いているあいだに農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の時間が半分にならない。投げた自分にも、同じ料理の効果が同じ時間かかる(もらった料理の枠)" },
   "γ":{ nm:"ガチャおかわり",     n:"ガチャ1回ごとに10%でもう1回",         s:"ガチャ1回ごとに50%でもう1回" },
   "ε":{ nm:"GUR が出やすい",     n:"わくわくガチャの GUR の確率 1.5倍",    s:"わくわくガチャの GUR の確率 3倍" },
   "μ":{ nm:"GHR が出やすい",     n:"ガチャの GHR の確率 1.5倍",            s:"ガチャの GHR の確率 3倍" },
@@ -16406,6 +16658,9 @@ function giftNow(){
   if(Date.now()>=b.until){ S.gift=null; return null; }
   return b;
 }
+/* サンタの気分(クリスマスケーキ): 料理の枠(もらった料理の枠もふくむ)にケーキの効果があるか。t: ケーキの段階(いちばん上) */
+function santaNow(){ const xs=buffList().filter(b=>DISH[b.d] && DISH[b.d].eff==="XM"); return xs.length ? xs.reduce((a,b)=>(b.t||0)>(a.t||0)?b:a) : null; }
+const wcPresentG = () => { const s=santaNow(); return s ? s.t : -1; };   // 投げた料理がプレゼントになるか(-1: ならない)
 /* 二段重ねのお弁当箱: 使っている間は、2つ目の効果を持てる */
 const bentoOn = () => (S.bentoUntil||0) > Date.now();
 function buff2Now(){
@@ -16618,6 +16873,8 @@ const WORKS = [
   { id:"w_chip2", out:"chip2", n:5, ing:[["grapewood2",1]], ds:"燻製チップの上位種。変異・超変異の燻製のおつまみの材料" },
   { id:"w_taru", out:"taru", n:1, ing:[["sugiwood",2]], ds:"日本酒と古酒の材料" },
   { id:"w_taru2", out:"taru2", n:1, ing:[["sugiwood2",2]], ds:"杉樽の上位種。変異・超変異の日本酒と古酒の材料" },
+  { id:"w_present", out:"present", n:3, ing:[["momiwood",1]], ds:"クリスマスケーキの材料" },
+  { id:"w_present2", out:"present2", n:3, ing:[["momiwood2",1]], ds:"プレゼントの箱の上位種。変異・超変異のクリスマスケーキの材料" },
 ];
 const workItem = out => WORK_KEEP[out] || FOOD[out];
 const workN = out => WORK_KEEP[out] ? (S[out]||0) : foodN(out);
@@ -16790,26 +17047,36 @@ function wcUse(id,g){ const st=S.dishes[id]; if(!st || !(st[g]>0) || !wcCanThrow
 function wcRefund(id,g){ S.dishes[id]=S.dishes[id]||{}; S.dishes[id][g]=(S.dishes[id][g]||0)+1; save(); }
 const wcGiftMin = (d,g) => Math.max(1, Math.round(dishMinOf(d,g)/2));   // もらった料理の効果は、食べたときの半分の時間
 const wcGiftHours = g => (g===5 ? 24 : g===3 ? 12 : 3)/2, wcGiftAdd = g => (g===5 ? 60 : g===3 ? 30 : 10)/2;   // 時間を進める・効果を延ばす料理も、もらうと半分
-const wcLabel = (id,g) => { const d=DISH[id]; if(!d) return null;
-  const eff = d.eff==="β" ? `受け取った瞬間、水が効いている畑が${fmtMin(wcGiftHours(g)*60)}進む` : d.eff==="P8" ? `受け取った瞬間、今かかっている料理の効果が${fmtMin(wcGiftAdd(g))}延びる` : effText(d,g);
-  return { html:`${dishIco(d,g)} ${esc(dishName(d,g))}`, eff, min: instantEff(d.eff) ? "" : fmtMin(wcGiftMin(d,g)) }; };
+const wcLabel = (id,g,pr) => { const d=DISH[id]; if(!d) return null; const k=pr?2:1;   // pr: プレゼント(時間が半分にならない)
+  const eff = d.eff==="β" ? `受け取った瞬間、水が効いている畑が${fmtMin(wcGiftHours(g)*k*60)}進む` : d.eff==="P8" ? `受け取った瞬間、今かかっている料理の効果が${fmtMin(wcGiftAdd(g)*k)}延びる` : effText(d,g);
+  return { html:`${dishIco(d,g)} ${esc(dishName(d,g))}`, eff, min: instantEff(d.eff) ? "" : fmtMin(pr?dishMinOf(d,g):wcGiftMin(d,g)) }; };
+/* プレゼント(変異・超変異のクリスマスケーキ): 投げた自分にも、同じ料理の効果を同じ時間(もらった料理の枠) */
+function wcSelfGift(id,g){
+  const d=DISH[id]; if(!d) return "";
+  let msg;
+  if(d.eff==="β"){ const h=wcGiftHours(g)*2; tick(); advanceAll(h*HOUR,true); msg=`水が効いている畑が ${fmtMin(h*60)} 進みました`; }
+  else if(d.eff==="P8"){ const bs=buffList(); if(!bs.length) return ""; const add=wcGiftAdd(g)*2; for(const x of bs) x.until+=add*60000; msg=`かかっている効果が ${fmtMin(add)} 延びました`; }
+  else { const dm=dishMinOf(d,g); S.gift={ d:id, t:g, until:Date.now()+dm*60000, from:"自分" }; msg=`${effText(d,g)}(${fmtMin(dm)})`; }
+  save(); try{ renderAll(); }catch(e){}
+  return msg;
+}
 const wcTaken = key => !!(S.wcTaken && S.wcTaken[key]);
 /* 受け取る: 効果は食べたときと同じで、時間は半分。自分の料理の枠は使わない(もらった料理は1つだけ。新しくもらうと入れ替わる) */
 function wcReceive(m){
   const d=DISH[m.d], g=+m.g||0; if(!d || !wcCanThrow(m.d) || wcTaken(m.key)) return null;
   let msg;
   if(d.eff==="β"){
-    const hours = wcGiftHours(g);   // もらった料理は半分
+    const hours = wcGiftHours(g)*(m.pr?2:1);   // もらった料理は半分(プレゼントは、そのまま)
     tick(); advanceAll(hours*HOUR,true);
     msg=`水が効いている畑が ${fmtMin(hours*60)} 進みました`;
   }else if(d.eff==="P8"){
     const bs=buffList(); if(!bs.length) return "今かかっている料理の効果がないので、受け取れません(効果を延ばす料理です)";
-    const add = wcGiftAdd(g);   // もらった料理は半分
+    const add = wcGiftAdd(g)*(m.pr?2:1);   // もらった料理は半分(プレゼントは、そのまま)
     for(const x of bs) x.until+=add*60000;
     msg=`かかっている効果が ${fmtMin(add)} 延びました`;
   }else{
     if(m.d==="rt_barabara") S.baraSeen=true;
-    const old=giftNow(), dm=wcGiftMin(d,g);
+    const old=giftNow(), dm=m.pr?dishMinOf(d,g):wcGiftMin(d,g);
     S.gift={ d:m.d, t:g, until:Date.now()+dm*60000, from:String(m.n||"").slice(0,10) };
     msg=`${effText(d,g)}(${fmtMin(dm)})`+(old?` ・ 前にもらった ${dishName(DISH[old.d],old.t)} と入れ替わりました`:"");
   }
@@ -16989,10 +17256,10 @@ root.querySelectorAll("#g-cookTabs .tab").forEach(t=>t.addEventListener("click",
 /* ---- お店のレシピ ---- */
 function recipeRows(){   // ローズティーのレシピは一番下
   const a=recipeRows0(); if(S.roseTeaRecipe) return a;
-  return (DISHES.some(d=>!S.recipes[d.id]) ? a : []).concat([roseTeaRecipeRow()]);
+  return (a.length===1 && a[0].locked ? [] : a).concat([roseTeaRecipeRow()]);
 }
 function recipeRows0(){
-  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)));   // 大木の料理は、大木と一緒に並ぶ
+  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)) && (!d.ev || (evXmas() && meets(BT_UNLOCK))));   // 期間限定の料理(クリスマスケーキ)は、12月のあいだ、大木と一緒に並ぶ   // 大木の料理は、大木と一緒に並ぶ
   if(!left.length) return [{ ic:"📜", nm:"すべてのレシピを持っています", ds:kb("料理(0)で作れます","料理で作れます"), keys:"", locked:true, enter:()=>{}, shift:()=>{} }];
   return left.map(d=>{
     const has=!!S.recipes[d.id], cost=recipeCost(d);
@@ -17011,14 +17278,25 @@ function buyRecipe(id){
 
 /* ---- 料理図鑑(Space の2番目) ---- */
 let dbookCur=0, dbookTier=0;
-const dishBookGot = () => DISHES.reduce((a,d)=>a+[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
+const dishesN = (ev=true) => DISHES.filter(d=>ev || !d.ev).length;   // 数える料理(実績では期間限定を数えない)
+const dishBookGot = (ev=true) => DISHES.reduce((a,d)=>a+(d.ev && !ev?0:1)*[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
 const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).length>0;
 /* ---- 図鑑の検索: 名前の一部で絞り込む ----
    ひらがな・カタカナ、全角・半角、大文字・小文字は区別しない。まだ見つけていない名前(変異・超変異・上位種も)では見つからない */
 const normQ = v => String(v||"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/\s+/g,"");
-const qHit = (names,q) => !q || names.some(n=>normQ(n).includes(q));
+const qIn = (n,q) => { const x=normQ(n); return x.includes(q) && !(x==="超変異" && q==="変異"); };   // 「変異」で探したときは、超変異の印では見つけない
+const qHit = (names,q) => !q || names.some(n=>qIn(n,q));
 /* [段階, 名前]: 作物は 0 / 3 変異 / 5 超変異、食材は 0 / 1 上位種、料理は 0 / 3 / 5 */
-function cropBookEntries(c){
+function cropBookEntries(c){   // ロールの名前でも探せる(図鑑に載っているものだけ)。「上位種」「変異」「超変異」は、見つけている品だけ(その段階で開く)
+  const e=cropBookEntries0(c); if(!e.length) return e;
+  const up=c.food && upOf(c.id), k=c.rosebook ? 0 : e[0][0], q=[];
+  if(up && bookSeen(up)) q.push([1,"上位種"]);
+  if(c.rosebook){ const cs=roseCells(); for(const t of [3,5]){ const i=cs.findIndex(([id,tt])=>tt===t && roseSeen(id,t)); if(i>=0) q.push(["r"+i, t===3?"変異":"超変異"]); } }
+  else if(c.bigtree){ for(const t of [3,5]) if(btBookQ(c.id,t)) q.push([t, t===3?"変異":"超変異"]); }
+  else if(!c.food && !c.treasure){ for(const t of [3,5]) if(qCount(c.id,t)>0) q.push([t, t===3?"変異":"超変異"]); }
+  return e.concat(cropRoles(c).map(r=>[k,r]), q);
+}
+function cropBookEntries0(c){
   if(c.rosebook) return bookSeen(c) ? [[0,"薔薇"]].concat(roseCells().map(([id,t],i)=>roseSeen(id,t)?["r"+i,qName(id,t)]:null).filter(Boolean)) : [];
   if(c.food){ const up=upOf(c.id); return [bookSeen(c)&&[0,c.name], up&&bookSeen(up)&&[1,up.name]].filter(Boolean); }
   if(c.bigtree){ const b=BTS[c.id]; return bookSeen(c) ? [[0,b.name]].concat(btBookQ(c.id,3)?[[3,b.n3]]:[], btBookQ(c.id,5)?[[5,b.n5]]:[]) : []; }
@@ -17027,11 +17305,11 @@ function cropBookEntries(c){
   if(!c.treasure){ if(qCount(c.id,3)>0) out.push([3,qName(c.id,3)]); if(qCount(c.id,5)>0) out.push([5,qName(c.id,5)]); }
   return out;
 }
-const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean)); const m=S.dishMade[d.id]||{}; return [0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); };
+const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean), [3,5].map(q=>{ const i=teaCells().findIndex(([x,t])=>t===q && (S.dishMade[x.id]||{})[t]); return i<0 ? null : ["c"+i, q===3?"変異":"超変異"]; }).filter(Boolean)); const m=S.dishMade[d.id]||{}, e=[0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); return e.length ? e.concat(dishRoles(d).map(r=>[e[0][0],r]), [3,5].filter(t=>m[t]).map(t=>[t, t===3?"変異":"超変異"])) : e; };
 const cropBookNames = c => cropBookEntries(c).map(e=>e[1]);
 const dishBookNames = d => dishBookEntries(d).map(e=>e[1]);
 /* 検索に合った名前(ふつうの名前を先に見る) */
-const qMatch = (entries,q) => q ? entries.find(([,n])=>normQ(n).includes(q))||null : null;
+const qMatch = (entries,q) => q ? entries.find(([,n])=>qIn(n,q))||null : null;
 /* 変異・超変異・上位種の名前で見つかったときは、一覧にその名前を添える */
 const qAlt = m => m && m[0] ? `<small class="qalt">${esc(m[1])}</small>` : "";
 /* 見つかった名前の段階を、図鑑の右側に出す */
@@ -17058,7 +17336,7 @@ function renderDbook(){
   const DL=DBK(), q=normQ(dbookQ), dh=bookHits(DL, dishBookNames, q, dbookCur); dbookCur=dh.cur;
   $("g-dbookQn").textContent = q ? `${dh.hits.length}件` : "";
   const got=dishBookGot();
-  $("g-dbookRate").textContent=`料理図鑑 ${got} / ${DISHES.length*3+3}`;
+  $("g-dbookRate").textContent=`料理図鑑 ${got} / ${dishesN()*3+3}`;
   $("g-dbookList").phtml=DL.map((d,i)=>{
     const m=d.teabook?teaMadeQ():(S.dishMade[d.id]||{}), known=d.teabook?roseTeaN()>0:dishMadeAny(d);
     const marks=`<span class="qm d0${m[0]?" on":""}">${QMI.dot}</span><span class="qm mut${m[3]?" on":""}">${QMI.spark}</span><span class="qm sup${m[5]?" on":""}">${QMI.spark}</span>`;
@@ -17072,14 +17350,14 @@ function renderDbook(){
   $("g-dbookDetail").innerHTML=`
     <div class="btabs">${gradesOf(d).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${(S.dishMade[d.id]||{})[q]?"":" dim"}" data-t="${q}">${gradeName(q)}</span>`).join("")}</div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
-    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>
+    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>${made?roleRowOf(dishRoles(d)):""}
+    <div class="lore ${made?"":"unknown"}">${made?esc(lore):(t===5?"作物をすべて超変異に、食材をすべて上位種にして作ると、ここに載ります。":t===3?"作物をすべて変異に、食材をすべて上位種にして作ると、ここに載ります。":"一度作ると、ここに説明が書き込まれます。")}</div>
     <dl>
-      <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
       <dt>効果</dt><dd>${effLine(d,t)}</dd>
       <dt>効く時間</dt><dd>${effKnown(d,t)?durTxt:"？？？"}</dd>
-      <dt>レシピ</dt><dd>${d.rose?"いりません(その色の薔薇を咲かせると作れます)":S.recipes[d.id]?"持っている":d.bt&&!meets(BT_UNLOCK)?"累計収穫1万で、お店に並びます":`お店で買えます(${fmtNum(recipeCost(d))}キー)`}</dd>
-    </dl>
-    <div class="lore ${made?"":"unknown"}">${made?esc(lore):(t===5?"作物をすべて超変異に、食材をすべて上位種にして作ると、ここに載ります。":t===3?"作物をすべて変異に、食材をすべて上位種にして作ると、ここに載ります。":"一度作ると、ここに説明が書き込まれます。")}</div>`;
+      <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
+      <dt>レシピ</dt><dd>${d.rose?"いりません(その色の薔薇を咲かせると作れます)":S.recipes[d.id]?"持っている":d.ev?`12月のあいだ、お店で買えます(${fmtNum(recipeCost(d))}キー)`:d.bt&&!meets(BT_UNLOCK)?"累計収穫1万で、お店に並びます":`お店で買えます(${fmtNum(recipeCost(d))}キー)`}</dd>
+    </dl>`;
   keepVisible($("g-dbookList"));
 }
 function dbookKey(e){
@@ -17127,7 +17405,7 @@ function renderBuff(){
   applyTheme();
   if(!b && gf){   // もらった料理だけ
     const dg=DISH[gf.d]; el.hidden=false; el.className="buff"+(gf.t===5?" sup":gf.t===3?" mut":"");
-    el.innerHTML=`🎁 ${dishIco(dg,gf.t)} ${esc(EFFS[dg.eff].nm)} <b>${fmtLeft(gf.until-Date.now())}</b>`; el.title=`${gf.from}さんからもらった ${dishName(dg,gf.t)}: ${effText(dg,gf.t)}`;
+    el.innerHTML=`🎁 ${dishIco(dg,gf.t)} ${esc(EFFS[dg.eff].nm)} <b>${fmtLeft(gf.until-Date.now())}</b>`; el.title=`${gf.from==="自分"?"自分にプレゼントした":gf.from+"さんからもらった"} ${dishName(dg,gf.t)}: ${effText(dg,gf.t)}`;
     return;
   }
   if(!b){ el.hidden=true; return; }
@@ -17292,26 +17570,53 @@ function roseBookDetail(quick){
     : `${ROSE_LVNAME[r.lv]}の薔薇の種が咲くとき、${t===5?+(pSup(mutK(r.id))*100).toFixed(2):+(pMut(mutK(r.id))*100).toFixed(1)}% の確率で${t===5?"超変異":"変異"}します`;
   const head=`<div class="btabs"><span class="btab on">薔薇 ${roseGot()} / ${cells.length}色</span></div>
     <div class="bic q${t}">${got?icoQ(r,t):"❔"}</div>
-    <div class="bnm">${got?esc(qName(id,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>
+    <div class="bnm">${got?esc(qName(id,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>${got?roleRowOf(["薔薇"]):""}
+    <div class="lore ${got?"":"unknown"}">${got?esc(loreOf(r,t)):"まだ咲かせたことがありません。咲かせると、名前と説明がわかります。"}</div>
     <dl>
       <dt>収穫</dt><dd>${fmtNum(n)}輪</dd>
       <dt>売値</dt><dd>${fmtNum(priceOf(id,t))}キー</dd>
       <dt>育つまで</dt><dd>${fmtDur(r.hours*HOUR)}</dd>
       <dt>咲く条件</dt><dd>${cond}</dd>
-    </dl>
-    <div class="lore ${got?"":"unknown"}">${got?esc(loreOf(r,t)):"まだ咲かせたことがありません。咲かせると、名前と説明がわかります。"}</div>`;
+    </dl>`;
   return quick ? head : `<div class="rhead">${head}</div><div class="rgrid">${grid}</div>`;
 }
 /* 実績で数えるもの */
 const roseHarv = () => ROSE_ALL.reduce((a,r)=>a+(S.harvestBy[r.id]||0),0);
 const roseQGot = t => ROSES.some(r=>qCount(r.id,t)>0) ? 1 : 0;
 const roseSecGot = () => ROSE_SECRET.some(r=>qCount(r.id,0)>0) ? 1 : 0;
-const FOOD_BOOK = (()=>{ const bt=FOODS.filter(f=>!f.up && f.bt), i=bt.findIndex(f=>f.src==="工房");   // 大木の食材は最後に、材料 → できたものの順。腐葉土と梅の炭は工房の品の先頭に
+const FOOD_BOOK = (()=>{ const bt=FOODS.filter(f=>!f.up && f.bt);
+  for(const b of Object.values(BTS)) if(b.ev) for(const k of ["fruit","wood"]){   // 期間限定の木の実と木材は、ほかの大木の実・木材の後ろに(木の並びに合わせる)
+    const a=bt.findIndex(f=>f.id===b[k]); if(a<0) continue; const [x]=bt.splice(a,1);
+    const ids=Object.values(BTS).filter(y=>!y.ev).map(y=>y[k]); let j=-1; bt.forEach((f,n)=>{ if(ids.includes(f.id)) j=n; }); bt.splice(j+1,0,x);
+  }
+  const i=bt.findIndex(f=>f.src==="工房");   // 大木の食材は最後に、材料 → できたものの順。腐葉土と梅の炭は工房の品の先頭に
   bt.splice(i<0?bt.length:i, 0, ...WORK_FOODS.filter(f=>!f.up));
   return FOODS.filter(f=>!f.up && !f.bt).sort((a,b)=>a.price-b.price).concat(bt); })();
-const BT_BOOK = Object.values(BTS).map(b=>({ id:b.id, name:b.name, bigtree:true, art:`<svg viewBox="30 14 220 220">${btArt(b.kind,5,0,200,200,140,226)}</svg>` }));
+const BT_BOOK = Object.values(BTS).map(b=>({ id:b.id, ev:!!b.ev, name:b.name, bigtree:true, art:`<svg viewBox="30 14 220 220">${btArt(b.kind,5,0,200,200,140,226)}</svg>` }));
 let btBookT=0;   // 図鑑の大木: 0 ふつう / 1 変異 / 2 超変異
-const BOOK_CROPS = CROPS.filter(c=>!c.treasure).sort((a,b)=>a.price-b.price).concat([ROSE_BOOK], BT_BOOK, FOOD_BOOK, CROPS.filter(c=>c.treasure));
+const BOOK_ALL = CROPS.filter(c=>!c.treasure).sort((a,b)=>a.price-b.price).concat([ROSE_BOOK], BT_BOOK, FOOD_BOOK, CROPS.filter(c=>c.treasure));
+let BOOK_CROPS = BOOK_ALL;   // 図鑑に並べるもの: 期間限定(イベント)の品は、手に入れてはじめて載る
+function bookCropsSync(){
+  const cur=BOOK_CROPS[bookCur], up=c=>c.food && upOf(c.id);
+  BOOK_CROPS=BOOK_ALL.filter(c=>!c.ev || bookSeen(c) || (up(c) && bookSeen(up(c))));
+  bookCur=Math.max(0,BOOK_CROPS.indexOf(cur));
+}
+/* ロール: 図鑑の品の分類。名前の下に並べ、検索窓にロールの名前を打つと、そのロールの品が全部出る */
+const BT_FRUITS = () => Object.values(BTS).map(b=>b.fruit), BT_WOODS = () => Object.values(BTS).map(b=>b.wood);
+const DRINK_IDS = ["tropical","smoothie","gingertea","matchalatte","strawmilk","lemonade","melonsoda","grapejuice"];   // 飲み物(お酒ではないもの)
+function cropRoles(c){   // 図鑑(作物・食材・大木など)
+  const r = c.bigtree ? ["大木"] : c.rosebook ? ["薔薇"] : c.treasure ? ["貴重品"]
+    : c.food ? [BT_FRUITS().includes(c.id) ? "木の実" : BT_WOODS().includes(c.id) ? "木材" : (c.work || c.src==="工房") ? "工房" : isPrepFood(c.id) ? "仕込み" : "食材"]
+    : ["作物"];
+  return c.ev ? r.concat(["イベント"]) : r;
+}
+function dishRoles(d){   // 料理図鑑
+  const r = d.teabook || d.rose ? ["ローズティー"] : isDrinkD(d.id) ? ["酒"] : /^Z[1-3]$/.test(d.eff) ? ["おつまみ"] : DRINK_IDS.includes(d.id) ? ["飲み物"] : ["料理"];
+  return d.ev ? r.concat(["イベント"]) : r;
+}
+const roleChip = x => x==="イベント" ? `<span class="bev">🎄 イベント</span>` : `<span class="brl">${x}</span>`;
+const roleRowOf = rs => `<div class="broles">${rs.map(roleChip).join("")}</div>`;
+const roleRow = c => roleRowOf(cropRoles(c));   // 名前の下のロールの行
 const bookSeen = c => c.bigtree ? !!(S.btBook && S.btBook[c.id]) : c.rosebook ? ROSE_ALL.some(r=>(S.harvestBy[r.id]||0)>0 || [0,3,5].some(t=>roseSeen(r.id,t))) : c.food ? (c.work ? workSeen(c.id) : (S.got[c.id]||0)>0) : c.treasure ? tre(c.id)>0 : (isUnlocked(c)||S.harvestBy[c.id]>0);
 let bookCur=0, bookTier=0, foodUp=false;   // foodUp: 食材の図鑑で上位種を見ているか
 /* 図鑑の印(絵にして、どの印も同じ高さにそろえる) */
@@ -17385,9 +17690,10 @@ const LORE_Q3 = {
 };
 const loreOf = (c,t) => t===0 ? c.lore : t===5 ? SUPER[c.id].lore : (t===3 ? MUTANT[c.id].lore : (t===4 ? LORE_Q3[c.id] : LORE_Q[c.id][t-1]));
 /* 図鑑の埋まり具合: got 埋まった項目 / all 全項目(作物×品質・変異・貴重品) */
-function bookProgress(){
+function bookProgress(ev=true){   // ev: 期間限定の品も数えるか(図鑑の表示・番付は数える。実績は数えない)
   let got=0, all=0;
-  for(const c of BOOK_CROPS){
+  for(const c of BOOK_ALL){
+    if(c.ev && !ev) continue;
     if(c.rosebook){ for(const t of [0,3,5]){ all++; if(ROSE_ALL.some(r=>roseSeen(r.id,t))) got++; }   /* 薔薇は ふつう・変異・超変異 の3項目(どの色でもよい) */ continue; }
     if(c.bigtree){ for(const q of [0,3,5]){ all++; if(btBookQ(c.id,q)) got++; } continue; }   // 大木は ふつう・変異・超変異 の3項目
     if(c.food){ for(const f of [c, upOf(c.id)]){ if(!f) continue; all++; if(bookSeen(f)) got++; } continue; }
@@ -17397,6 +17703,7 @@ function bookProgress(){
   return { got, all };
 }
 function renderBook(){
+  bookCropsSync();
   const q=normQ(bookQ), bh=bookHits(BOOK_CROPS, cropBookNames, q, bookCur); bookCur=bh.cur;
   $("g-bookQn").textContent = q ? `${bh.hits.length}件` : "";
   const { got:gotAll, all:allEntries }=bookProgress();
@@ -17427,13 +17734,13 @@ function renderBook(){
     const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}</div>`;
     $("g-bookDetail").innerHTML = tabs + (fk ? `
       <div class="bic${f.up?" q2":""}">${ico(f)}</div>
-      <div class="bnm">${esc(f.name)}</div>
+      <div class="bnm">${esc(f.name)}</div>${roleRow(c)}
+      <div class="lore">${esc(f.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(f.work?(S[f.id]||0):foodN(f.id))}個</dd>
         <dt>売値</dt><dd>${f.work?"売れません":fmtNum(f.price)+"キー"}</dd>
         <dt>手に入れ方</dt><dd>${f.work?f.how:foodHow(f)}</dd>
-      </dl>
-      <div class="lore">${esc(f.lore)}</div>`
+      </dl>`
     : `<div class="bic">❔</div><div class="bnm">？？？</div>
        <div class="lore unknown">${f.bt ? `${f.src==="工房"?"工房で作る":f.src==="仕込み"?"仕込みで作る":/斧/.test(f.src)?f.src+"と取れる":f.src+"から収穫できる"}品です。手に入れると、名前がわかります。` : isPrepFood(f.id)?"料理の仕込みで作る食材です。一度作ると、名前がわかります。":`わくわくガチャ(レア度 ${f.r})から出る${f.up?"上位種の":""}食材です。引き当てると、名前がわかります。`}</div>`);
     keepVisible($("g-bookList"));
@@ -17442,17 +17749,18 @@ function renderBook(){
   if(c.bigtree){   // 大木: ふつう / 変異 / 超変異 を ← → で切り替える
     const b=BTS[c.id], q=[0,3,5][btBookT], nm=[b.name,b.n3,b.n5][btBookT], seen=btBookQ(c.id,q);
     const tabs=`<div class="btabs">${["ふつう","変異","超変異"].map((x,i)=>`<span class="btab${i?(i===1?" mut":" sup"):""}${i===btBookT?" on":""}${btBookQ(c.id,[0,3,5][i])?"":" dim"}" data-t="${i}">${x}</span>`).join("")}</div>`;
-    const how=(meets(BT_UNLOCK)?"":"累計収穫1万で大木が解放されると、")+`タイピングの日替わりのご褒美で、${b.mode}に苗木が付いた日にもらえます`;
+    const how=(meets(BT_UNLOCK)?"":"累計収穫1万で大木が解放されると、")+(b.id==="bt_xmas" ? "12月のあいだ、タイピングの日替わりのご褒美で、スコアアタックかタイムアタックのどれかに苗木が付きます" : `タイピングの日替わりのご褒美で、${b.mode}に苗木が付いた日にもらえます`);
     $("g-bookDetail").innerHTML = tabs + (known ? `
       <div class="bic${btBookT?" q2":""}"><span class="cart btbic">${seen||!btBookT ? `<svg viewBox="30 14 220 220">${btArt(b.kind,5,btBookT,200,200,140,226)}</svg>` : "❔"}</span></div>
-      <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>
+      <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>${seen||!btBookT ? roleRow(c) : ""}
+      ${seen||!btBookT ? `<div class="lore">${esc([b.l0,b.l3,b.l5][btBookT])}</div>` : ""}
       <dl>
         <dt>実らせた数</dt><dd>${fmtNum((S.btRipeBy||{})[c.id]||0)}本</dd>
         <dt>育つまで</dt><dd>${b.yrs}年 ・ 収穫したあとは、${b.yrs/10}年たつとまた実る</dd>
         <dt>手に入れ方</dt><dd>${how}</dd>
         <dt>早く育てる</dt><dd>${b.mode}で遊ぶと10倍早く育つ ・ 腐葉土でも早く育つ</dd>
         ${btBookT?`<dt>なり方</dt><dd>実った瞬間に${btBookT===1?"変異":"超変異"}することがあります</dd>`:""}
-      </dl>${seen||!btBookT ? `<div class="lore">${esc([b.l0,b.l3,b.l5][btBookT])}</div>` : ""}` : `<div class="bic">❔</div><div class="bnm">？？？</div>
+      </dl>` : `<div class="bic">❔</div><div class="bnm">？？？</div>
        <div class="lore unknown">${how}。苗木を手に入れると、名前がわかります。</div>`);
     keepVisible($("g-bookList"));
     return;
@@ -17468,14 +17776,14 @@ function renderBook(){
     $("g-bookDetail").innerHTML = known ? `
       <div class="btabs"><span class="btab on">貴重品 GHR</span></div>
       <div class="bic q2">${ico(c)}</div>
-      <div class="bnm">${esc(c.name)}</div>
+      <div class="bnm">${esc(c.name)}</div>${roleRow(c)}
+      <div class="lore">${esc(c.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(n)}個</dd>
         <dt>効果</dt><dd>${esc(c.eff.text)}</dd>
         <dt>今の合計</dt><dd>${effVal(c.id)}${c.eff.unit}${c.eff.cap!=null&&effVal(c.id)>=c.eff.cap?"(上限)":""}</dd>
         <dt>育つまで</dt><dd>${fmtDur(c.hours*HOUR)}</dd>
-      </dl>
-      <div class="lore">${esc(c.lore)}</div>`
+      </dl>`
     : `<div class="bic">❔</div><div class="bnm">？？？</div>
        <div class="lore unknown">ガチャの GHR(0.03%)から出る種を育てると手に入ります。</div>`;
     keepVisible($("g-bookList"));
@@ -17494,14 +17802,14 @@ function renderBook(){
     $("g-bookDetail").innerHTML=`
       <div class="btabs">${QORDER.filter(q=>qOk(c.id,q)).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${qCount(c.id,q)>0?"":" dim"}" data-t="${q}">${q===5?"超変異":(q===3?"変異":(q?QUALITY[q].mark:"ふつう"))}</span>`).join("")}</div>
       <div class="bic q${t}">${isMutT(t)?(mutKnown?icoQ(c,t):`<span class="mutq${t===5?" supq":""}">？</span>`):ico(c)}${t&&!isMutT(t)?`<span class="bq">${QUALITY[t].mark}</span>`:""}</div>
-      <div class="bnm">${isMutT(t)&&!mutKnown?"？？？":qName(c.id,t)}</div>
+      <div class="bnm">${isMutT(t)&&!mutKnown?"？？？":qName(c.id,t)}</div>${isMutT(t)&&!mutKnown?"":roleRow(c)}
+      <div class="lore ${n>0?"":"unknown"}">${n>0?esc(loreOf(c,t)):(t===5?`まだ超変異を収穫したことがありません。${esc(c.name)}を千回育てて、一度出会えるかどうか。`:t===3?`まだ変異を収穫したことがありません。${esc(c.name)}を育て続けていると、いつか姿を見せます。`:`まだ「${esc(qName(c.id,t))}」を収穫したことがありません。初めて収穫すると、ここに説明が書き込まれます。`)}</div>
       <dl>
         <dt>${t===5?"超変異の収穫":(t===3?"変異の収穫":"この品質の収穫")}</dt><dd>${fmtNum(n)}個</dd>
         <dt>売値</dt><dd>${fmtNum(priceOf(c.id,t))}キー${t===5?"(☆☆☆の10倍・自動売却されません)":t===3?"(☆☆☆の3倍・自動売却されません)":(t?`(ふつうの${Math.round((QUALITY[t].mult-1)*100)}%増し)`:"")}</dd>
         <dt>育つまで</dt><dd>${fmtDur(c.hours*HOUR)}</dd>
         <dt>穫れる条件</dt><dd>${cond}</dd>
-      </dl>
-      <div class="lore ${n>0?"":"unknown"}">${n>0?esc(loreOf(c,t)):(t===5?`まだ超変異を収穫したことがありません。${esc(c.name)}を千回育てて、一度出会えるかどうか。`:t===3?`まだ変異を収穫したことがありません。${esc(c.name)}を育て続けていると、いつか姿を見せます。`:`まだ「${esc(qName(c.id,t))}」を収穫したことがありません。初めて収穫すると、ここに説明が書き込まれます。`)}</div>`;
+      </dl>`;
   }
   keepVisible($("g-bookList"));
 }
@@ -17612,15 +17920,15 @@ const GOALS = [
   { cat:"ガチャ", ser:"r", id:"rHR",   ic:"💎", nm:"ひと味ちがう",     ds:"ガチャでHRの種を引く",        need:1, now:()=>gotRarity("HR"),  rw:3000 },
   { cat:"ガチャ", ser:"r", id:"rUR",   ic:"💎", nm:"ウルトラレア",     ds:"ガチャでURの種を引く",        need:1, now:()=>gotRarity("UR"),  rw:10000 },
   { cat:"ガチャ", ser:"r", id:"rGSR",  ic:"👑", nm:"黄金の引き",       ds:"ガチャでGSRの種を引く",       need:1, now:()=>gotRarity("GSR"), rw:30000 },
-  { cat:"図鑑", id:"b10",  ic:"📖", nm:"図鑑づくり",       ds:"図鑑を10項目うめる",           need:10,  now:()=>bookProgress().got, rw:3000 },
-  { cat:"図鑑", id:"b30",  ic:"📖", nm:"図鑑が育ってきた", ds:"図鑑を30項目うめる",           need:30,  now:()=>bookProgress().got, rw:10000 },
-  { cat:"図鑑", id:"b60",  ic:"📖", nm:"分厚い図鑑",       ds:"図鑑を60項目うめる",           need:60,  now:()=>bookProgress().got, rw:30000 },
-  { cat:"図鑑", id:"b100", ic:"📚", nm:"図鑑の大家",       ds:"図鑑を100項目うめる",          need:100, now:()=>bookProgress().got, rw:100000 },
-  { cat:"図鑑", id:"b200", ic:"📚", nm:"図鑑の生き字引",   ds:"図鑑を200項目うめる",          need:200, now:()=>bookProgress().got, rw:500000 },
-  { cat:"図鑑", id:"b300", ic:"📚", nm:"図鑑の守り人",     ds:"図鑑を300項目うめる",          need:300, now:()=>bookProgress().got, rw:2000000 },
-  { cat:"図鑑", id:"bAll", ic:"🏆", nm:"図鑑コンプリート", ds:"図鑑をすべてうめる",           need:()=>bookProgress().all, now:()=>bookProgress().got, rw:5000000 },
-  { cat:"図鑑", id:"cb35", ic:"📖", nm:"料理図鑑づくり",     ds:"料理図鑑を35項目うめる",       need:35,   now:()=>dishBookGot(), rw:50000 },
-  { cat:"図鑑", id:"cbAll",ic:"🏆", nm:"料理図鑑コンプリート", ds:"料理図鑑をすべてうめる",     need:()=>DISHES.length*3+3, now:()=>dishBookGot(), rw:3000000 },
+  { cat:"図鑑", id:"b10",  ic:"📖", nm:"図鑑づくり",       ds:"図鑑を10項目うめる",           need:10,  now:()=>bookProgress(false).got, rw:3000 },
+  { cat:"図鑑", id:"b30",  ic:"📖", nm:"図鑑が育ってきた", ds:"図鑑を30項目うめる",           need:30,  now:()=>bookProgress(false).got, rw:10000 },
+  { cat:"図鑑", id:"b60",  ic:"📖", nm:"分厚い図鑑",       ds:"図鑑を60項目うめる",           need:60,  now:()=>bookProgress(false).got, rw:30000 },
+  { cat:"図鑑", id:"b100", ic:"📚", nm:"図鑑の大家",       ds:"図鑑を100項目うめる",          need:100, now:()=>bookProgress(false).got, rw:100000 },
+  { cat:"図鑑", id:"b200", ic:"📚", nm:"図鑑の生き字引",   ds:"図鑑を200項目うめる",          need:200, now:()=>bookProgress(false).got, rw:500000 },
+  { cat:"図鑑", id:"b300", ic:"📚", nm:"図鑑の守り人",     ds:"図鑑を300項目うめる",          need:300, now:()=>bookProgress(false).got, rw:2000000 },
+  { cat:"図鑑", id:"bAll", ic:"🏆", nm:"図鑑コンプリート", ds:"図鑑をすべてうめる(イベントの品を除く)",           need:()=>bookProgress(false).all, now:()=>bookProgress(false).got, rw:5000000 },
+  { cat:"図鑑", id:"cb35", ic:"📖", nm:"料理図鑑づくり",     ds:"料理図鑑を35項目うめる",       need:35,   now:()=>dishBookGot(false), rw:50000 },
+  { cat:"図鑑", id:"cbAll",ic:"🏆", nm:"料理図鑑コンプリート", ds:"料理図鑑をすべてうめる(イベントの品を除く)",     need:()=>dishesN(false)*3+3, now:()=>dishBookGot(false), rw:3000000 },
   { cat:"料理", id:"ce1",  ic:"🍽️", nm:"いただきます",       ds:"料理を食べる",                 need:1,    now:()=>S.ateCount||0,  rw:500 },
   { cat:"料理", id:"ce1000",ic:"🍽️", nm:"食いしん坊",        ds:"料理を合計1,000回食べる",      need:1000, now:()=>S.ateCount||0,  rw:500000 },
   { cat:"料理", id:"cm1",  ic:"🍳", nm:"はじめての料理",     ds:"料理を作る",                   need:1,    now:()=>S.cookCount||0, rw:1000 },
@@ -17629,10 +17937,10 @@ const GOALS = [
   { cat:"料理", id:"cr10", ic:"📜", nm:"レシピ集め",         ds:"10種類のレシピを買う",         need:10,   now:()=>Object.keys(S.recipes||{}).length+(S.roseTeaRecipe?1:0), rw:10000 },
   { cat:"料理", id:"cm100",ic:"🍳", nm:"料理人",             ds:"料理を合計100回作る",          need:100,  now:()=>S.cookCount||0, rw:30000 },
   { cat:"料理", ser:"cmx", id:"cmm",  ic:"✦",  nm:"ふしぎな味",         ds:"変異の料理を作る",             need:1,    now:()=>DISHES.some(d=>(S.dishMade[d.id]||{})[3])?1:0, rw:30000 },
-  { cat:"料理", id:"crAll",ic:"📜", nm:"レシピ全集",         ds:"すべてのレシピを買う",         need:()=>DISHES.length+1, now:()=>Object.keys(S.recipes||{}).length+(S.roseTeaRecipe?1:0), rw:100000 },
+  { cat:"料理", id:"crAll",ic:"📜", nm:"レシピ全集",         ds:"すべてのレシピを買う(イベントの品を除く)",         need:()=>dishesN(false)+1, now:()=>Object.keys(S.recipes||{}).filter(k=>!(DISH[k]&&DISH[k].ev)).length+(S.roseTeaRecipe?1:0), rw:100000 },
   { cat:"料理", id:"cm1000",ic:"👨‍🍳", nm:"料理長",           ds:"料理を合計1,000回作る",        need:1000, now:()=>S.cookCount||0, rw:100000 },
   { cat:"料理", id:"cm10k",ic:"👨‍🍳", nm:"料理の鉄人",         ds:"料理を合計10,000回作る",       need:1e4,  now:()=>S.cookCount||0, rw:1000000 },
-  { cat:"料理", id:"cdAll",ic:"🏆", nm:"全メニュー制覇",     ds:"すべての料理を作る(段階はどれでも)", need:()=>DISHES.length+1, now:()=>DISHES.filter(dishMadeAny).length+(roseTeaN()?1:0), rw:1000000 },
+  { cat:"料理", id:"cdAll",ic:"🏆", nm:"全メニュー制覇",     ds:"すべての料理を作る(段階はどれでも・イベントの品を除く)", need:()=>dishesN(false)+1, now:()=>DISHES.filter(d=>!d.ev && dishMadeAny(d)).length+(roseTeaN()?1:0), rw:1000000 },
   { cat:"料理", ser:"cmx", id:"cms",  ic:"🌈", nm:"奇跡の味",           ds:"超変異の料理を作る",           need:1,    now:()=>DISHES.some(d=>(S.dishMade[d.id]||{})[5])?1:0, rw:200000 },
   { cat:"農園づくり", id:"o1", ic:"💦", nm:"畑の道具",     ds:"スプリンクラーか案山子を置く", need:1, now:()=>FS().some(f=>KEYS.some(k=>f[k].obj))?1:0, rw:500 },
   { cat:"農園づくり", id:"f2", ic:"🎫", nm:"畑を広げる",   ds:"畑を2枚にする",                need:2, now:()=>FS().length, rw:1000 },
@@ -18618,7 +18926,7 @@ function debugStart2(){
   save();
 }
 function alive(){ if(kitN("fridge")>0){ fridgeKeep(); save(); } }
-return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
+return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
   wcGoalPicks:()=>[
     { name:"不思議な肥料と摩訶不思議な肥料", ic:ico(GUR.mfert), give:()=>{ S.sfert=(S.sfert||0)+1; S.mfert=(S.mfert||0)+1; } },
     { name:GUR.bento.name, ic:ico(GUR.bento), give:()=>{ S.bento=(S.bento||0)+1; } },
@@ -21783,9 +22091,11 @@ function burst(x,y,n,o){
 const ring=(x,y,col,r)=>{ if(!RM&&cfg.on&&top) add({ k:"ring", x, y, vx:0, vy:0, g:0, dr:0, life:.45, age:0, sz:r||46, col, top:1 }); };
 function ambient(dt,sc){
   if(RM || baraNow()) return;   // バラバラのあいだは、花びらと破片だけ(extras)
-  const rate = sc==="garden" ? (night()?1.1:1.6) : sc==="poem" ? 1.6 : sc==="toeic" ? 2.2 : sc==="game" ? 1.6 : sc==="battle" ? 0 : 5;
+  const xm = sc==="game" && document.body.classList.contains("xmas-play");   // クリスマスのプレイ画面: 雪
+  const rate = xm ? 7 : sc==="garden" ? (night()?1.1:1.6) : sc==="poem" ? 1.6 : sc==="toeic" ? 2.2 : sc==="game" ? 1.6 : sc==="battle" ? 0 : 5;
   amb+=dt*rate*(MOB?.5:1);
   while(amb>=1){ amb-=1;
+    if(xm){ add({ k:"dot", x:rnd(-40,W), y:-10, vx:rnd(-8,22), vy:rnd(36,90), g:0, dr:0, life:rnd(9,15), age:0, sz:rnd(1,2.4), col:"255,255,255", al:.75, amb:1, ph:R()*6 }); continue; }
     if(sc==="garden"){
       if(night()) add({ k:"fly", x:rnd(0,W), y:rnd(H*.25,H*.95), vx:rnd(-14,14), vy:rnd(-10,10), g:0, dr:0, life:rnd(5,9), age:0, sz:rnd(1.6,2.6), col:"190,255,120", ph:R()*6, amb:1 });
       else add({ k:"dot", x:rnd(-20,W), y:rnd(H*.3,H), vx:rnd(6,22), vy:rnd(-16,-4), g:0, dr:0, life:rnd(6,10), age:0, sz:rnd(1.2,2.4), col:"255,250,210", al:.55, amb:1, ph:R()*6 });
@@ -21872,7 +22182,9 @@ function vis(name,arg){
   if(name==="type"){ if(sc==="game"){ streak++; requestAnimationFrame(()=>{ const d=document.querySelector("#romaji .done"); if(!d) return; const r=d.getBoundingClientRect(); if(r.width) burst(r.right,r.top+r.height*.55,streak>40?5:3,{ ang:-Math.PI/2, spread:1.1, v0:60, v1:190, g:520, col:baraNow()?["255,90,120","255,180,200","214,40,70"]:GREEN, l0:.2, l1:.45, s0:1, s1:2 }); }); } return; }   // 打つたびに小さな火花(輪や光は、打っている途中には出さない)
   if(name==="done"){
     const s=document.querySelector("#plate .screw:not(.out):not(.gone)"), c=s&&center(s);
-    if(c){ burst(c[0],c[1],MOB?12:22,{ v0:90, v1:340, g:620, col:GOLD, l0:.35, l1:.8, s0:1.2, s1:2.8 }); ring(c[0],c[1],"255,196,84",44); }
+    const xm=document.body.classList.contains("xmas-play"), XM=["232,52,74","46,170,90","255,214,110","255,255,255"];
+    if(c){ burst(c[0],c[1],MOB?12:22,{ v0:90, v1:340, g:620, col:xm?XM:GOLD, l0:.35, l1:.8, s0:1.2, s1:2.8 }); ring(c[0],c[1],xm?"255,90,110":"255,196,84",44); }
+    if(xm){ const w=$("wordPanel"), r=w&&w.getBoundingClientRect(); if(r&&r.width) for(const x of [r.left+r.width*.2,r.left+r.width*.5,r.left+r.width*.8]) burst(x,r.top,MOB?5:9,{ ang:-Math.PI/2, spread:1.4, v0:80, v1:260, g:380, col:XM, l0:.5, l1:1.1, s0:1.4, s1:3 }); }
     kickAnim($("wordPanel"),"fx-done"); bandUp(); return;
   }
   if(name==="miss"){ if(sc==="game"){ streak=0; band=0; heat(); } flash("miss"); return; }
