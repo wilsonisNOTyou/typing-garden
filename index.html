@@ -17091,7 +17091,7 @@ function recipeRows(){   // ローズティーのレシピは一番下
   return (a.length===1 && a[0].locked ? [] : a).concat([roseTeaRecipeRow()]);
 }
 function recipeRows0(){
-  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)) && (!d.ev || evXmas()));   // 期間限定の料理(クリスマスケーキ)は、12月のあいだだけ並ぶ   // 大木の料理は、大木と一緒に並ぶ
+  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)) && (!d.ev || (evXmas() && meets(BT_UNLOCK))));   // 期間限定の料理(クリスマスケーキ)は、12月のあいだ、大木と一緒に並ぶ   // 大木の料理は、大木と一緒に並ぶ
   if(!left.length) return [{ ic:"📜", nm:"すべてのレシピを持っています", ds:kb("料理(0)で作れます","料理で作れます"), keys:"", locked:true, enter:()=>{}, shift:()=>{} }];
   return left.map(d=>{
     const has=!!S.recipes[d.id], cost=recipeCost(d);
