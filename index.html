@@ -17086,8 +17086,8 @@ $("g-cookBody").addEventListener("click",e=>{
 root.querySelectorAll("#g-cookTabs .tab").forEach(t=>t.addEventListener("click",()=>{ cookTab=+t.dataset.tab; renderCook(); }));
 
 /* ---- お店のレシピ ---- */
-function recipeRows(){   // ローズティーのレシピは一番下(薔薇ガチャの解放と一緒に並ぶ)
-  const a=recipeRows0(); if(S.roseTeaRecipe || !roseGachaOpen()) return a;
+function recipeRows(){   // ローズティーのレシピは一番下
+  const a=recipeRows0(); if(S.roseTeaRecipe) return a;
   return (a.length===1 && a[0].locked ? [] : a).concat([roseTeaRecipeRow()]);
 }
 function recipeRows0(){
