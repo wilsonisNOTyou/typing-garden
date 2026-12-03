@@ -2636,6 +2636,8 @@ body:has(#screen-garden .modal.open){overflow:hidden}
 #screen-garden .btab.on{background:var(--sun); color:#3a2c08}
 #screen-garden .btab.dim{opacity:.45}
 #screen-garden .broles{display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; margin:-.1rem 0 .45rem}
+#screen-garden .brl{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:#e8efe0; color:#4a6a3a; border:1px solid #c8d8b8}
+#screen-garden .brl.mut{background:#efe4fb; color:#7a4ab0; border-color:#d8c4f0}
 #screen-garden .bev{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:linear-gradient(90deg,#d8323e,#2e8a46); color:#fff}
 
 /* ---- 庭: 描き起こした作物の絵・GHR ---- */
@@ -10636,7 +10638,7 @@ const BTS = {
   bt_ume:  { id:"bt_ume", l0:"十年かけて根を張る梅の木。早春に白い花を咲かせ、そのあとは毎年、青い実をたっぷりつける。実は梅干しや梅酒に、古い幹は工房で炭になる。", l3:"花も実もほんのり紅い梅。香りが強く、梅酒にすると色まで美しく仕上がる。", l5:"枝の先まで金色に光る梅。実はひと粒ずつ蜜のように甘く、農園の守り木と呼ばれる。", mode:"イージー",   name:"十年梅",     n3:"紅梅",     n5:"金の梅",       icon:"🌸", kind:"ume",   yrs:10,  cost:1000000,  fruit:"ume",      wood:"umewood",   fN:5,  wN:3,  st:["芽","若木","成木","古木","実り"] },
   bt_grape:{ id:"bt_grape", l0:"格子に絡みながら、三十年かけて太くなる葡萄の古木。三年ごとに房いっぱいに実をつけ、ワインや干し葡萄になる。古い株は燻製のチップにも。", l3:"翡翠のように透きとおる緑の葡萄。冷やすと香りが立ち、すっきりとしたお酒になる。", l5:"ひと粒ごとに色の違う、宝石のような葡萄。光にかざすと虹のようにきらめく。", mode:"ノーマル", name:"三十年葡萄", n3:"翡翠葡萄", n5:"宝石葡萄",     icon:"🍇", kind:"grape", yrs:30,  cost:3000000,  fruit:"vgrape",   wood:"grapewood", fN:5,  wN:3,  st:["芽","つる","格子","古株","実り"] },
   bt_sugi: { id:"bt_sugi", l0:"百年かけて空へまっすぐ伸びる杉。落ちる葉は腐葉土に、切り出した木は樽や工房の材料になる。", l3:"幹も葉も銀色に光る杉。月の夜には、畑全体が白く照らされる。", l5:"百年を越えて神様が宿った杉。金色の葉が風に鳴り、そばにいるだけで心が落ち着く。", mode:"ハード",  name:"百年杉",     n3:"銀杉",     n5:"黄金の御神木", icon:"🌲", kind:"sugi",  yrs:100, cost:10000000, fruit:"sugileaf", wood:"sugiwood",  fN:5,  wN:3, st:["芽","若木","成木","古木","御神木"] },
-  bt_xmas: { id:"bt_xmas", ev:true, l0:"十年かけて育つもみの木。育ちきると飾りがともり、毎年、根もとにプレゼントの箱が届く。切り出した木は、工房で新しい箱になる。", l3:"雪をまとった銀色のもみの木。飾りは氷のようにすきとおり、届く箱にはリボンが二重に結ばれている。", l5:"金色に輝くもみの木。てっぺんの星が夜じゅう光り、届く箱は宝石のようにきらめく。", mode:"日替わりのご褒美に苗木が付いたモード", name:"クリスマスツリー", n3:"雪化粧のツリー", n5:"黄金のツリー", icon:"🎄", kind:"xmas", yrs:10, cost:1000000, fruit:"present", wood:"momiwood", fN:2, wN:3, st:["芽","若木","もみの木","飾りつけ","プレゼント"] },
+  bt_xmas: { id:"bt_xmas", ev:true, l0:"十年かけて育つもみの木。育ちきると飾りがともり、毎年、根もとにプレゼントの箱が届く。切り出した木は、工房で新しい箱になる。", l3:"雪の積もった段に、雪うさぎが集まってくるもみの木。根もとのかまくらには、いつも小さな灯りがともっている。", l5:"夜空ごと根づいたもみの木。枝先に星が宿り、てっぺんの三日月の下を、流れ星がひっきりなしに横切っていく。", mode:"日替わりのご褒美に苗木が付いたモード", name:"クリスマスツリー", n3:"雪うさぎのツリー", n5:"星降る夜のツリー", icon:"🎄", kind:"xmas", yrs:10, cost:1000000, fruit:"present", wood:"momiwood", fN:2, wN:3, st:["芽","若木","もみの木","飾りつけ","プレゼント"] },
 };
 for(const b of Object.values(BTS)){
   OBJS[b.id]={ id:b.id, name:b.name+"の苗木", icon:b.icon, area:null, cost:b.cost, unlock:BT_UNLOCK, tree:true,
@@ -10944,7 +10946,7 @@ const PAL={
          {leaf:["#8a6612","#c99a28","#ffe07a"], bark:["#c08a3a","#6e4612"]} ],
   xmas:[ {leaf:["#174a2c","#23643a","#3f8c52"], bark:["#7a4a2a","#3e2412"], orn:["#e8344a","#ffd24a","#4aa8ff","#ffffff","#e8344a"], gar:"#ffd24a"},
          {leaf:["#2e5a52","#4a7e74","#86b0a6"], bark:["#8a8078","#4a403a"], orn:["#eaf6ff","#9ac8ff","#c8d4e4","#ffffff","#7ab0ff"], gar:"#eef6ff"},
-         {leaf:["#8a6612","#c99a28","#ffe07a"], bark:["#c08a3a","#6e4612"], orn:["#ff8aa8","#ffd27a","#9af08a","#8ac8ff","#d6a8ff"], gar:"#fff4b0"} ],
+         {leaf:["#1e3466","#284282","#4a6ab8"], bark:["#5a4e78","#241c3a"], orn:["#ffe07a","#ffffff","#bcd8ff","#ffe07a","#c8b8ff"], gar:"#eef6ff"} ],
 };
 const GEMS=[["#ff8aa8","#c8204a"],["#ffd27a","#d0801a"],["#9af08a","#2a9a3a"],["#8ac8ff","#2a5ad0"],["#d6a8ff","#7a3ad0"]];
 
@@ -10969,7 +10971,7 @@ function treeSVG(t,stage,v,W,H,cx,base){
   if(v>0 && stage>=2) for(let i=0;i<(v===2?16:9);i++) o.push(star(cx+(R()-.5)*W*.95, base-ht*(.1+R()*.95), 2.5+R()*4, v===2?"#fffbd0":"#f0e0ff", R()*2));
   return o.join("");
 
-  /* --- クリスマスツリー: ふつう(飾りの木)・変異(雪化粧)・超変異(黄金)は、それぞれ別の形 --- */
+  /* --- クリスマスツリー: ふつう(飾りの木)・変異(雪うさぎ)・超変異(星降る夜)は、それぞれ別の形 --- */
   function starD(x,y,r,ri,n=5){ const p=[]; for(let i=0;i<n*2;i++){ const a=-Math.PI/2+i*Math.PI/n, rr=i%2?ri:r; p.push(`${f1(x+Math.cos(a)*rr)} ${f1(y+Math.sin(a)*rr)}`); } return "M"+p.join(" L")+"Z"; };
   function twinkle(x,y,r,c){ return `<path d="M${f1(x)} ${f1(y-r)} Q${f1(x+r*.15)} ${f1(y-r*.15)} ${f1(x+r)} ${f1(y)} Q${f1(x+r*.15)} ${f1(y+r*.15)} ${f1(x)} ${f1(y+r)} Q${f1(x-r*.15)} ${f1(y+r*.15)} ${f1(x-r)} ${f1(y)} Q${f1(x-r*.15)} ${f1(y-r*.15)} ${f1(x)} ${f1(y-r)}Z" fill="${c}"/>` }
   function gift(x,w,h,c,rb,yb=base+2){ w*=1.35; h*=1.35; const y=yb-h;
@@ -10979,7 +10981,7 @@ function treeSVG(t,stage,v,W,H,cx,base){
       +`<rect x="${f1(x-1.3)}" y="${f1(y-2.2)}" width="2.6" height="${f1(h+2.2)}" fill="${rb}"/>`
       +`<path d="M${f1(x)} ${f1(y-2.2)} c-2 -5.5 -7.5 -4.5 -5.4 -.6 1.2 1.7 3.6 1.2 5.4 .6z M${f1(x)} ${f1(y-2.2)} c2 -5.5 7.5 -4.5 5.4 -.6 -1.2 1.7 -3.6 1.2 -5.4 .6z" fill="${rb}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/><circle cx="${f1(x)}" cy="${f1(y-2.4)}" r="1.4" fill="${rb}" stroke="rgba(0,0,0,.3)" stroke-width=".5"/>`; };
   function xmas(){
-    if(v===1){ xmasSnow(); return; } if(v===2){ xmasGold(); return; }
+    if(v===1){ xmasSnow(); return; } if(v===2){ xmasNight(); return; }
     sugi();
     if(stage<4) return;
     const y1=base-ht*.3, cw=W*[0,.36,.6,.84,.86][stage-1], tri=t=>[top+(y1-top)*t, cw/2*(.28+.72*Math.pow(t,.85))];
@@ -11004,7 +11006,10 @@ function treeSVG(t,stage,v,W,H,cx,base){
       o.push(gift(cx-W*.27,16,13,"#2e9a4a","#ffd24a"), gift(cx+W*.27,14,17,"#3a8ad8","#fff"), gift(cx-W*.1,22,15,"#d8323e","#ffd24a"), gift(cx+W*.1,18,10,"#ffd24a","#d8323e"), gift(cx+W*.4,10,8,"#f4f0e8","#2e9a4a"));
     }
   }
-  /* 変異: 雪化粧のツリー。丸く垂れた雪の段、つらら、雪の結晶、雪だるま */
+  /* 変異: 雪うさぎのツリー。丸く垂れた雪の段に雪うさぎが乗り、根もとにかまくら */
+  function usagi(x,y,s=1,dir=1){   // 雪うさぎ(y は足もと)
+    return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(dir*s)} ${f1(s)})"><path d="M-2.2 -5.4q-3.6-6-.6-7.6q2.2 2.6 1.6 7.2z" fill="#3e9a4a" stroke="#1e6a2e" stroke-width=".4"/><path d="M.4 -5.6q.6-6.8 3.8-6.6q.4 3.4-2.6 7z" fill="#52b85e" stroke="#1e6a2e" stroke-width=".4"/><path d="M-6.2 0q0-6.6 6.6-6.6q6.2 0 6.6 5q0 1.6-1.6 1.6z" fill="#fff" stroke="#b8cce0" stroke-width=".5"/><path d="M-4.6 -3q1.2-2.4 3.6-2.8" stroke="#eef6ff" stroke-width="1.1" fill="none"/><circle cx="3.6" cy="-3.6" r=".9" fill="#e8263c"/><circle cx="5.6" cy="-1.6" r=".5" fill="#ffb0b8" opacity=".8"/></g>`;
+  }
   function xmasSnow(){
     if(stage<3){ sugi(); return; }
     const tw=[3,6,8,12,13][stage-1], bk=`url(#${id}b)`;
@@ -11031,41 +11036,45 @@ function treeSVG(t,stage,v,W,H,cx,base){
       const sy=top-4, r=W*.075;   // てっぺんの雪の結晶
       o.push(`<circle cx="${f1(cx)}" cy="${f1(sy)}" r="${f1(r*1.7)}" fill="#dff2ff" opacity=".55"/><g stroke="#f4fbff" stroke-width="2" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M${f1(cx-r)} ${f1(sy)} h${f1(r*2)}" transform="rotate(${a} ${f1(cx)} ${f1(sy)})"/>`).join("")}</g><g stroke="#9ac8ff" stroke-width="1" stroke-linecap="round">${[0,60,120,180,240,300].map(a=>`<path d="M${f1(cx+r*.6)} ${f1(sy)} l${f1(r*.28)} ${f1(-r*.24)} M${f1(cx+r*.6)} ${f1(sy)} l${f1(r*.28)} ${f1(r*.24)}" transform="rotate(${a} ${f1(cx)} ${f1(sy)})"/>`).join("")}</g><circle cx="${f1(cx)}" cy="${f1(sy)}" r="2" fill="#fff"/>`);
       for(let i=0;i<18;i++) o.push(`<circle cx="${f1(cx+(R()-.5)*W*.95)}" cy="${f1(top+R()*(base-top))}" r="${f1(.8+R()*1.3)}" fill="#fff" opacity="${f1(.5+R()*.5)}"/>`);   // 降る雪
+      tiers.forEach(([y,w,h],i)=>{ if(i%2===0 && i<n-1) return; const s=i%3===0?-1:1, x=cx+s*w*(.38+R()*.18), e=Math.abs(x-cx)/w; o.push(usagi(x, y+h*(.42+.5*e*e)-.5, 1.25+.1*i, s)); });   // 段に乗った雪うさぎ
     }
     if(stage===5){
-      const sx=cx-W*.32, sb=base+1;   // 雪だるま
-      o.push(`<circle cx="${f1(sx)}" cy="${f1(sb-8)}" r="8" fill="#fff" stroke="#b8cce0" stroke-width=".7"/><circle cx="${f1(sx)}" cy="${f1(sb-20)}" r="5.5" fill="#fff" stroke="#b8cce0" stroke-width=".7"/><rect x="${f1(sx-4.5)}" y="${f1(sb-27.5)}" width="9" height="2" fill="#2a3a5a"/><rect x="${f1(sx-3)}" y="${f1(sb-32)}" width="6" height="5" fill="#2a3a5a"/><circle cx="${f1(sx-1.8)}" cy="${f1(sb-21)}" r=".7" fill="#222"/><circle cx="${f1(sx+1.8)}" cy="${f1(sb-21)}" r=".7" fill="#222"/><path d="M${f1(sx)} ${f1(sb-19.5)} l4 1 l-4 .8z" fill="#ff8a2a"/><path d="M${f1(sx-5)} ${f1(sb-15)} q5 2.5 10 0" stroke="#5a8ad8" stroke-width="2.2" fill="none"/>`);
+      const kx=cx-W*.3, kb=base+2, kr=W*.14;   // かまくら
+      o.push(`<path d="M${f1(kx-kr)} ${f1(kb)} A${f1(kr)} ${f1(kr*.9)} 0 0 1 ${f1(kx+kr)} ${f1(kb)}Z" fill="#fbfdff" stroke="#b0c6dc" stroke-width=".8"/><path d="M${f1(kx-kr*.75)} ${f1(kb-kr*.35)} Q${f1(kx)} ${f1(kb-kr*.62)} ${f1(kx+kr*.75)} ${f1(kb-kr*.35)} M${f1(kx-kr*.45)} ${f1(kb-kr*.7)} Q${f1(kx)} ${f1(kb-kr*.85)} ${f1(kx+kr*.45)} ${f1(kb-kr*.7)}" stroke="#dbe8f4" stroke-width="1" fill="none"/><path d="M${f1(kx-kr*.36)} ${f1(kb)} A${f1(kr*.36)} ${f1(kr*.46)} 0 0 1 ${f1(kx+kr*.36)} ${f1(kb)}Z" fill="#4a2e1e"/><ellipse cx="${f1(kx)}" cy="${f1(kb-kr*.12)}" rx="${f1(kr*.26)}" ry="${f1(kr*.2)}" fill="#ffb84a" opacity=".75"/><circle cx="${f1(kx)}" cy="${f1(kb-kr*.14)}" r="${f1(kr*.08)}" fill="#fff2b0"/>`, usagi(kx+kr*1.2,kb,1.7,-1), usagi(kx-kr*1.1,kb,1.4,1));
       o.push(gift(cx+W*.14,16,12,"#dfe9f5","#5a8ad8"), gift(cx+W*.33,12,16,"#7ab0e8","#ffffff"), gift(cx-W*.08,13,9,"#f4f8ff","#9ab6cc"));
     }
   }
-  /* 超変異: 黄金のツリー。金の葉のうろこを重ねた円すいに、らせんのリボン・宝石・鈴。根もとにはプレゼントの山 */
-  function xmasGold(){
+  /* 超変異: 星降る夜のツリー。夜空とオーロラを背に、月明かりの縁どりの細い段、星の飾り、てっぺんに三日月、流れ星 */
+  function xmasNight(){
     if(stage<3){ sugi(); return; }
-    const tw=[3,6,9,13,14][stage-1], bk=`url(#${id}b)`;
-    o.push(limb([[cx,base+2],[cx,base-ht*.4],[cx,top+10]],tw,tw*.3,bk));
-    const y0=top+2, y1=base-ht*.2, cw=W*[0,0,.54,.74,.76][stage-1], wAt=y=>cw/2*Math.pow(Math.max(0,(y-y0)/(y1-y0)),.95);
-    o.push(`<path d="M${f1(cx)} ${f1(y0)} L${f1(cx+wAt(y1))} ${f1(y1)} Q${f1(cx)} ${f1(y1+9)} ${f1(cx-wAt(y1))} ${f1(y1)}Z" fill="#7a5410"/>`);
-    const rows=stage===3?10:14, LC=["#c99a28","#ffe07a","#e8b83a","#fff2b0"];
-    for(let r=0;r<rows;r++){ const y=y0+(y1-y0)*(r+.8)/rows, w=wAt(y), k=Math.max(1,Math.round(w/3.6));
-      for(let j=0;j<=k;j++){ const x=cx-w+2*w*j/k+(r%2?1.6:0); if(x>cx+w) continue; o.push(`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3.3" ry="2.5" fill="${LC[(r+j)%3]}" stroke="#8a6612" stroke-width=".4"/><circle cx="${f1(x-1)}" cy="${f1(y-.8)}" r=".6" fill="${LC[3]}"/>`); } }
+    const tw=[3,6,8,11,12][stage-1], bk=`url(#${id}b)`, my=base-ht*.55;
+    o.push(`<radialGradient id="${id}n" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#34488e"/><stop offset=".7" stop-color="#16214f"/><stop offset="1" stop-color="#0a1030" stop-opacity="0"/></radialGradient><ellipse cx="${f1(cx)}" cy="${f1(my)}" rx="${f1(W*.52)}" ry="${f1(ht*.64)}" fill="url(#${id}n)"/>`);
+    if(stage>=4) ["#5affc8","#7ab8ff","#c88aff"].forEach((c,k)=>{ const y=my-ht*.36+k*8, d=`M${f1(cx-W*.44)} ${f1(y+6)} C${f1(cx-W*.2)} ${f1(y-10)} ${f1(cx)} ${f1(y+14)} ${f1(cx+W*.2)} ${f1(y-2)} S${f1(cx+W*.4)} ${f1(y-8)} ${f1(cx+W*.46)} ${f1(y+2)}`;
+      o.push(`<path d="${d}" stroke="${c}" stroke-width="8" fill="none" opacity=".16" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>`); });   // オーロラ
+    for(let i=0;i<22;i++){ const a=R()*Math.PI*2, rr=Math.sqrt(R()); o.push(`<circle cx="${f1(cx+Math.cos(a)*rr*W*.46)}" cy="${f1(my+Math.sin(a)*rr*ht*.56)}" r="${f1(.5+R()*.8)}" fill="#fff" opacity="${f1(.4+R()*.5)}"/>`); }   // 夜空の星
+    o.push(limb([[cx,base+2],[cx,base-ht*.5],[cx,top+8]],tw,tw*.2,bk));
+    const n=[0,0,5,7,7][stage-1], cw=W*[0,0,.5,.66,.68][stage-1], tiers=[];
+    for(let i=0;i<n;i++){
+      const y=top+ht*(.03+i*.66/n), w=cw/2*(.25+.75*(i+1)/n), h=ht*.66/n*1.5;
+      const d=`M${f1(cx)} ${f1(y)} Q${f1(cx+w*.45)} ${f1(y+h*.5)} ${f1(cx+w*1.05)} ${f1(y+h*.8)} q${f1(-w*.12)} ${f1(h*.2)} ${f1(-w*.32)} ${f1(h*.14)} Q${f1(cx)} ${f1(y+h*1.12)} ${f1(cx-w*.73)} ${f1(y+h*.94)} q${f1(-w*.2)} ${f1(h*.06)} ${f1(-w*.32)} ${f1(-h*.14)} Q${f1(cx-w*.45)} ${f1(y+h*.5)} ${f1(cx)} ${f1(y)}Z`;
+      o.push(`<path d="${d}" fill="#060c26" transform="translate(1.5 3)" opacity=".5"/><path d="${d}" fill="${P.leaf[i%2?1:0]}"/>`);
+      o.push(`<path d="M${f1(cx+w*.1)} ${f1(y+h*.08)} Q${f1(cx+w*.48)} ${f1(y+h*.52)} ${f1(cx+w*1.02)} ${f1(y+h*.8)}" stroke="#9ac0ff" stroke-width="1.3" fill="none" opacity=".75" stroke-linecap="round"/>`);   // 月明かりの縁
+      for(let k=0;k<3;k++){ const xx=cx+(R()-.4)*w*.9, yy=y+h*(.45+R()*.35); o.push(`<path d="M${f1(xx)} ${f1(yy)} l3 3.4 l3 -3.4" stroke="${P.leaf[2]}" stroke-width="1" fill="none" opacity=".55"/>`); }
+      tiers.push([y,w,h]);
+    }
     if(stage>=4){
-      const turns=3.2, seg=[]; for(let i=0;i<=60;i++){ const s=i/60, y=y0+10+(y1-y0-10)*s, a=s*turns*Math.PI*2; seg.push([cx+wAt(y)*.98*Math.sin(a), y+Math.cos(a)*2, Math.cos(a)]); }
-      for(let i=0;i<seg.length-1;i++){ const [x,y,c]=seg[i], [x2,y2]=seg[i+1]; if(c<0) continue; o.push(`<path d="M${f1(x)} ${f1(y)} L${f1(x2)} ${f1(y2)}" stroke="#c81e3a" stroke-width="3.6" stroke-linecap="round"/><path d="M${f1(x)} ${f1(y-.8)} L${f1(x2)} ${f1(y2-.8)}" stroke="#ff7a8e" stroke-width="1.1" stroke-linecap="round"/>`); }   // らせんのリボン(手前だけ)
-      const GEM=[["#ff8aa8","#d83a6a"],["#8ac8ff","#3a7ad8"],["#9af08a","#3a9a4a"],["#d6a8ff","#8a4ad8"]];
-      for(let i=0;i<(stage===5?12:8);i++){ const y=y0+(y1-y0)*(.2+R()*.75), w=wAt(y), x=cx+(R()*2-1)*w*.72, g=GEM[i%4];
-        if(i%3===2){ o.push(`<path d="M${f1(x-3)} ${f1(y+3)} q0 -6 3 -6.5 q3 .5 3 6.5z" fill="#ffd24a" stroke="#8a6612" stroke-width=".6"/><circle cx="${f1(x)}" cy="${f1(y+3.6)}" r="1" fill="#8a6612"/><path d="M${f1(x-2)} ${f1(y-3.6)} l2 1.2 l2 -1.2" stroke="#c81e3a" stroke-width="1.2" fill="none"/>`); continue; }   // 金の鈴
-        o.push(`<path d="M${f1(x)} ${f1(y-4)} L${f1(x+3.2)} ${f1(y-1)} L${f1(x)} ${f1(y+4)} L${f1(x-3.2)} ${f1(y-1)}Z" fill="${g[1]}" stroke="#fff" stroke-width=".5"/><path d="M${f1(x)} ${f1(y-4)} L${f1(x+3.2)} ${f1(y-1)} L${f1(x-3.2)} ${f1(y-1)}Z" fill="${g[0]}"/><circle cx="${f1(x-1)}" cy="${f1(y-2)}" r=".6" fill="#fff"/>`);
-      }
-      const sr=W*.085, sy=y0-6;   // 光をまとった大きな星
-      for(let i=0;i<16;i++){ const a=i*Math.PI/8, l=sr*(i%2?2.2:3.4); o.push(`<path d="M${f1(cx)} ${f1(sy)} L${f1(cx+Math.cos(a-.07)*l)} ${f1(sy+Math.sin(a-.07)*l)} L${f1(cx+Math.cos(a+.07)*l)} ${f1(sy+Math.sin(a+.07)*l)}Z" fill="#fff4b0" opacity=".5"/>`); }
-      o.push(`<circle cx="${f1(cx)}" cy="${f1(sy)}" r="${f1(sr*1.5)}" fill="#fffbe0" opacity=".6"/><path d="${starD(cx,sy,sr,sr*.42)}" fill="#ffd24a" stroke="#a86a0a" stroke-width="1"/><path d="${starD(cx,sy,sr*.62,sr*.26)}" fill="#fff2a0"/><circle cx="${f1(cx)}" cy="${f1(sy)}" r="1.6" fill="#fff"/>`);
-      for(let i=0;i<10;i++) o.push(twinkle(cx+(R()-.5)*W*.9, top+R()*(base-top)*.9, 2+R()*2.5, "#fffbe0"));
-    }else o.push(`<path d="${starD(cx,y0-3,W*.05,W*.022)}" fill="#e8b83a" stroke="#8a6612" stroke-width=".6"/>`);
-    if(stage===5){   // 金と赤の箱を積み上げた山
-      const bb=base+2;
-      o.push(gift(cx-W*.3,16,12,"#ffd24a","#c81e3a",bb), gift(cx-W*.14,15,14,"#fff6dc","#e0a820",bb), gift(cx+W*.14,17,13,"#c81e3a","#ffd24a",bb), gift(cx+W*.31,14,11,"#fff6dc","#c81e3a",bb));
-      o.push(gift(cx-W*.22,12,10,"#c81e3a","#ffe07a",bb-19.5), gift(cx+W*.22,11,9,"#ffd24a","#fff",bb-20.5));
-      for(let i=0;i<5;i++) o.push(twinkle(cx+(R()-.5)*W*.8, base-6-R()*16, 1.6+R()*1.6, "#fff"));
+      for(const [y,w,h] of tiers.slice(1)) for(let k=0;k<7;k++){ const s=(k+.5)/7, x=cx-w*.8+1.6*w*s, yy=y+h*(.62+.22*Math.pow(2*s-1,2)); o.push(`<circle cx="${f1(x)}" cy="${f1(yy)}" r="2.4" fill="#bcd8ff" opacity=".25"/><circle cx="${f1(x)}" cy="${f1(yy)}" r=".9" fill="#eef6ff"/>`); }   // 青白い電飾
+      for(let i=0;i<(stage===5?16:11);i++){ const [y,w,h]=tiers[1+Math.floor(R()*(n-1))], x=cx+(R()*2-1)*w*.72, yy=y+h*(.4+R()*.4), r=2.6+R()*1.6, c=["#ffe07a","#ffffff","#bcd8ff"][i%3];
+        o.push(`<circle cx="${f1(x)}" cy="${f1(yy)}" r="${f1(r*1.6)}" fill="${c}" opacity=".25"/><path d="${starD(x,yy,r,r*.45)}" fill="${c}" stroke="rgba(0,0,40,.35)" stroke-width=".4"/>`); }   // 星の飾り
+      const mr=W*.075, mx=cx, myy=top-7;   // 三日月と小さな星
+      o.push(`<circle cx="${f1(mx)}" cy="${f1(myy)}" r="${f1(mr*1.9)}" fill="#fff6c8" opacity=".25"/><path d="M${f1(mx)} ${f1(myy-mr)} A${f1(mr)} ${f1(mr)} 0 1 0 ${f1(mx)} ${f1(myy+mr)} A${f1(mr*.6)} ${f1(mr)} 0 1 1 ${f1(mx)} ${f1(myy-mr)}Z" fill="#fff4c0" stroke="#d8b860" stroke-width=".6" transform="rotate(-25 ${f1(mx)} ${f1(myy)})"/><path d="${starD(mx+mr*.9,myy-mr*.5,mr*.38,mr*.16)}" fill="#fff"/>`);
+      for(let i=0;i<3;i++){ const x=cx+W*(.18+R()*.24)*(i%2?-1:1), y=top+ht*(.05+R()*.3), dx=-(i%2?-1:1)*W*.12, dy=ht*.08;   // 流れ星
+        for(let k=0;k<6;k++) o.push(`<path d="M${f1(x+dx*k/6)} ${f1(y+dy*k/6)} L${f1(x+dx*(k+1)/6)} ${f1(y+dy*(k+1)/6)}" stroke="#fff" stroke-width="${f1(1.6-k*.22)}" opacity="${f1(.9-k*.14)}" stroke-linecap="round"/>`);
+        o.push(twinkle(x,y,2.6,"#fffbe0")); }
+    }else o.push(`<path d="${starD(cx,top-3,W*.04,W*.018)}" fill="#fff4c0"/>`);
+    if(stage===5){
+      o.push(gift(cx-W*.26,15,12,"#1c2e6e","#ffd24a"), gift(cx-W*.06,19,14,"#e8eeff","#6a5ad8"), gift(cx+W*.15,14,10,"#6a4ab8","#e8eeff"), gift(cx+W*.33,12,15,"#0e1a4a","#bcd8ff"));
+      for(let i=0;i<6;i++) o.push(twinkle(cx+(R()-.5)*W*.8, base-4-R()*18, 1.4+R()*1.4, "#fffbe0"));
     }
   }
   /* --- 銀杉: 平たい銀の葉の段が枝垂れる。てっぺんに三日月 --- */
@@ -16339,7 +16348,7 @@ function teaBookDetail(quick){
   const lore = t===5 ? d.l5 : t===3 ? d.l3 : d.l0;
   const head=`<div class="btabs"><span class="btab on">ローズティー ${roseTeaN()} / ${cells.length}色</span></div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
-    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>
+    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>${made?roleRowOf(["ローズティー"]):""}
     <div class="lore ${made?"":"unknown"}">${made?esc(lore):"その色の薔薇でローズティーを作ると、ここに載ります。"}</div>
     <dl>
       <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
@@ -17198,7 +17207,11 @@ const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).len
 const normQ = v => String(v||"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/\s+/g,"");
 const qHit = (names,q) => !q || names.some(n=>normQ(n).includes(q));
 /* [段階, 名前]: 作物は 0 / 3 変異 / 5 超変異、食材は 0 / 1 上位種、料理は 0 / 3 / 5 */
-function cropBookEntries(c){ const e=cropBookEntries0(c); return c.ev && e.length ? e.concat([[0,"イベント"]]) : e; }   // 期間限定の品は「イベント」でも探せる
+function cropBookEntries(c){   // ロールの名前でも探せる(図鑑に載っているものだけ)。上位種は、上位種を見つけていれば
+  const e=cropBookEntries0(c); if(!e.length) return e;
+  const up=c.food && upOf(c.id), k=c.rosebook ? 0 : e[0][0];
+  return e.concat(cropRoles(c).map(r=>[k,r]), up && bookSeen(up) ? [[1,"上位種"]] : []);
+}
 function cropBookEntries0(c){
   if(c.rosebook) return bookSeen(c) ? [[0,"薔薇"]].concat(roseCells().map(([id,t],i)=>roseSeen(id,t)?["r"+i,qName(id,t)]:null).filter(Boolean)) : [];
   if(c.food){ const up=upOf(c.id); return [bookSeen(c)&&[0,c.name], up&&bookSeen(up)&&[1,up.name]].filter(Boolean); }
@@ -17208,7 +17221,7 @@ function cropBookEntries0(c){
   if(!c.treasure){ if(qCount(c.id,3)>0) out.push([3,qName(c.id,3)]); if(qCount(c.id,5)>0) out.push([5,qName(c.id,5)]); }
   return out;
 }
-const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean)); const m=S.dishMade[d.id]||{}, e=[0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); return d.ev && e.length ? e.concat([[e[0][0],"イベント"]]) : e; };
+const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean)); const m=S.dishMade[d.id]||{}, e=[0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); return e.length ? e.concat(dishRoles(d).map(r=>[e[0][0],r])) : e; };
 const cropBookNames = c => cropBookEntries(c).map(e=>e[1]);
 const dishBookNames = d => dishBookEntries(d).map(e=>e[1]);
 /* 検索に合った名前(ふつうの名前を先に見る) */
@@ -17253,7 +17266,7 @@ function renderDbook(){
   $("g-dbookDetail").innerHTML=`
     <div class="btabs">${gradesOf(d).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${(S.dishMade[d.id]||{})[q]?"":" dim"}" data-t="${q}">${gradeName(q)}</span>`).join("")}</div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
-    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>${made?roleRow(d):""}
+    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>${made?roleRowOf(dishRoles(d)):""}
     <div class="lore ${made?"":"unknown"}">${made?esc(lore):(t===5?"作物をすべて超変異に、食材をすべて上位種にして作ると、ここに載ります。":t===3?"作物をすべて変異に、食材をすべて上位種にして作ると、ここに載ります。":"一度作ると、ここに説明が書き込まれます。")}</div>
     <dl>
       <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
@@ -17473,7 +17486,7 @@ function roseBookDetail(quick){
     : `${ROSE_LVNAME[r.lv]}の薔薇の種が咲くとき、${t===5?+(pSup(mutK(r.id))*100).toFixed(2):+(pMut(mutK(r.id))*100).toFixed(1)}% の確率で${t===5?"超変異":"変異"}します`;
   const head=`<div class="btabs"><span class="btab on">薔薇 ${roseGot()} / ${cells.length}色</span></div>
     <div class="bic q${t}">${got?icoQ(r,t):"❔"}</div>
-    <div class="bnm">${got?esc(qName(id,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>
+    <div class="bnm">${got?esc(qName(id,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>${got?roleRowOf(["薔薇"]):""}
     <div class="lore ${got?"":"unknown"}">${got?esc(loreOf(r,t)):"まだ咲かせたことがありません。咲かせると、名前と説明がわかります。"}</div>
     <dl>
       <dt>収穫</dt><dd>${fmtNum(n)}輪</dd>
@@ -17504,7 +17517,22 @@ function bookCropsSync(){
   BOOK_CROPS=BOOK_ALL.filter(c=>!c.ev || bookSeen(c) || (up(c) && bookSeen(up(c))));
   bookCur=Math.max(0,BOOK_CROPS.indexOf(cur));
 }
-const roleRow = x => x.ev ? `<div class="broles"><span class="bev">🎄 イベント</span></div>` : "";   // 名前の下のロールの行(期間限定の印など)
+/* ロール: 図鑑の品の分類。名前の下に並べ、検索窓にロールの名前を打つと、そのロールの品が全部出る */
+const BT_FRUITS = () => Object.values(BTS).map(b=>b.fruit), BT_WOODS = () => Object.values(BTS).map(b=>b.wood);
+const DRINK_IDS = ["tropical","smoothie","gingertea","matchalatte","strawmilk","lemonade","melonsoda","grapejuice"];   // 飲み物(お酒ではないもの)
+function cropRoles(c){   // 図鑑(作物・食材・大木など)
+  const r = c.bigtree ? ["大木"] : c.rosebook ? ["薔薇"] : c.treasure ? ["貴重品"]
+    : c.food ? [BT_FRUITS().includes(c.id) ? "木の実" : BT_WOODS().includes(c.id) ? "木材" : (c.work || c.src==="工房") ? "工房" : isPrepFood(c.id) ? "仕込み" : "食材"]
+    : ["作物"];
+  return c.ev ? r.concat(["イベント"]) : r;
+}
+function dishRoles(d){   // 料理図鑑
+  const r = d.teabook || d.rose ? ["ローズティー"] : isDrinkD(d.id) ? ["酒"] : /^Z[1-3]$/.test(d.eff) ? ["おつまみ"] : DRINK_IDS.includes(d.id) ? ["飲み物"] : ["料理"];
+  return d.ev ? r.concat(["イベント"]) : r;
+}
+const roleChip = x => x==="イベント" ? `<span class="bev">🎄 イベント</span>` : `<span class="brl${x==="上位種"?" mut":""}">${x}</span>`;
+const roleRowOf = rs => `<div class="broles">${rs.map(roleChip).join("")}</div>`;
+const roleRow = (c,up) => roleRowOf(cropRoles(c).concat(up?["上位種"]:[]));   // 名前の下のロールの行
 const bookSeen = c => c.bigtree ? !!(S.btBook && S.btBook[c.id]) : c.rosebook ? ROSE_ALL.some(r=>(S.harvestBy[r.id]||0)>0 || [0,3,5].some(t=>roseSeen(r.id,t))) : c.food ? (c.work ? workSeen(c.id) : (S.got[c.id]||0)>0) : c.treasure ? tre(c.id)>0 : (isUnlocked(c)||S.harvestBy[c.id]>0);
 let bookCur=0, bookTier=0, foodUp=false;   // foodUp: 食材の図鑑で上位種を見ているか
 /* 図鑑の印(絵にして、どの印も同じ高さにそろえる) */
@@ -17622,7 +17650,7 @@ function renderBook(){
     const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}</div>`;
     $("g-bookDetail").innerHTML = tabs + (fk ? `
       <div class="bic${f.up?" q2":""}">${ico(f)}</div>
-      <div class="bnm">${esc(f.name)}</div>${roleRow(f)}
+      <div class="bnm">${esc(f.name)}</div>${roleRow(c,f!==c)}
       <div class="lore">${esc(f.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(f.work?(S[f.id]||0):foodN(f.id))}個</dd>
@@ -17640,7 +17668,7 @@ function renderBook(){
     const how=(meets(BT_UNLOCK)?"":"累計収穫1万で大木が解放されると、")+(b.id==="bt_xmas" ? "12月のあいだ、タイピングの日替わりのご褒美で、スコアアタックかタイムアタックのどれかに苗木が付きます" : `タイピングの日替わりのご褒美で、${b.mode}に苗木が付いた日にもらえます`);
     $("g-bookDetail").innerHTML = tabs + (known ? `
       <div class="bic${btBookT?" q2":""}"><span class="cart btbic">${seen||!btBookT ? `<svg viewBox="30 14 220 220">${btArt(b.kind,5,btBookT,200,200,140,226)}</svg>` : "❔"}</span></div>
-      <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>${seen||!btBookT ? roleRow(b) : ""}
+      <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>${seen||!btBookT ? roleRow(c) : ""}
       ${seen||!btBookT ? `<div class="lore">${esc([b.l0,b.l3,b.l5][btBookT])}</div>` : ""}
       <dl>
         <dt>実らせた数</dt><dd>${fmtNum((S.btRipeBy||{})[c.id]||0)}本</dd>
@@ -17664,7 +17692,7 @@ function renderBook(){
     $("g-bookDetail").innerHTML = known ? `
       <div class="btabs"><span class="btab on">貴重品 GHR</span></div>
       <div class="bic q2">${ico(c)}</div>
-      <div class="bnm">${esc(c.name)}</div>
+      <div class="bnm">${esc(c.name)}</div>${roleRow(c)}
       <div class="lore">${esc(c.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(n)}個</dd>
@@ -17690,7 +17718,7 @@ function renderBook(){
     $("g-bookDetail").innerHTML=`
       <div class="btabs">${QORDER.filter(q=>qOk(c.id,q)).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${qCount(c.id,q)>0?"":" dim"}" data-t="${q}">${q===5?"超変異":(q===3?"変異":(q?QUALITY[q].mark:"ふつう"))}</span>`).join("")}</div>
       <div class="bic q${t}">${isMutT(t)?(mutKnown?icoQ(c,t):`<span class="mutq${t===5?" supq":""}">？</span>`):ico(c)}${t&&!isMutT(t)?`<span class="bq">${QUALITY[t].mark}</span>`:""}</div>
-      <div class="bnm">${isMutT(t)&&!mutKnown?"？？？":qName(c.id,t)}</div>
+      <div class="bnm">${isMutT(t)&&!mutKnown?"？？？":qName(c.id,t)}</div>${isMutT(t)&&!mutKnown?"":roleRow(c)}
       <div class="lore ${n>0?"":"unknown"}">${n>0?esc(loreOf(c,t)):(t===5?`まだ超変異を収穫したことがありません。${esc(c.name)}を千回育てて、一度出会えるかどうか。`:t===3?`まだ変異を収穫したことがありません。${esc(c.name)}を育て続けていると、いつか姿を見せます。`:`まだ「${esc(qName(c.id,t))}」を収穫したことがありません。初めて収穫すると、ここに説明が書き込まれます。`)}</div>
       <dl>
         <dt>${t===5?"超変異の収穫":(t===3?"変異の収穫":"この品質の収穫")}</dt><dd>${fmtNum(n)}個</dd>
