@@ -521,6 +521,11 @@ body.baraT #screen-title h1, body.baraT #screen-title .logo{transform:scaleX(-1)
 @keyframes bScatter{to{transform:translate(var(--dx),-50px) rotate(var(--dr)); opacity:0; letter-spacing:.8em; filter:blur(2px)}}
 .tq-card.bara .tq-word, .tq-card.bara #tqWord{animation:baraWob 1.8s ease-in-out infinite}
 @keyframes baraWob{0%,100%{transform:rotate(-1.2deg)} 50%{transform:rotate(1.2deg) translateY(-1px)}}
+.evnote{margin:.4rem auto .2rem; padding:.45rem .9rem; max-width:40rem; border-radius:12px; background:linear-gradient(90deg,rgba(216,50,62,.28),rgba(46,138,70,.28)); border:1px solid rgba(255,210,74,.6); color:#fff3c8; font-size:.9rem; line-height:1.5; text-align:center}
+.evnote b{color:#ffd24a}
+.evnote .evh{display:block; font-size:1.05rem; font-weight:bold; color:#fff; letter-spacing:.05em}
+.dbtag.xm{color:#ffd0d4}
+.diff-btn.dbon.xm{border-color:#e8344a; box-shadow:0 0 0 2px rgba(232,52,74,.4),0 0 18px rgba(46,160,80,.5),0 4px 0 #10131a}
 .baranote{margin:.4rem auto .2rem; padding:.45rem .8rem; max-width:40rem; border-radius:10px; background:rgba(232,56,79,.18); border:1px solid rgba(232,56,79,.55); color:#ffd6dc; font-size:.9rem; text-align:center}
 .rank-tabs .btn.bara{border-color:#e8384f; color:#ffb0bc}
 #roseFx i, #roseFx b{position:absolute; display:block}
@@ -2631,6 +2636,7 @@ body:has(#screen-garden .modal.open){overflow:hidden}
 }
 #screen-garden .btab.on{background:var(--sun); color:#3a2c08}
 #screen-garden .btab.dim{opacity:.45}
+#screen-garden .bev{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:linear-gradient(90deg,#d8323e,#2e8a46); color:#fff}
 
 /* ---- 庭: 描き起こした作物の絵・GHR ---- */
 #screen-garden .cart{display:inline-flex; width:1em; height:1em; vertical-align:-.14em}
@@ -3342,6 +3348,7 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
     <div class="yzbtnrow" id="yzBtnRow" hidden><button class="yzbtn" id="yzBtn" type="button"><span class="yzcap">⌨️</span><span class="yzt" id="yzBtnT"></span></button></div>
     <div class="syncnote" id="syncNote" style="display:none"></div>
 
+    <div class="evnote" id="evNote" hidden></div>
     <div class="baranote" id="baraNote" hidden></div>
     <div class="mode-group">
       <div class="mode-head"><span class="sa">スコアアタック</span></div>
@@ -5152,7 +5159,10 @@ function dailyBonus(day=dbDay()){
   }
   const alt=DB_KINDS.filter(([k])=>k!=="fuyo"), aw=alt.reduce((a,[,w])=>a+w,0);   // 大木が開く前の代わり(苗木と腐葉土の代わりに出す)
   for(const d in out){ let x=r()*aw; out[d].alt=(alt.find(([,w])=>(x-=w)<0)||alt[0])[0]; }
-  if(xmasNow(day)){ let x=r()*aw; out.oneshot={ kind:"xmas", lv:0, alt:(alt.find(([,w])=>(x-=w)<0)||alt[0])[0] }; }   // 12月だけの3つ目: ノーミス勝負にクリスマスツリーの苗木
+  if(xmasNow(day)){   // 12月だけの3つ目: 残りのスコアアタック・タイムアタックのどれかに、クリスマスツリーの苗木
+    const free=Object.keys(DB_LVS).filter(d=>!out[d]), d=free[Math.floor(r()*free.length)]; let x=r()*aw;
+    out[d]={ kind:"xmas", lv:DB_LVS[d], alt:(alt.find(([,w])=>(x-=w)<0)||alt[0])[0] };
+  }
   return out;
 }
 /* その人に見えるご褒美: 累計収穫100で始まる。大木が開くまでは、苗木と腐葉土のかわりに別のご褒美 */
@@ -5177,19 +5187,31 @@ function dbLabel(b){
 }
 /* タイトル: ご褒美の付いたモードを光らせて、中身を出す */
 let dbShown="";
+/* 期間限定のイベント(12月: クリスマス)をトップ画面に出す */
+const DB_MODEN = { easy:"スコアアタックのイージー", normal:"スコアアタックのノーマル", hard:"スコアアタックのハード", "ta-easy":"タイムアタックのイージー", "ta-normal":"タイムアタックのノーマル", "ta-hard":"タイムアタックのハード" };
+function refreshEvent(bon){
+  const el=$("evNote"); if(!el) return;
+  if(!xmasNow()){ el.hidden=true; return; }
+  let bt=false; try{ bt=Garden.btOpen(); }catch(e){}
+  const d=Object.keys(bon||{}).find(k=>bon[k].kind==="xmas");
+  const html=`<span class="evh">🎄 12月限定イベント「クリスマス」 🎅</span>`+(!bt ? "累計収穫1万で大木が解放されると、日替わりのご褒美で<b>クリスマスツリーの苗木</b>がもらえます"
+    : `${d?`今日は<b>${DB_MODEN[d]}</b>に`:"日替わりのご褒美で"}<b>クリスマスツリーの苗木</b>(1日3本まで) ・ お店に<b>クリスマスケーキ</b>のレシピ`);
+  if(el.innerHTML!==html) el.innerHTML=html; el.hidden=false;
+}
 function refreshDaily(){
+  try{ refreshEvent(baraOn() ? {} : myBonus(dbDay())); }catch(e){}
   const day=dbDay(), bon=baraOn() ? {} : myBonus(day); if(!bon) return;   // バラバラ中はもらえないので出さない   // 読めないときは、出ている表示をそのまま残す
   const sig=JSON.stringify(bon)+"|"+(()=>{ try{ return Garden.dailySapLeft()+"/"+Garden.dailyXmasLeft(); }catch(e){ return ""; } })()+"|"+dbNeji(2);
   const lost=Object.keys(bon).some(d=>{ const b=document.querySelector(`#screen-title .diff-btn[data-diff="${d}"]`); return b && !b.querySelector(".dbtag"); });   // 表示が消えていたら描き直す
   if(sig===dbShown && !lost) return; dbShown=sig;
   dbInfoMaybe(bon); mtInfoMaybe(); wbInfoMaybe();
   document.querySelectorAll("#screen-title .diff-btn[data-diff]").forEach(b=>{
-    const x=bon[b.dataset.diff]; b.classList.toggle("dbon",!!x);
+    const x=bon[b.dataset.diff]; b.classList.toggle("dbon",!!x); b.classList.toggle("xm",!!x && x.kind==="xmas");
     let t=b.querySelector(".dbtag"); if(!x){ if(t) t.remove(); return; }
-    if(!t){ t=document.createElement("div"); t.className="dbtag"; b.appendChild(t); }
+    if(!t){ t=document.createElement("div"); t.className="dbtag"; b.appendChild(t); } t.classList.toggle("xm",x.kind==="xmas");
     const left = x.kind==="sap" ? (()=>{ try{ return Garden.dailySapLeft(); }catch(e){ return 3; } })() : x.kind==="xmas" ? (()=>{ try{ return Garden.dailyXmasLeft(); }catch(e){ return 3; } })() : null;
     const lb=dbLabel(x);
-    t.textContent = `🎁 今日のご褒美${/^最後まで/.test(lb)?"\n":" "}${lb}` + (left!=null ? (left>0 ? ` ・ あと${left}本` : " ・ 今日はもらいました") : "");
+    t.textContent = `${x.kind==="xmas"?"🎄":"🎁"} 今日のご褒美${/^最後まで/.test(lb)?"\n":" "}${lb}` + (left!=null ? (left>0 ? ` ・ あと${left}本` : " ・ 今日はもらいました") : "");
   });
 }
 /* 日替わりのご褒美が始まったお知らせ: 初めて付いたときに1回だけ(大木の解放のお知らせで話している人には出さない) */
@@ -5221,9 +5243,9 @@ for(const ms of [200,1000]) setTimeout(()=>{ if(scene==="title") refreshDaily();
 let typePk=null;   // このプレイの届け物に付ける印(大木の10倍・時短・変異)。sendToGarden で使う
 /* 遊んだ難易度の印。done: 最後まで遊んだ(日替わりのご褒美の時短・変異が付く) */
 function dbPk(d,done){
-  if(d==="oneshot") return xmasNow() ? { t:"bt_xmas" } : null;   // 12月: ノーミス勝負で遊ぶと、クリスマスツリーだけ10倍で育つ
   if(!(d in DB_LVS)) return null;
   const lv=DB_LVS[d], pk={ t:DB_TREE[lv] }, b=done && (myBonus()||{})[d];
+  if(xmasNow() && ((myBonus()||{})[d]||{}).kind==="xmas") pk.x="bt_xmas";   // 12月: 苗木が付いたモードでは、クリスマスツリーも10倍で育つ
   if(b && b.kind==="min") pk.a=DB_VAL.min[lv];
   if(b && b.kind==="mut") pk.m=DB_VAL.mut[lv]/100;
   if(b && b.kind==="sup") pk.s=DB_VAL.sup[lv]/100;
@@ -7735,6 +7757,15 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-03", t:"12月限定イベント「クリスマス」", items:[
+    "12月のあいだ、日替わりのご褒美が1つ増えます。スコアアタックかタイムアタックのどれかに「クリスマスツリーの苗木」が付きます(1日3本まで。大木が解放されてから)",
+    "クリスマスツリーは10年で育ち、そのあとは毎年プレゼントの箱が実ります。苗木が付いたモードで遊ぶと、10倍早く育ちます。斧で切ると、もみの木材が取れます",
+    "工房で、もみの木材からプレゼントの箱を作れます",
+    "12月のあいだ、お店に「クリスマスケーキ」のレシピが並びます。材料はプレゼントの箱・小麦・卵・さとうきび・いちご・生クリームです",
+    "クリスマスケーキを食べると「サンタの気分」になります。そのあいだに農園の寄り合いへ投げた料理はプレゼントになり、受け取った人の効果の時間が半分になりません",
+    "変異・超変異のクリスマスケーキなら、投げた自分にも同じ料理の効果が、もらった料理の枠でかかります",
+    "期間限定の品は、手に入れると図鑑と料理図鑑に「イベント」の印付きで載ります。図鑑や実績の数には入りません",
+  ]},
   { d:"2026-11-29", t:"TOEIC 英単語", items:[
     "選んだ出題形式と遊び方を覚えておき、次に開いたときも同じものが選ばれているようにしました",
     "逆4択の「4択になるまで」を0秒にできるようになりました。0秒にすると、パソコンでも打たずにすぐ4択になります",
@@ -10076,10 +10107,10 @@ const BT_FOODS = [
   { id:"grapewood2", r:"GSR", name:"銘木の葡萄株", icon:"🪵", price:160000, up:"grapewood", src:"変異・超変異の三十年葡萄を斧で切る", lore:"変わった葡萄の古株。燻すと甘い香りがする。" },
   { id:"sugiwood", r:"HR", name:"百年杉の木材", icon:"🪵", price:80000, up:null, src:"百年杉を斧で切る", lore:"まっすぐで香りのよい杉の木材。工房で樽になる。" },
   { id:"sugiwood2", r:"GSR", name:"御神木の木材", icon:"🪵", price:320000, up:"sugiwood", src:"変異・超変異の百年杉を斧で切る", lore:"御神木から取れた木材。手に持つと、背すじが伸びる。" },
-  { id:"present", r:"SR", name:"プレゼントの箱", icon:"🎁", price:5000, up:null, src:"クリスマスツリー ・ 工房", lore:"赤い紙にきんいろのリボン。開けると、なぜか甘いにおいがする。クリスマスケーキの材料になる。" },
-  { id:"present2", r:"UR", name:"きらめくプレゼントの箱", icon:"🎁", price:20000, up:"present", src:"変異・超変異のクリスマスツリー ・ 工房", lore:"リボンが光の糸でできている箱。振ると、鈴の音がする。" },
-  { id:"momiwood", r:"HR", name:"もみの木材", icon:"🪵", price:30000, up:null, src:"クリスマスツリーを斧で切る", lore:"まっすぐなもみの木材。工房で組むと、プレゼントの箱になる。" },
-  { id:"momiwood2", r:"GSR", name:"雪のもみの木材", icon:"🪵", price:120000, up:"momiwood", src:"変異・超変異のクリスマスツリーを斧で切る", lore:"雪をまとったまま切り出した木材。いつまでも冷たく、きらきらしている。" },
+  { id:"present", ev:true, r:"SR", name:"プレゼントの箱", icon:"🎁", price:5000, up:null, src:"クリスマスツリー ・ 工房", lore:"赤い紙にきんいろのリボン。開けると、なぜか甘いにおいがする。クリスマスケーキの材料になる。" },
+  { id:"present2", ev:true, r:"UR", name:"きらめくプレゼントの箱", icon:"🎁", price:20000, up:"present", src:"変異・超変異のクリスマスツリー ・ 工房", lore:"リボンが光の糸でできている箱。振ると、鈴の音がする。" },
+  { id:"momiwood", ev:true, r:"HR", name:"もみの木材", icon:"🪵", price:30000, up:null, src:"クリスマスツリーを斧で切る", lore:"まっすぐなもみの木材。工房で組むと、プレゼントの箱になる。" },
+  { id:"momiwood2", ev:true, r:"GSR", name:"雪のもみの木材", icon:"🪵", price:120000, up:"momiwood", src:"変異・超変異のクリスマスツリーを斧で切る", lore:"雪をまとったまま切り出した木材。いつまでも冷たく、きらきらしている。" },
   { id:"chip", r:"SR", name:"燻製チップ", icon:"🪵", price:10000, up:null, src:"工房", lore:"葡萄の古株を砕いたチップ。燻すと、おつまみになる。" },
   { id:"taru", r:"HR", name:"杉樽", icon:"🛢️", price:50000, up:null, src:"工房", lore:"百年杉で組んだ樽。お酒を仕込むと、杉の香りがうつる。" },
   { id:"chip2", r:"UR", name:"香木チップ", icon:"🪵", price:40000, up:"chip", src:"工房", lore:"銘木の葡萄株を砕いた、甘い香りのチップ。燻すと、煙まで紫に色づく。" },
@@ -10609,7 +10640,7 @@ const BTS = {
   bt_ume:  { id:"bt_ume", l0:"十年かけて根を張る梅の木。早春に白い花を咲かせ、そのあとは毎年、青い実をたっぷりつける。実は梅干しや梅酒に、古い幹は工房で炭になる。", l3:"花も実もほんのり紅い梅。香りが強く、梅酒にすると色まで美しく仕上がる。", l5:"枝の先まで金色に光る梅。実はひと粒ずつ蜜のように甘く、農園の守り木と呼ばれる。", mode:"イージー",   name:"十年梅",     n3:"紅梅",     n5:"金の梅",       icon:"🌸", kind:"ume",   yrs:10,  cost:1000000,  fruit:"ume",      wood:"umewood",   fN:5,  wN:3,  st:["芽","若木","成木","古木","実り"] },
   bt_grape:{ id:"bt_grape", l0:"格子に絡みながら、三十年かけて太くなる葡萄の古木。三年ごとに房いっぱいに実をつけ、ワインや干し葡萄になる。古い株は燻製のチップにも。", l3:"翡翠のように透きとおる緑の葡萄。冷やすと香りが立ち、すっきりとしたお酒になる。", l5:"ひと粒ごとに色の違う、宝石のような葡萄。光にかざすと虹のようにきらめく。", mode:"ノーマル", name:"三十年葡萄", n3:"翡翠葡萄", n5:"宝石葡萄",     icon:"🍇", kind:"grape", yrs:30,  cost:3000000,  fruit:"vgrape",   wood:"grapewood", fN:5,  wN:3,  st:["芽","つる","格子","古株","実り"] },
   bt_sugi: { id:"bt_sugi", l0:"百年かけて空へまっすぐ伸びる杉。落ちる葉は腐葉土に、切り出した木は樽や工房の材料になる。", l3:"幹も葉も銀色に光る杉。月の夜には、畑全体が白く照らされる。", l5:"百年を越えて神様が宿った杉。金色の葉が風に鳴り、そばにいるだけで心が落ち着く。", mode:"ハード",  name:"百年杉",     n3:"銀杉",     n5:"黄金の御神木", icon:"🌲", kind:"sugi",  yrs:100, cost:10000000, fruit:"sugileaf", wood:"sugiwood",  fN:5,  wN:3, st:["芽","若木","成木","古木","御神木"] },
-  bt_xmas: { id:"bt_xmas", l0:"十年かけて育つもみの木。育ちきると飾りがともり、毎年、根もとにプレゼントの箱が届く。切り出した木は、工房で新しい箱になる。", l3:"雪をまとった銀色のもみの木。飾りは氷のようにすきとおり、届く箱にはリボンが二重に結ばれている。", l5:"金色に輝くもみの木。てっぺんの星が夜じゅう光り、届く箱は宝石のようにきらめく。", mode:"ノーミス勝負", name:"クリスマスツリー", n3:"雪化粧のツリー", n5:"黄金のツリー", icon:"🎄", kind:"xmas", yrs:10, cost:1000000, fruit:"present", wood:"momiwood", fN:2, wN:3, st:["芽","若木","もみの木","飾りつけ","プレゼント"] },
+  bt_xmas: { id:"bt_xmas", ev:true, l0:"十年かけて育つもみの木。育ちきると飾りがともり、毎年、根もとにプレゼントの箱が届く。切り出した木は、工房で新しい箱になる。", l3:"雪をまとった銀色のもみの木。飾りは氷のようにすきとおり、届く箱にはリボンが二重に結ばれている。", l5:"金色に輝くもみの木。てっぺんの星が夜じゅう光り、届く箱は宝石のようにきらめく。", mode:"日替わりのご褒美に苗木が付いたモード", name:"クリスマスツリー", n3:"雪化粧のツリー", n5:"黄金のツリー", icon:"🎄", kind:"xmas", yrs:10, cost:1000000, fruit:"present", wood:"momiwood", fN:2, wN:3, st:["芽","若木","もみの木","飾りつけ","プレゼント"] },
 };
 for(const b of Object.values(BTS)){
   OBJS[b.id]={ id:b.id, name:b.name+"の苗木", icon:b.icon, area:null, cost:b.cost, unlock:BT_UNLOCK, tree:true,
@@ -10691,8 +10722,8 @@ function btGrow(t,ms){
   t.fr=(t.fr||0)+ms;
   if(t.fr>=btReNeed(t)){ t.fr=0; t.ready=true; }
 }
-let dbTree=null, dbMutAdd=0, dbSupAdd=0;   // 日替わり: いま届いているプレイの大木(10倍)・変異・超変異の上乗せ
-const btRate = t => effGrowth()*(t.mul||1)*(t.id===dbTree?10:1);
+let dbTree=null, dbTree2=null, dbMutAdd=0, dbSupAdd=0;   // 日替わり: いま届いているプレイの大木(10倍)・変異・超変異の上乗せ
+const btRate = t => effGrowth()*(t.mul||1)*(t.id===dbTree||t.id===dbTree2?10:1);
 /* dt のうち、9マスのどれかに水が効いていた時間 */
 function btWetMs(fi,gi,last,now,cov){
   const f=S.fields[fi]; let w=0;
@@ -11947,6 +11978,7 @@ const DB_OPEN_HARVEST = 100;   // 日替わりのご褒美が始まる累計収�
 const dailyOpen = () => S.totalHarvest>=DB_OPEN_HARVEST;
 const btOpen = () => S.totalHarvest>=BT_UNLOCK.harvest;
 const dailySapLeft = () => DBG_SAP_MAX - (S.dbSap && S.dbSap.d===dbgDay() ? S.dbSap.n : 0);
+const evXmas = () => new Date(Date.now()+9*3600000).getUTCMonth()===11;   // 12月(日本時間): クリスマスのイベント
 const dailyXmasLeft = () => DBG_SAP_MAX - (S.dbXmas && S.dbXmas.d===dbgDay() ? S.dbXmas.n : 0);
 function dailyGive(kind,lv){
   lv=Math.max(0,Math.min(2,lv|0)); let msg="";
@@ -11956,8 +11988,7 @@ function dailyGive(kind,lv){
     if(dailyXmasLeft()<=0) return `${b.name}の苗木は、今日はもう${DBG_SAP_MAX}本もらいました`;
     if(!(S.dbXmas && S.dbXmas.d===dbgDay())) S.dbXmas={ d:dbgDay(), n:0 };
     S.dbXmas.n++; S.seeds[id]=(S.seeds[id]||0)+1; btBookMark(id); S.dbSapGot=(S.dbSapGot||0)+1;
-    S.recipes=S.recipes||{}; const rec=!S.recipes.xmascake; S.recipes.xmascake=true;   // はじめての苗木で、クリスマスケーキのレシピも
-    msg=`${b.icon} ${b.name}の苗木を受け取りました ・ 今日はあと${dailyXmasLeft()}本`+(rec?" ・ 📜 クリスマスケーキのレシピももらいました":"");
+    msg=`${b.icon} ${b.name}の苗木を受け取りました ・ 今日はあと${dailyXmasLeft()}本`;
   }else if(kind==="sap"){
     const id=DBG_TREE[lv], b=BTS[id];
     if(!btOpen()) return "";   // 大木が開くまでは苗木を渡さない
@@ -11995,8 +12026,8 @@ function consumeInbox(){
   for(const pk of pks){   // プレイごとに: そのプレイの大木だけ10倍・時短の上乗せ・変異の上乗せ
     const k=Math.max(0,Math.floor(Number(pk.k)||0)), a=Math.max(0,Number(pk.a)||0);
     const mm=Math.round(k*(minPerKey()+a)*otsuMul("Z3"));
-    dbTree=BTS[pk.t] ? pk.t : null; dbMutAdd=Math.min(.24,Math.max(0,Number(pk.m)||0)); dbSupAdd=Math.min(.024,Math.max(0,Number(pk.s)||0));
-    try{ if(mm>0) n=Math.max(n,applySkip(mm)); }finally{ dbTree=null; dbMutAdd=0; dbSupAdd=0; }
+    dbTree=BTS[pk.t] ? pk.t : null; dbTree2=BTS[pk.x] ? pk.x : null; dbMutAdd=Math.min(.24,Math.max(0,Number(pk.m)||0)); dbSupAdd=Math.min(.024,Math.max(0,Number(pk.s)||0));
+    try{ if(mm>0) n=Math.max(n,applySkip(mm)); }finally{ dbTree=null; dbTree2=null; dbMutAdd=0; dbSupAdd=0; }
     minutes+=mm; pkKeys+=k;
   }
   const nk=yzv("neko"), scr=nk ? Math.floor(screws*(1+nk/100)) : screws;   // 招き猫
@@ -14838,7 +14869,7 @@ yzAdd("R",{ id:"yz:fuyo", name:"腐葉土 ×5", art:FUYO.art, give:()=>{ S.fuyo=
 yzAdd("R",{ id:"yz:bincho", name:"備長炭 ×3", art:BINCHO.art, give:()=>{ S.bincho=(S.bincho||0)+3; S.workSeen=S.workSeen||{}; S.workSeen.bincho=1; return ""; } });
 yzAdd("R",{ id:"yz:rseed", name:"薔薇の種 ×5", art:roseSeedArt("#e8384f"), give:x=>{ const l=yzPick(YZ_ROSE_LV); roseGive(l,5); x.lab=`${CROP["rose_"+l].name}の種 ×5`; x.ic=ico({ art:roseSeedArt(CROP["rose_"+l].c1) }); return ""; } });
 yzAdd("R",{ id:"yz:coin", name:"薔薇ガチャコイン ×1万", icon:"🪙", give:()=>{ xAdd(S,"roseCoin",10000); S.roseCoinTotal=(S.roseCoinTotal||0)+10000; return ""; } });
-const yzDishes = () => DISHES.filter(d=>!d.bt && !d.xmas && !d.rose && !d.secret && !/^rt_/.test(d.id));   // 千両箱から出る料理(ローズティーは出ない)
+const yzDishes = () => DISHES.filter(d=>!d.bt && !d.ev && !d.rose && !d.secret && !/^rt_/.test(d.id));   // 千両箱から出る料理(ローズティーは出ない)
 yzAdd("R",{ id:"yz:dish", name:"料理 ×3", icon:"🍱", give:x=>{ const d=yzPick(yzDishes()); if(!d) return ""; S.dishes[d.id]=S.dishes[d.id]||{}; S.dishes[d.id][0]=(S.dishes[d.id][0]||0)+3; x.lab=`${dishName(d,0)} ×3`; x.ic=dishIco(d,0); return ""; } });
 yzAdd("SR",{ id:"yz:fuyo2", name:"御神木の腐葉土 ×5", art:FUYO2.art, give:()=>{ S.fuyo2=(S.fuyo2||0)+5; S.workSeen=S.workSeen||{}; S.workSeen.fuyo2=1; return ""; } });
 yzAdd("SR",{ id:"yz:sap", name:"大木の苗木", icon:"🌳", give:x=>{ const id=yzPick(DBG_TREE), b=BTS[id]; S.seeds[id]=(S.seeds[id]||0)+1; btBookMark(id); x.lab=`${b.name}の苗木`; x.ic=b.icon; return ""; } });
@@ -15963,7 +15994,7 @@ const DISHES = [
     art:[`<svg viewBox="0 0 32 32"><path d="M9 6h14l-2 22c-.1 1.2-1 2-2.2 2h-5.6c-1.2 0-2.1-.8-2.2-2z" fill="#fdeef6" fill-opacity=".7" stroke="#b8d4e4" stroke-width=".7"/><path d="M9.7 12h12.6l-1.5 16c-.1 1-.9 1.6-1.9 1.6h-5.8c-1 0-1.8-.6-1.9-1.6z" fill="#e83a8a"/><ellipse cx="16" cy="12" rx="6.3" ry="1.2" fill="#ff7ab0"/><g fill="#3a1a1a"><circle cx="13" cy="16" r=".4"/><circle cx="17" cy="18" r=".4"/><circle cx="19" cy="22" r=".4"/><circle cx="14" cy="24" r=".4"/><circle cx="16" cy="21" r=".4"/></g><path d="M20 6l3-4 1 4z" fill="#8fd16a"/><path d="M19 13l4-10" stroke="#5fd08a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
          `<svg viewBox="0 0 32 32"><path d="M9 6h14l-2 22c-.1 1.2-1 2-2.2 2h-5.6c-1.2 0-2.1-.8-2.2-2z" fill="#fff0e8" fill-opacity=".7" stroke="#b8d4e4" stroke-width=".7"/><path d="M9.7 12h12.6l-1.5 16c-.1 1-.9 1.6-1.9 1.6h-5.8c-1 0-1.8-.6-1.9-1.6z" fill="#ff4a2a"/><ellipse cx="16" cy="12" rx="6.3" ry="1.2" fill="#ffb03a"/><path d="M12 26c0-4 2-6 4-6s4 2 4 6" fill="#ffcf3a" opacity=".8"/><path d="M16 6c-3-3-8-3-10 0 3 0 5 1 6 3 1-2 2-3 4-3zM16 6c3-3 8-3 10 0-3 0-5 1-6 3-1-2-2-3-4-3z" fill="#ff8a2a"/></svg>`,
          `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1e2448"/><path d="M24 3a3 3 0 1 0 2.6 4.6 2.4 2.4 0 1 1-2.6-4.6z" fill="#f4e7a4"/><circle cx="5" cy="6" r="0.5" fill="#ffffff"/><circle cx="9" cy="3" r="0.4" fill="#ffffff"/><circle cx="28" cy="16" r="0.4" fill="#ffffff"/><path d="M9 6h14l-2 22c-.1 1.2-1 2-2.2 2h-5.6c-1.2 0-2.1-.8-2.2-2z" fill="#e8ecf8" fill-opacity=".7" stroke="#b8d4e4" stroke-width=".7"/><path d="M9.7 12h12.6l-1.5 16c-.1 1-.9 1.6-1.9 1.6h-5.8c-1 0-1.8-.6-1.9-1.6z" fill="#f8f0ff"/><ellipse cx="16" cy="12" rx="6.3" ry="1.2" fill="#ffffff"/><g fill="#3a1a1a"><circle cx="13" cy="17" r=".35"/><circle cx="17" cy="19" r=".35"/><circle cx="19" cy="23" r=".35"/><circle cx="14" cy="24" r=".35"/><circle cx="16" cy="21" r=".35"/></g><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(0 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(45 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(90 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(135 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(180 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(225 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(270 9 8.4)"/><ellipse cx="9" cy="6.4" rx="1.4" ry="3" fill="#ffffff" transform="rotate(315 9 8.4)"/><circle cx="9" cy="8.4" r="1.2" fill="#fff2a0"/></svg>`] },
-  { id:"xmascake", xmas:true, name:"クリスマスケーキ", n3:"雪の女王のケーキ", n5:"聖夜のケーキ", icon:"🎂", ing:[["present",1],["wheat",1],["egg",1],["sugarcane",1],["strawberry",1],["cream",1]], eff:"XM", cost:300000, color:"#e8344a",
+  { id:"xmascake", ev:true, name:"クリスマスケーキ", n3:"雪の女王のケーキ", n5:"聖夜のケーキ", icon:"🎂", ing:[["present",1],["wheat",1],["egg",1],["sugarcane",1],["strawberry",1],["cream",1]], eff:"XM", cost:300000, color:"#e8344a",
     l0:"いちごと生クリームのケーキ。ひと口食べると、だれかに何かを贈りたくなる。",
     l3:"雪の女王のケーキ。粉砂糖の雪がふわりと舞い、贈るほどに自分の心もあたたまる。",
     l5:"聖夜のケーキ。ろうそくの灯りが消えないかぎり、贈りものは何度でもかえってくる。",
@@ -16221,7 +16252,7 @@ const roseTeaSeen = d => (S.harvestBy[d.rose]||0)>0 || Object.values(S.dishes[d.
 const dishesAll = () => DISHES.filter(d=>!d.bt).concat(ROSE_TEAS.filter(roseTeaSeen), DISHES.filter(d=>d.bt));   // 大木の料理はローズティーの後
 /* 料理図鑑: ローズティーは料理のあとに1行にまとめ、色のマスを ← → で選ぶ(シークレットは作ってから載る) */
 const TEA_BOOK = { id:"teabook", teabook:true, name:"ローズティー", icon:"🌹", eff:"M", ing:[], art:ROSE_TEAS[4].art };
-const DBK = () => DISHES.filter(d=>!d.bt).concat([TEA_BOOK], DISHES.filter(d=>d.bt));
+const DBK = () => DISHES.filter(d=>!d.bt && (!d.ev || dishMadeAny(d))).concat([TEA_BOOK], DISHES.filter(d=>d.bt));
 const teaCells = () => ROSE_TEAS.filter(d=>!d.one).flatMap(d=>[[d,0],[d,3],[d,5]]).concat(ROSE_TEAS.filter(d=>d.one).map(d=>[d,0]));
 const teaMadeQ = () => ({0:teaCells().some(([d,t])=>t===0&&(S.dishMade[d.id]||{})[0]), 3:teaCells().some(([d,t])=>t===3&&(S.dishMade[d.id]||{})[3]), 5:teaCells().some(([d,t])=>t===5&&(S.dishMade[d.id]||{})[5])});
 let teaCur=0;
@@ -16464,8 +16495,8 @@ function giftNow(){
   if(Date.now()>=b.until){ S.gift=null; return null; }
   return b;
 }
-/* サンタの気分(クリスマスケーキ): 自分の料理の枠とは別に持つ。t: ケーキの段階 */
-function santaNow(){ const s=S.santa; if(!s) return null; if(Date.now()>=s.until){ S.santa=null; return null; } return s; }
+/* サンタの気分(クリスマスケーキ): 料理の枠(もらった料理の枠もふくむ)にケーキの効果があるか。t: ケーキの段階(いちばん上) */
+function santaNow(){ const xs=buffList().filter(b=>DISH[b.d] && DISH[b.d].eff==="XM"); return xs.length ? xs.reduce((a,b)=>(b.t||0)>(a.t||0)?b:a) : null; }
 const wcPresentG = () => { const s=santaNow(); return s ? s.t : -1; };   // 投げた料理がプレゼントになるか(-1: ならない)
 /* 二段重ねのお弁当箱: 使っている間は、2つ目の効果を持てる */
 const bentoOn = () => (S.bentoUntil||0) > Date.now();
@@ -16812,10 +16843,6 @@ function cookEat(id,g){
     tick(); advanceAll(hours*HOUR,true);
     what=`水が効いている畑が ${hours>=24?hours/24+"日":hours+"時間"} 進みました`;
     toast(`${dishIco(d,g)} ${esc(dishName(d,g))}を食べました。水が効いている畑が ${hours>=24?hours/24+"日":hours+"時間"} 進みました`,"good",4200,true);
-  }else if(d.eff==="XM"){   // サンタの気分: 自分の料理の枠は使わず、その場で始まる(今の効果は消えない)
-    const dm=dishMinOf(d,g); S.santa={ t:g, until:Date.now()+dm*60000 };
-    what=`🎅 サンタの気分(${fmtMin(dm)})・ 投げた料理がプレゼントになります`;
-    toast(`${dishIco(d,g)} ${esc(dishName(d,g))}を食べました。${what}`,"good",5200,true);
   }else if(/^Z[1-3]$/.test(d.eff)){   // おつまみ: お酒の残り時間を延ばし、酔っている間のごほうびを増やす
     const f=isMutT(g)?3:1.5, now=Date.now(), ds=drinkList();
     for(const b of ds) b.until=now+(b.until-now)*f;
@@ -16866,7 +16893,6 @@ function wcSelfGift(id,g){
   let msg;
   if(d.eff==="β"){ const h=wcGiftHours(g)*2; tick(); advanceAll(h*HOUR,true); msg=`水が効いている畑が ${fmtMin(h*60)} 進みました`; }
   else if(d.eff==="P8"){ const bs=buffList(); if(!bs.length) return ""; const add=wcGiftAdd(g)*2; for(const x of bs) x.until+=add*60000; msg=`かかっている効果が ${fmtMin(add)} 延びました`; }
-  else if(d.eff==="XM"){ const dm=dishMinOf(d,g), s=santaNow(); S.santa={ t:Math.max(g,s?s.t:0), until:Math.max(s?s.until:0, Date.now()+dm*60000) }; msg=`🎅 サンタの気分(${fmtMin(dm)})`; }
   else { const dm=dishMinOf(d,g); S.gift={ d:id, t:g, until:Date.now()+dm*60000, from:"自分" }; msg=`${effText(d,g)}(${fmtMin(dm)})`; }
   save(); try{ renderAll(); }catch(e){}
   return msg;
@@ -16885,9 +16911,6 @@ function wcReceive(m){
     const add = wcGiftAdd(g)*(m.pr?2:1);   // もらった料理は半分(プレゼントは、そのまま)
     for(const x of bs) x.until+=add*60000;
     msg=`かかっている効果が ${fmtMin(add)} 延びました`;
-  }else if(d.eff==="XM"){   // クリスマスケーキ: サンタの気分は、もらった料理の枠を使わない
-    const dm=m.pr?dishMinOf(d,g):wcGiftMin(d,g); S.santa={ t:g, until:Date.now()+dm*60000 };
-    msg=`🎅 サンタの気分(${fmtMin(dm)})`;
   }else{
     if(m.d==="rt_barabara") S.baraSeen=true;
     const old=giftNow(), dm=m.pr?dishMinOf(d,g):wcGiftMin(d,g);
@@ -17070,10 +17093,11 @@ root.querySelectorAll("#g-cookTabs .tab").forEach(t=>t.addEventListener("click",
 /* ---- お店のレシピ ---- */
 function recipeRows(){   // ローズティーのレシピは一番下
   const a=recipeRows0(); if(S.roseTeaRecipe) return a;
-  return (DISHES.some(d=>!d.xmas && !S.recipes[d.id]) ? a : []).concat([roseTeaRecipeRow()]);
+  return (DISHES.some(d=>!d.ev && !S.recipes[d.id]) ? a : [])   // 期間限定のレシピは数えない(ほかの月は買えないため)
+    .concat([roseTeaRecipeRow()]);
 }
 function recipeRows0(){
-  const left=DISHES.filter(d=>!d.xmas && !S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)));   // クリスマスケーキのレシピは、クリスマスツリーの苗木と一緒にもらう   // 大木の料理は、大木と一緒に並ぶ
+  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)) && (!d.ev || (evXmas() && meets(BT_UNLOCK))));   // 期間限定の料理(クリスマスケーキ)は、12月のあいだだけ並ぶ   // 大木の料理は、大木と一緒に並ぶ
   if(!left.length) return [{ ic:"📜", nm:"すべてのレシピを持っています", ds:kb("料理(0)で作れます","料理で作れます"), keys:"", locked:true, enter:()=>{}, shift:()=>{} }];
   return left.map(d=>{
     const has=!!S.recipes[d.id], cost=recipeCost(d);
@@ -17092,7 +17116,8 @@ function buyRecipe(id){
 
 /* ---- 料理図鑑(Space の2番目) ---- */
 let dbookCur=0, dbookTier=0;
-const dishBookGot = () => DISHES.reduce((a,d)=>a+[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
+const dishesN = () => DISHES.filter(d=>!d.ev).length;   // 料理図鑑・実績で数える料理(期間限定は数えない)
+const dishBookGot = () => DISHES.reduce((a,d)=>a+(d.ev?0:1)*[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
 const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).length>0;
 /* ---- 図鑑の検索: 名前の一部で絞り込む ----
    ひらがな・カタカナ、全角・半角、大文字・小文字は区別しない。まだ見つけていない名前(変異・超変異・上位種も)では見つからない */
@@ -17139,7 +17164,7 @@ function renderDbook(){
   const DL=DBK(), q=normQ(dbookQ), dh=bookHits(DL, dishBookNames, q, dbookCur); dbookCur=dh.cur;
   $("g-dbookQn").textContent = q ? `${dh.hits.length}件` : "";
   const got=dishBookGot();
-  $("g-dbookRate").textContent=`料理図鑑 ${got} / ${DISHES.length*3+3}`;
+  $("g-dbookRate").textContent=`料理図鑑 ${got} / ${dishesN()*3+3}`;
   $("g-dbookList").phtml=DL.map((d,i)=>{
     const m=d.teabook?teaMadeQ():(S.dishMade[d.id]||{}), known=d.teabook?roseTeaN()>0:dishMadeAny(d);
     const marks=`<span class="qm d0${m[0]?" on":""}">${QMI.dot}</span><span class="qm mut${m[3]?" on":""}">${QMI.spark}</span><span class="qm sup${m[5]?" on":""}">${QMI.spark}</span>`;
@@ -17151,14 +17176,14 @@ function renderDbook(){
   const lore = t===5 ? d.l5 : t===3 ? d.l3 : d.l0;
   const durTxt = instantEff(d.eff) ? "食べた瞬間に効く" : fmtMin(dishMinOf(d,t));
   $("g-dbookDetail").innerHTML=`
-    <div class="btabs">${gradesOf(d).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${(S.dishMade[d.id]||{})[q]?"":" dim"}" data-t="${q}">${gradeName(q)}</span>`).join("")}</div>
+    <div class="btabs">${gradesOf(d).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${(S.dishMade[d.id]||{})[q]?"":" dim"}" data-t="${q}">${gradeName(q)}</span>`).join("")}${evBadge(d.ev)}</div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
     <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>
     <dl>
       <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
       <dt>効果</dt><dd>${effLine(d,t)}</dd>
       <dt>効く時間</dt><dd>${effKnown(d,t)?durTxt:"？？？"}</dd>
-      <dt>レシピ</dt><dd>${d.rose?"いりません(その色の薔薇を咲かせると作れます)":S.recipes[d.id]?"持っている":d.xmas?"12月にクリスマスツリーの苗木をはじめてもらうと、一緒にもらえます":d.bt&&!meets(BT_UNLOCK)?"累計収穫1万で、お店に並びます":`お店で買えます(${fmtNum(recipeCost(d))}キー)`}</dd>
+      <dt>レシピ</dt><dd>${d.rose?"いりません(その色の薔薇を咲かせると作れます)":S.recipes[d.id]?"持っている":d.ev?`12月のあいだ、お店で買えます(${fmtNum(recipeCost(d))}キー)`:d.bt&&!meets(BT_UNLOCK)?"累計収穫1万で、お店に並びます":`お店で買えます(${fmtNum(recipeCost(d))}キー)`}</dd>
     </dl>
     <div class="lore ${made?"":"unknown"}">${made?esc(lore):(t===5?"作物をすべて超変異に、食材をすべて上位種にして作ると、ここに載ります。":t===3?"作物をすべて変異に、食材をすべて上位種にして作ると、ここに載ります。":"一度作ると、ここに説明が書き込まれます。")}</div>`;
   keepVisible($("g-dbookList"));
@@ -17208,19 +17233,17 @@ function renderBuff(){
   applyTheme();
   if(!b && gf){   // もらった料理だけ
     const dg=DISH[gf.d]; el.hidden=false; el.className="buff"+(gf.t===5?" sup":gf.t===3?" mut":"");
-    el.innerHTML=`🎁 ${dishIco(dg,gf.t)} ${esc(EFFS[dg.eff].nm)} <b>${fmtLeft(gf.until-Date.now())}</b>`+(santaNow()?santaTag(santaNow()):""); el.title=`${gf.from==="自分"?"自分にプレゼントした":gf.from+"さんからもらった"} ${dishName(dg,gf.t)}: ${effText(dg,gf.t)}`;
+    el.innerHTML=`🎁 ${dishIco(dg,gf.t)} ${esc(EFFS[dg.eff].nm)} <b>${fmtLeft(gf.until-Date.now())}</b>`; el.title=`${gf.from==="自分"?"自分にプレゼントした":gf.from+"さんからもらった"} ${dishName(dg,gf.t)}: ${effText(dg,gf.t)}`;
     return;
   }
-  if(!b){ const sn=santaNow(); if(sn){ el.hidden=false; el.className="buff"+(sn.t===5?" sup":sn.t===3?" mut":""); el.innerHTML=santaTag(sn).replace(/^ ・ /,""); el.title=effText(DISH.xmascake,sn.t); } else el.hidden=true; return; }
+  if(!b){ el.hidden=true; return; }
   const d=DISH[b.d];
   el.hidden=false;
   el.className="buff"+(b.t===5?" sup":b.t===3?" mut":"");
   const d2=b2&&DISH[b2.d];
   el.innerHTML=`${dishIco(d,b.t)} ${esc(EFFS[d.eff].nm)} <b>${fmtLeft(b.until-Date.now())}</b>`+(d2?` ・ ${dishIco(d2,b2.t)} ${esc(EFFS[d2.eff].nm)} <b>${fmtLeft(b2.until-Date.now())}</b>`:"")+(b3&&DISH[b3.d]?` ・ ${dishIco(DISH[b3.d],b3.t)} ${esc(EFFS[DISH[b3.d].eff].nm)} <b>${fmtLeft(b3.until-Date.now())}</b>`:"")+(jubakoOn()?` ・ 🍱🍱🍱 <b>${fmtLeft(S.jubakoUntil-Date.now())}</b>`:"")+(bentoOn()?` ・ 🍱 <b>${fmtLeft(S.bentoUntil-Date.now())}</b>`:"");
   el.title=`${dishName(d,b.t)}: ${effText(d,b.t)}`+(d2?` / ${dishName(d2,b2.t)}: ${effText(d2,b2.t)}`:"");
-  const sn=santaNow(); if(sn) el.innerHTML+=santaTag(sn);
 }
-const santaTag = sn => ` ・ 🎅 サンタの気分 <b>${fmtLeft(sn.until-Date.now())}</b>`;
 /* 料理の色: ホーム画面とタイピングの色を、料理の色に染める(農園はそのまま) */
 const THEME_VARS=["--dish","--bg","--panel","--panel-hi","--line","--amber","--amber-dim","--steel","--dishL","--dishR","--dishA","--dishB","--dishC"];
 let themeKey="";   // いまの色(同じなら作り直さない)
@@ -17392,9 +17415,16 @@ const roseSecGot = () => ROSE_SECRET.some(r=>qCount(r.id,0)>0) ? 1 : 0;
 const FOOD_BOOK = (()=>{ const bt=FOODS.filter(f=>!f.up && f.bt), i=bt.findIndex(f=>f.src==="工房");   // 大木の食材は最後に、材料 → できたものの順。腐葉土と梅の炭は工房の品の先頭に
   bt.splice(i<0?bt.length:i, 0, ...WORK_FOODS.filter(f=>!f.up));
   return FOODS.filter(f=>!f.up && !f.bt).sort((a,b)=>a.price-b.price).concat(bt); })();
-const BT_BOOK = Object.values(BTS).map(b=>({ id:b.id, name:b.name, bigtree:true, art:`<svg viewBox="30 14 220 220">${btArt(b.kind,5,0,200,200,140,226)}</svg>` }));
+const BT_BOOK = Object.values(BTS).map(b=>({ id:b.id, ev:!!b.ev, name:b.name, bigtree:true, art:`<svg viewBox="30 14 220 220">${btArt(b.kind,5,0,200,200,140,226)}</svg>` }));
 let btBookT=0;   // 図鑑の大木: 0 ふつう / 1 変異 / 2 超変異
-const BOOK_CROPS = CROPS.filter(c=>!c.treasure).sort((a,b)=>a.price-b.price).concat([ROSE_BOOK], BT_BOOK, FOOD_BOOK, CROPS.filter(c=>c.treasure));
+const BOOK_ALL = CROPS.filter(c=>!c.treasure).sort((a,b)=>a.price-b.price).concat([ROSE_BOOK], BT_BOOK, FOOD_BOOK, CROPS.filter(c=>c.treasure));
+let BOOK_CROPS = BOOK_ALL;   // 図鑑に並べるもの: 期間限定(イベント)の品は、手に入れてはじめて載る
+function bookCropsSync(){
+  const cur=BOOK_CROPS[bookCur], up=c=>c.food && upOf(c.id);
+  BOOK_CROPS=BOOK_ALL.filter(c=>!c.ev || bookSeen(c) || (up(c) && bookSeen(up(c))));
+  bookCur=Math.max(0,BOOK_CROPS.indexOf(cur));
+}
+const evBadge = on => on ? `<span class="bev">🎄 イベント</span>` : "";   // 期間限定の印(図鑑の数には入らない)
 const bookSeen = c => c.bigtree ? !!(S.btBook && S.btBook[c.id]) : c.rosebook ? ROSE_ALL.some(r=>(S.harvestBy[r.id]||0)>0 || [0,3,5].some(t=>roseSeen(r.id,t))) : c.food ? (c.work ? workSeen(c.id) : (S.got[c.id]||0)>0) : c.treasure ? tre(c.id)>0 : (isUnlocked(c)||S.harvestBy[c.id]>0);
 let bookCur=0, bookTier=0, foodUp=false;   // foodUp: 食材の図鑑で上位種を見ているか
 /* 図鑑の印(絵にして、どの印も同じ高さにそろえる) */
@@ -17470,7 +17500,8 @@ const loreOf = (c,t) => t===0 ? c.lore : t===5 ? SUPER[c.id].lore : (t===3 ? MUT
 /* 図鑑の埋まり具合: got 埋まった項目 / all 全項目(作物×品質・変異・貴重品) */
 function bookProgress(){
   let got=0, all=0;
-  for(const c of BOOK_CROPS){
+  for(const c of BOOK_ALL){
+    if(c.ev) continue;   // 期間限定の品は数えない
     if(c.rosebook){ for(const t of [0,3,5]){ all++; if(ROSE_ALL.some(r=>roseSeen(r.id,t))) got++; }   /* 薔薇は ふつう・変異・超変異 の3項目(どの色でもよい) */ continue; }
     if(c.bigtree){ for(const q of [0,3,5]){ all++; if(btBookQ(c.id,q)) got++; } continue; }   // 大木は ふつう・変異・超変異 の3項目
     if(c.food){ for(const f of [c, upOf(c.id)]){ if(!f) continue; all++; if(bookSeen(f)) got++; } continue; }
@@ -17480,6 +17511,7 @@ function bookProgress(){
   return { got, all };
 }
 function renderBook(){
+  bookCropsSync();
   const q=normQ(bookQ), bh=bookHits(BOOK_CROPS, cropBookNames, q, bookCur); bookCur=bh.cur;
   $("g-bookQn").textContent = q ? `${bh.hits.length}件` : "";
   const { got:gotAll, all:allEntries }=bookProgress();
@@ -17507,7 +17539,7 @@ function renderBook(){
   if(c.food){
     // 食材: ふつう / 上位種 を ← → で切り替える
     const up=upOf(c.id), f = foodUp && up ? up : c, fk=bookSeen(f);
-    const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}</div>`;
+    const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}${evBadge(c.ev)}</div>`;
     $("g-bookDetail").innerHTML = tabs + (fk ? `
       <div class="bic${f.up?" q2":""}">${ico(f)}</div>
       <div class="bnm">${esc(f.name)}</div>
@@ -17524,8 +17556,8 @@ function renderBook(){
   }
   if(c.bigtree){   // 大木: ふつう / 変異 / 超変異 を ← → で切り替える
     const b=BTS[c.id], q=[0,3,5][btBookT], nm=[b.name,b.n3,b.n5][btBookT], seen=btBookQ(c.id,q);
-    const tabs=`<div class="btabs">${["ふつう","変異","超変異"].map((x,i)=>`<span class="btab${i?(i===1?" mut":" sup"):""}${i===btBookT?" on":""}${btBookQ(c.id,[0,3,5][i])?"":" dim"}" data-t="${i}">${x}</span>`).join("")}</div>`;
-    const how=(meets(BT_UNLOCK)?"":"累計収穫1万で大木が解放されると、")+(b.id==="bt_xmas" ? `12月だけ、タイピングの日替わりのご褒美で${b.mode}に付く苗木でもらえます` : `タイピングの日替わりのご褒美で、${b.mode}に苗木が付いた日にもらえます`);
+    const tabs=`<div class="btabs">${["ふつう","変異","超変異"].map((x,i)=>`<span class="btab${i?(i===1?" mut":" sup"):""}${i===btBookT?" on":""}${btBookQ(c.id,[0,3,5][i])?"":" dim"}" data-t="${i}">${x}</span>`).join("")}${evBadge(b.ev)}</div>`;
+    const how=(meets(BT_UNLOCK)?"":"累計収穫1万で大木が解放されると、")+(b.id==="bt_xmas" ? "12月のあいだ、タイピングの日替わりのご褒美で、スコアアタックかタイムアタックのどれかに苗木が付きます" : `タイピングの日替わりのご褒美で、${b.mode}に苗木が付いた日にもらえます`);
     $("g-bookDetail").innerHTML = tabs + (known ? `
       <div class="bic${btBookT?" q2":""}"><span class="cart btbic">${seen||!btBookT ? `<svg viewBox="30 14 220 220">${btArt(b.kind,5,btBookT,200,200,140,226)}</svg>` : "❔"}</span></div>
       <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>
@@ -17703,7 +17735,7 @@ const GOALS = [
   { cat:"図鑑", id:"b300", ic:"📚", nm:"図鑑の守り人",     ds:"図鑑を300項目うめる",          need:300, now:()=>bookProgress().got, rw:2000000 },
   { cat:"図鑑", id:"bAll", ic:"🏆", nm:"図鑑コンプリート", ds:"図鑑をすべてうめる",           need:()=>bookProgress().all, now:()=>bookProgress().got, rw:5000000 },
   { cat:"図鑑", id:"cb35", ic:"📖", nm:"料理図鑑づくり",     ds:"料理図鑑を35項目うめる",       need:35,   now:()=>dishBookGot(), rw:50000 },
-  { cat:"図鑑", id:"cbAll",ic:"🏆", nm:"料理図鑑コンプリート", ds:"料理図鑑をすべてうめる",     need:()=>DISHES.length*3+3, now:()=>dishBookGot(), rw:3000000 },
+  { cat:"図鑑", id:"cbAll",ic:"🏆", nm:"料理図鑑コンプリート", ds:"料理図鑑をすべてうめる",     need:()=>dishesN()*3+3, now:()=>dishBookGot(), rw:3000000 },
   { cat:"料理", id:"ce1",  ic:"🍽️", nm:"いただきます",       ds:"料理を食べる",                 need:1,    now:()=>S.ateCount||0,  rw:500 },
   { cat:"料理", id:"ce1000",ic:"🍽️", nm:"食いしん坊",        ds:"料理を合計1,000回食べる",      need:1000, now:()=>S.ateCount||0,  rw:500000 },
   { cat:"料理", id:"cm1",  ic:"🍳", nm:"はじめての料理",     ds:"料理を作る",                   need:1,    now:()=>S.cookCount||0, rw:1000 },
@@ -17712,10 +17744,10 @@ const GOALS = [
   { cat:"料理", id:"cr10", ic:"📜", nm:"レシピ集め",         ds:"10種類のレシピを買う",         need:10,   now:()=>Object.keys(S.recipes||{}).length+(S.roseTeaRecipe?1:0), rw:10000 },
   { cat:"料理", id:"cm100",ic:"🍳", nm:"料理人",             ds:"料理を合計100回作る",          need:100,  now:()=>S.cookCount||0, rw:30000 },
   { cat:"料理", ser:"cmx", id:"cmm",  ic:"✦",  nm:"ふしぎな味",         ds:"変異の料理を作る",             need:1,    now:()=>DISHES.some(d=>(S.dishMade[d.id]||{})[3])?1:0, rw:30000 },
-  { cat:"料理", id:"crAll",ic:"📜", nm:"レシピ全集",         ds:"すべてのレシピを買う",         need:()=>DISHES.length+1, now:()=>Object.keys(S.recipes||{}).length+(S.roseTeaRecipe?1:0), rw:100000 },
+  { cat:"料理", id:"crAll",ic:"📜", nm:"レシピ全集",         ds:"すべてのレシピを買う",         need:()=>dishesN()+1, now:()=>Object.keys(S.recipes||{}).filter(k=>!(DISH[k]&&DISH[k].ev)).length+(S.roseTeaRecipe?1:0), rw:100000 },
   { cat:"料理", id:"cm1000",ic:"👨‍🍳", nm:"料理長",           ds:"料理を合計1,000回作る",        need:1000, now:()=>S.cookCount||0, rw:100000 },
   { cat:"料理", id:"cm10k",ic:"👨‍🍳", nm:"料理の鉄人",         ds:"料理を合計10,000回作る",       need:1e4,  now:()=>S.cookCount||0, rw:1000000 },
-  { cat:"料理", id:"cdAll",ic:"🏆", nm:"全メニュー制覇",     ds:"すべての料理を作る(段階はどれでも)", need:()=>DISHES.length+1, now:()=>DISHES.filter(dishMadeAny).length+(roseTeaN()?1:0), rw:1000000 },
+  { cat:"料理", id:"cdAll",ic:"🏆", nm:"全メニュー制覇",     ds:"すべての料理を作る(段階はどれでも)", need:()=>dishesN()+1, now:()=>DISHES.filter(d=>!d.ev && dishMadeAny(d)).length+(roseTeaN()?1:0), rw:1000000 },
   { cat:"料理", ser:"cmx", id:"cms",  ic:"🌈", nm:"奇跡の味",           ds:"超変異の料理を作る",           need:1,    now:()=>DISHES.some(d=>(S.dishMade[d.id]||{})[5])?1:0, rw:200000 },
   { cat:"農園づくり", id:"o1", ic:"💦", nm:"畑の道具",     ds:"スプリンクラーか案山子を置く", need:1, now:()=>FS().some(f=>KEYS.some(k=>f[k].obj))?1:0, rw:500 },
   { cat:"農園づくり", id:"f2", ic:"🎫", nm:"畑を広げる",   ds:"畑を2枚にする",                need:2, now:()=>FS().length, rw:1000 },
