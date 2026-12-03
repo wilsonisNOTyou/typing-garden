@@ -2008,7 +2008,7 @@ html:not(.mobile) #screen-garden:has(.modal.open) .toast{font-size:.78rem; paddi
 #screen-garden .bookdetail dl{display:grid; grid-template-columns:auto 1fr; gap:.25rem .8rem; font-size:.9rem; margin-bottom:.7rem}
 #screen-garden .bookdetail dt{color:var(--ink-l)}
 #screen-garden .bookdetail dd{font-weight:700}
-#screen-garden .bookdetail .lore{line-height:1.9; font-size:.95rem; border-top:1px dashed #d9ccb0; padding-top:.6rem}
+#screen-garden .bookdetail .lore{line-height:1.85; font-size:.95rem; border-bottom:1px dashed #d9ccb0; padding-bottom:.6rem; margin-bottom:.6rem}
 #screen-garden .bookdetail .lore.unknown{color:var(--ink-l)}
 
 /* ---- 庭 第3段階: 村人・番付・閉じるボタン ---- */
@@ -2635,6 +2635,7 @@ body:has(#screen-garden .modal.open){overflow:hidden}
 }
 #screen-garden .btab.on{background:var(--sun); color:#3a2c08}
 #screen-garden .btab.dim{opacity:.45}
+#screen-garden .broles{display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; margin:-.1rem 0 .45rem}
 #screen-garden .bev{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:linear-gradient(90deg,#d8323e,#2e8a46); color:#fff}
 
 /* ---- 庭: 描き起こした作物の絵・GHR ---- */
@@ -16339,13 +16340,13 @@ function teaBookDetail(quick){
   const head=`<div class="btabs"><span class="btab on">ローズティー ${roseTeaN()} / ${cells.length}色</span></div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
     <div class="bnm">${made?esc(dishName(d,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>
+    <div class="lore ${made?"":"unknown"}">${made?esc(lore):"その色の薔薇でローズティーを作ると、ここに載ります。"}</div>
     <dl>
       <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
       <dt>効果</dt><dd>${made?effLine(d,t):"？？？"}</dd>
       <dt>効く時間</dt><dd>${fmtMin(dishMinOf(d,t))}</dd>
       <dt>レシピ</dt><dd>${S.roseTeaRecipe?"持っている":`お店で買えます(${fmtNum(ROSE_TEA_COST)}キー)`}</dd>
-    </dl>
-    <div class="lore ${made?"":"unknown"}">${made?esc(lore):"その色の薔薇でローズティーを作ると、ここに載ります。"}</div>`;
+    </dl>`;
   return quick ? head : `<div class="rhead">${head}</div><div class="rgrid">${grid}</div>`;
 }
 /* 永遠のかまど: ローズティーは段階ごとに色が違うので「id@段階」で持つ(ふつうは id だけ) */
@@ -17250,16 +17251,16 @@ function renderDbook(){
   const lore = t===5 ? d.l5 : t===3 ? d.l3 : d.l0;
   const durTxt = instantEff(d.eff) ? "食べた瞬間に効く" : fmtMin(dishMinOf(d,t));
   $("g-dbookDetail").innerHTML=`
-    <div class="btabs">${gradesOf(d).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${(S.dishMade[d.id]||{})[q]?"":" dim"}" data-t="${q}">${gradeName(q)}</span>`).join("")}${evBadge(d.ev)}</div>
+    <div class="btabs">${gradesOf(d).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${(S.dishMade[d.id]||{})[q]?"":" dim"}" data-t="${q}">${gradeName(q)}</span>`).join("")}</div>
     <div class="bic"><span class="dbig${made?"":" unknown"}${t===5?" sup":t===3?" mut":""}">${made?dishIco(d,t):"？"}</span></div>
-    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>
+    <div class="bnm">${made?esc(dishName(d,t)):"？？？"}</div>${made?roleRow(d):""}
+    <div class="lore ${made?"":"unknown"}">${made?esc(lore):(t===5?"作物をすべて超変異に、食材をすべて上位種にして作ると、ここに載ります。":t===3?"作物をすべて変異に、食材をすべて上位種にして作ると、ここに載ります。":"一度作ると、ここに説明が書き込まれます。")}</div>
     <dl>
       <dt>材料</dt><dd>${ingText(d.ing,t)}</dd>
       <dt>効果</dt><dd>${effLine(d,t)}</dd>
       <dt>効く時間</dt><dd>${effKnown(d,t)?durTxt:"？？？"}</dd>
       <dt>レシピ</dt><dd>${d.rose?"いりません(その色の薔薇を咲かせると作れます)":S.recipes[d.id]?"持っている":d.ev?`12月のあいだ、お店で買えます(${fmtNum(recipeCost(d))}キー)`:d.bt&&!meets(BT_UNLOCK)?"累計収穫1万で、お店に並びます":`お店で買えます(${fmtNum(recipeCost(d))}キー)`}</dd>
-    </dl>
-    <div class="lore ${made?"":"unknown"}">${made?esc(lore):(t===5?"作物をすべて超変異に、食材をすべて上位種にして作ると、ここに載ります。":t===3?"作物をすべて変異に、食材をすべて上位種にして作ると、ここに載ります。":"一度作ると、ここに説明が書き込まれます。")}</div>`;
+    </dl>`;
   keepVisible($("g-dbookList"));
 }
 function dbookKey(e){
@@ -17473,13 +17474,13 @@ function roseBookDetail(quick){
   const head=`<div class="btabs"><span class="btab on">薔薇 ${roseGot()} / ${cells.length}色</span></div>
     <div class="bic q${t}">${got?icoQ(r,t):"❔"}</div>
     <div class="bnm">${got?esc(qName(id,t)):"？？？"}${t===5?' <small class="rq sup">超変異</small>':t===3?' <small class="rq mut">変異</small>':""}</div>
+    <div class="lore ${got?"":"unknown"}">${got?esc(loreOf(r,t)):"まだ咲かせたことがありません。咲かせると、名前と説明がわかります。"}</div>
     <dl>
       <dt>収穫</dt><dd>${fmtNum(n)}輪</dd>
       <dt>売値</dt><dd>${fmtNum(priceOf(id,t))}キー</dd>
       <dt>育つまで</dt><dd>${fmtDur(r.hours*HOUR)}</dd>
       <dt>咲く条件</dt><dd>${cond}</dd>
-    </dl>
-    <div class="lore ${got?"":"unknown"}">${got?esc(loreOf(r,t)):"まだ咲かせたことがありません。咲かせると、名前と説明がわかります。"}</div>`;
+    </dl>`;
   return quick ? head : `<div class="rhead">${head}</div><div class="rgrid">${grid}</div>`;
 }
 /* 実績で数えるもの */
@@ -17503,7 +17504,7 @@ function bookCropsSync(){
   BOOK_CROPS=BOOK_ALL.filter(c=>!c.ev || bookSeen(c) || (up(c) && bookSeen(up(c))));
   bookCur=Math.max(0,BOOK_CROPS.indexOf(cur));
 }
-const evBadge = on => on ? `<span class="bev">🎄 イベント</span>` : "";   // 期間限定の印(図鑑の数には入らない)
+const roleRow = x => x.ev ? `<div class="broles"><span class="bev">🎄 イベント</span></div>` : "";   // 名前の下のロールの行(期間限定の印など)
 const bookSeen = c => c.bigtree ? !!(S.btBook && S.btBook[c.id]) : c.rosebook ? ROSE_ALL.some(r=>(S.harvestBy[r.id]||0)>0 || [0,3,5].some(t=>roseSeen(r.id,t))) : c.food ? (c.work ? workSeen(c.id) : (S.got[c.id]||0)>0) : c.treasure ? tre(c.id)>0 : (isUnlocked(c)||S.harvestBy[c.id]>0);
 let bookCur=0, bookTier=0, foodUp=false;   // foodUp: 食材の図鑑で上位種を見ているか
 /* 図鑑の印(絵にして、どの印も同じ高さにそろえる) */
@@ -17618,16 +17619,16 @@ function renderBook(){
   if(c.food){
     // 食材: ふつう / 上位種 を ← → で切り替える
     const up=upOf(c.id), f = foodUp && up ? up : c, fk=bookSeen(f);
-    const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}${evBadge(c.ev)}</div>`;
+    const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}</div>`;
     $("g-bookDetail").innerHTML = tabs + (fk ? `
       <div class="bic${f.up?" q2":""}">${ico(f)}</div>
-      <div class="bnm">${esc(f.name)}</div>
+      <div class="bnm">${esc(f.name)}</div>${roleRow(f)}
+      <div class="lore">${esc(f.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(f.work?(S[f.id]||0):foodN(f.id))}個</dd>
         <dt>売値</dt><dd>${f.work?"売れません":fmtNum(f.price)+"キー"}</dd>
         <dt>手に入れ方</dt><dd>${f.work?f.how:foodHow(f)}</dd>
-      </dl>
-      <div class="lore">${esc(f.lore)}</div>`
+      </dl>`
     : `<div class="bic">❔</div><div class="bnm">？？？</div>
        <div class="lore unknown">${f.bt ? `${f.src==="工房"?"工房で作る":f.src==="仕込み"?"仕込みで作る":/斧/.test(f.src)?f.src+"と取れる":f.src+"から収穫できる"}品です。手に入れると、名前がわかります。` : isPrepFood(f.id)?"料理の仕込みで作る食材です。一度作ると、名前がわかります。":`わくわくガチャ(レア度 ${f.r})から出る${f.up?"上位種の":""}食材です。引き当てると、名前がわかります。`}</div>`);
     keepVisible($("g-bookList"));
@@ -17635,18 +17636,19 @@ function renderBook(){
   }
   if(c.bigtree){   // 大木: ふつう / 変異 / 超変異 を ← → で切り替える
     const b=BTS[c.id], q=[0,3,5][btBookT], nm=[b.name,b.n3,b.n5][btBookT], seen=btBookQ(c.id,q);
-    const tabs=`<div class="btabs">${["ふつう","変異","超変異"].map((x,i)=>`<span class="btab${i?(i===1?" mut":" sup"):""}${i===btBookT?" on":""}${btBookQ(c.id,[0,3,5][i])?"":" dim"}" data-t="${i}">${x}</span>`).join("")}${evBadge(b.ev)}</div>`;
+    const tabs=`<div class="btabs">${["ふつう","変異","超変異"].map((x,i)=>`<span class="btab${i?(i===1?" mut":" sup"):""}${i===btBookT?" on":""}${btBookQ(c.id,[0,3,5][i])?"":" dim"}" data-t="${i}">${x}</span>`).join("")}</div>`;
     const how=(meets(BT_UNLOCK)?"":"累計収穫1万で大木が解放されると、")+(b.id==="bt_xmas" ? "12月のあいだ、タイピングの日替わりのご褒美で、スコアアタックかタイムアタックのどれかに苗木が付きます" : `タイピングの日替わりのご褒美で、${b.mode}に苗木が付いた日にもらえます`);
     $("g-bookDetail").innerHTML = tabs + (known ? `
       <div class="bic${btBookT?" q2":""}"><span class="cart btbic">${seen||!btBookT ? `<svg viewBox="30 14 220 220">${btArt(b.kind,5,btBookT,200,200,140,226)}</svg>` : "❔"}</span></div>
-      <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>
+      <div class="bnm">${seen||!btBookT ? esc(nm) : "？？？"}</div>${seen||!btBookT ? roleRow(b) : ""}
+      ${seen||!btBookT ? `<div class="lore">${esc([b.l0,b.l3,b.l5][btBookT])}</div>` : ""}
       <dl>
         <dt>実らせた数</dt><dd>${fmtNum((S.btRipeBy||{})[c.id]||0)}本</dd>
         <dt>育つまで</dt><dd>${b.yrs}年 ・ 収穫したあとは、${b.yrs/10}年たつとまた実る</dd>
         <dt>手に入れ方</dt><dd>${how}</dd>
         <dt>早く育てる</dt><dd>${b.mode}で遊ぶと10倍早く育つ ・ 腐葉土でも早く育つ</dd>
         ${btBookT?`<dt>なり方</dt><dd>実った瞬間に${btBookT===1?"変異":"超変異"}することがあります</dd>`:""}
-      </dl>${seen||!btBookT ? `<div class="lore">${esc([b.l0,b.l3,b.l5][btBookT])}</div>` : ""}` : `<div class="bic">❔</div><div class="bnm">？？？</div>
+      </dl>` : `<div class="bic">❔</div><div class="bnm">？？？</div>
        <div class="lore unknown">${how}。苗木を手に入れると、名前がわかります。</div>`);
     keepVisible($("g-bookList"));
     return;
@@ -17663,13 +17665,13 @@ function renderBook(){
       <div class="btabs"><span class="btab on">貴重品 GHR</span></div>
       <div class="bic q2">${ico(c)}</div>
       <div class="bnm">${esc(c.name)}</div>
+      <div class="lore">${esc(c.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(n)}個</dd>
         <dt>効果</dt><dd>${esc(c.eff.text)}</dd>
         <dt>今の合計</dt><dd>${effVal(c.id)}${c.eff.unit}${c.eff.cap!=null&&effVal(c.id)>=c.eff.cap?"(上限)":""}</dd>
         <dt>育つまで</dt><dd>${fmtDur(c.hours*HOUR)}</dd>
-      </dl>
-      <div class="lore">${esc(c.lore)}</div>`
+      </dl>`
     : `<div class="bic">❔</div><div class="bnm">？？？</div>
        <div class="lore unknown">ガチャの GHR(0.03%)から出る種を育てると手に入ります。</div>`;
     keepVisible($("g-bookList"));
@@ -17689,13 +17691,13 @@ function renderBook(){
       <div class="btabs">${QORDER.filter(q=>qOk(c.id,q)).map(q=>`<span class="btab${q===3?" mut":(q===5?" mut sup":"")}${q===t?" on":""}${qCount(c.id,q)>0?"":" dim"}" data-t="${q}">${q===5?"超変異":(q===3?"変異":(q?QUALITY[q].mark:"ふつう"))}</span>`).join("")}</div>
       <div class="bic q${t}">${isMutT(t)?(mutKnown?icoQ(c,t):`<span class="mutq${t===5?" supq":""}">？</span>`):ico(c)}${t&&!isMutT(t)?`<span class="bq">${QUALITY[t].mark}</span>`:""}</div>
       <div class="bnm">${isMutT(t)&&!mutKnown?"？？？":qName(c.id,t)}</div>
+      <div class="lore ${n>0?"":"unknown"}">${n>0?esc(loreOf(c,t)):(t===5?`まだ超変異を収穫したことがありません。${esc(c.name)}を千回育てて、一度出会えるかどうか。`:t===3?`まだ変異を収穫したことがありません。${esc(c.name)}を育て続けていると、いつか姿を見せます。`:`まだ「${esc(qName(c.id,t))}」を収穫したことがありません。初めて収穫すると、ここに説明が書き込まれます。`)}</div>
       <dl>
         <dt>${t===5?"超変異の収穫":(t===3?"変異の収穫":"この品質の収穫")}</dt><dd>${fmtNum(n)}個</dd>
         <dt>売値</dt><dd>${fmtNum(priceOf(c.id,t))}キー${t===5?"(☆☆☆の10倍・自動売却されません)":t===3?"(☆☆☆の3倍・自動売却されません)":(t?`(ふつうの${Math.round((QUALITY[t].mult-1)*100)}%増し)`:"")}</dd>
         <dt>育つまで</dt><dd>${fmtDur(c.hours*HOUR)}</dd>
         <dt>穫れる条件</dt><dd>${cond}</dd>
-      </dl>
-      <div class="lore ${n>0?"":"unknown"}">${n>0?esc(loreOf(c,t)):(t===5?`まだ超変異を収穫したことがありません。${esc(c.name)}を千回育てて、一度出会えるかどうか。`:t===3?`まだ変異を収穫したことがありません。${esc(c.name)}を育て続けていると、いつか姿を見せます。`:`まだ「${esc(qName(c.id,t))}」を収穫したことがありません。初めて収穫すると、ここに説明が書き込まれます。`)}</div>`;
+      </dl>`;
   }
   keepVisible($("g-bookList"));
 }
