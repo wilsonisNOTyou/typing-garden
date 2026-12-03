@@ -7758,7 +7758,7 @@ const NEWS=[
     "12月のあいだ、日替わりのご褒美が1つ増えます。スコアアタックかタイムアタックのどれかに「クリスマスツリーの苗木」が付きます(1日3本まで。大木が解放されてから)",
     "クリスマスツリーは10年で育ち、そのあとは毎年プレゼントの箱が実ります。苗木が付いたモードで遊ぶと、10倍早く育ちます。斧で切ると、もみの木材が取れます",
     "工房で、もみの木材からもプレゼントの箱を作れます",
-    "12月のあいだ、お店に「クリスマスケーキ」のレシピが並びます。材料はプレゼントの箱・小麦・卵・さとうきび・いちご・生クリームです",
+    "12月のあいだ、お店に「クリスマスケーキ」のレシピが並びます",
     "クリスマスケーキを食べると「サンタの気分」になります",
     "期間限定の品は、手に入れると図鑑と料理図鑑に「イベント」の印付きで載ります。図鑑と料理図鑑の数には入り、実績の数には入りません",
   ]},
@@ -17208,7 +17208,8 @@ const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).len
 /* ---- 図鑑の検索: 名前の一部で絞り込む ----
    ひらがな・カタカナ、全角・半角、大文字・小文字は区別しない。まだ見つけていない名前(変異・超変異・上位種も)では見つからない */
 const normQ = v => String(v||"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/\s+/g,"");
-const qHit = (names,q) => !q || names.some(n=>normQ(n).includes(q));
+const qIn = (n,q) => { const x=normQ(n); return x.includes(q) && !(x==="超変異" && q==="変異"); };   // 「変異」で探したときは、超変異の印では見つけない
+const qHit = (names,q) => !q || names.some(n=>qIn(n,q));
 /* [段階, 名前]: 作物は 0 / 3 変異 / 5 超変異、食材は 0 / 1 上位種、料理は 0 / 3 / 5 */
 function cropBookEntries(c){   // ロールの名前でも探せる(図鑑に載っているものだけ)。「上位種」「変異」「超変異」は、見つけている品だけ(その段階で開く)
   const e=cropBookEntries0(c); if(!e.length) return e;
@@ -17232,7 +17233,7 @@ const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズ�
 const cropBookNames = c => cropBookEntries(c).map(e=>e[1]);
 const dishBookNames = d => dishBookEntries(d).map(e=>e[1]);
 /* 検索に合った名前(ふつうの名前を先に見る) */
-const qMatch = (entries,q) => q ? entries.find(([,n])=>normQ(n).includes(q))||null : null;
+const qMatch = (entries,q) => q ? entries.find(([,n])=>qIn(n,q))||null : null;
 /* 変異・超変異・上位種の名前で見つかったときは、一覧にその名前を添える */
 const qAlt = m => m && m[0] ? `<small class="qalt">${esc(m[1])}</small>` : "";
 /* 見つかった名前の段階を、図鑑の右側に出す */
