@@ -10791,7 +10791,7 @@ function btGrow(t,ms){
     S.btRipe=(S.btRipe||0)+1; S.btRipeBy=S.btRipeBy||{}; S.btRipeBy[t.id]=(S.btRipeBy[t.id]||0)+1;
     btBookMark(t.id,t.q||0);
     if(t.q===3) S.btMut=(S.btMut||0)+1; if(t.q===5) S.btSup=(S.btSup||0)+1;   // 実績: 変異の大木 / 超変異の大木
-    try{ toastC("bt",`${BTS[t.id].icon} ${esc(btName(t))}が実りました!${t.q===5?"(超変異)":t.q===3?"(変異)":""}`, t.q===5?"good mut sup":t.q===3?"good mut":"good", 7000, true); }catch(e){}
+    try{ toast(`${BTS[t.id].icon} ${esc(btName(t))}が実りました!${t.q===5?"(超変異)":t.q===3?"(変異)":""}`, t.q===5?"good mut sup":t.q===3?"good mut":"good", 7000, true); }catch(e){}
     if(!kmOn(t)) return;   // あまりは次の実りに持ち越さない(木守りに任せた木は、収穫してそのまま次を育てる)
     ms=over;
   }
@@ -12043,7 +12043,7 @@ function recordHarvest(id,t,quiet){
   const after=tierOf(id);
   if(after>before){
     const msg=`${ico(CROP[id])} ${esc(CROP[id].name)}の品質が上がりました。これからは「${esc(qName(id,after))}」が穫れます(売値 ${priceOf(id,after)}キー)`;
-    if(quiet){ S.vLog.up=S.vLog.up||[]; S.vLog.up.push(msg); } else if(toastC("up",msg,"good",5200,true)) sfx.vil();
+    if(quiet){ S.vLog.up=S.vLog.up||[]; S.vLog.up.push(msg); } else { toast(msg,"good",5200,true); sfx.vil(); }
   }
 }
 /* 村人の仕事ぶりをまとめて知らせる */
@@ -12092,7 +12092,7 @@ function reportVillagers(){
   if(sold) shown|=vilToast("sold", a=>{ addH(L.h)(a); a.earn+=L.earn||0; a.spent+=L.spent||0; a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して売りました(売上 ${fmtNum(a.earn)} ・ 種代 ${fmtNum(a.spent)} キー${usedTxt(a)})`, ()=>"good", 6000, "vil");
   if(kept) shown|=vilToast("kept", a=>{ addH(L.k)(a); if(!sold) a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して、持ち物に入れました${a.used?`(手持ちの種 ${fmtNum(a.used)}つを使いました)`:""}`, ()=>"good", 6000, "vil");
   if(shown) sfxPlain.vil();   // 音は1回だけ。演出ありでも、演出なしと同じ控えめな音
-  for(const m of (L.up||[])) toastC("up",m,"good",5200,true);
+  for(const m of (L.up||[])) toast(m,"good",5200,true);
   S.vLog={}; checkUnlocks(); save();
 }
 /* 案山子のいる畑の数(1打あたりの時短が増える) */
@@ -12363,7 +12363,7 @@ const toastImp=(text,kind)=>/warn|mut|sup/.test(kind) || /手に入れました|
 const toastWarn=kind=>/warn/.test(kind) && !/mut|sup/.test(kind);
 const IMP_MAX=2;
 /* お知らせの種類ごとに、農園の画面に出すかを選べる(出さないものは、お知らせの一覧にだけ入れ、音も鳴らさない) */
-const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の畑の変異・超変異"],["up","⭐ 作物の品質が上がった"],["bt","🌳 大木が実った"],["inbox","⌨️ タイピング・TOEIC から届いた"]];
+const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の畑の変異・超変異"],["km","🌳 木守りの村人の収穫"],["make","🧑‍🍳 村人の作り置き(工房・料理番)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC・柱時計)"],["day","📅 今日の曜日のお店"]];
 const toastOff = c => !!(S.toastOff && S.toastOff[c]);
 function toastC(cat,text,kind="",ms=2600,html=false){ if(toastOff(cat)){ toastLogOnly(text,kind,html); return false; } toast(text,kind,ms,html); return true; }
 let toastWait=[], toastLog=[], toastUnread=0;   // 順番待ち / これまでのお知らせ(新しい順・60件まで。記録には残さない) / まだ一覧で見ていない大事なお知らせの数
@@ -15170,7 +15170,7 @@ function yzKimoriTick(force){
     t.ready=false; t.fr=0; btGive(id,m); S.btHarvest=(S.btHarvest||0)+m; got[id]=(got[id]||0)+m; } });
   if(kmGot){ for(const id in kmGot) got[id]=(got[id]||0)+kmGot[id]; kmGot=null; }   // 時間がまとめて進んだあいだに収穫したぶん
   const ks=Object.keys(got);
-  if(ks.length){ toast(`${ico(YZ_NEWK.kimori)} 木守りの村人が ${ks.map(id=>`${ico(FOOD[id])} ${esc(FOOD[id].name)}×${fmtNum(got[id])}`).join(" ・ ")} を収穫しました`,"good",4200,true); save(); }
+  if(ks.length){ toastC("km",`${ico(YZ_NEWK.kimori)} 木守りの村人が ${ks.map(id=>`${ico(FOOD[id])} ${esc(FOOD[id].name)}×${fmtNum(got[id])}`).join(" ・ ")} を収穫しました`,"good",4200,true); save(); }
 }
 const fmtLeftD = ms => { const h=Math.ceil(ms/HOUR); return h>=24 ? `${Math.floor(h/24)}日${h%24?`${h%24}時間`:""}` : `${h}時間`; };
 /* 気まぐれ村人・超シゴデキ村人 */
@@ -15223,7 +15223,7 @@ function yzAutoMakeTick(){
     }
     if(k) made.push(`${ico(FOOD[out])} ${esc(FOOD[out].name)}×${fmtNum(k)}`);
   }
-  if(made.length){ toast(`${ico(YZ_NEWK.kobo)} 村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); }
+  if(made.length){ toastC("make",`${ico(YZ_NEWK.kobo)} 村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); }
 }
 /* 小判の雨(千両箱ガチャの演出) */
 function yzCoinRain(n){
@@ -17152,7 +17152,7 @@ function autoCookTick(){
     }
     if(k) made.push(`${dishIco(d,a.g)} ${esc(dishName(d,a.g))}×${fmtNum(k)}`);
   }
-  if(made.length){ toast(`🧑‍🍳 料理番の村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); if(modal==="cook") renderCook(); }
+  if(made.length){ toastC("make",`🧑‍🍳 料理番の村人が ${made.join(" ・ ")} を作り置きしました`,"good",4200,true); save(); if(modal==="cook") renderCook(); }
 }
 /* 時間を進める(β): 水の有無にかかわらず、すべての畑の作物と村人の区画を進める */
 function advanceAll(ms,wetOnly){   // wetOnly: 水が効いている区画だけ進める(時間を進める料理)
@@ -18793,7 +18793,7 @@ function enterIn(){
   const todayKey=new Date().toDateString();
   if(dayCrop && S.dayNotice!==todayKey){        // 同じ日に何度入っても一度だけ
     S.dayNotice=todayKey; save();
-    toast(`今日は${DAY_NAMES[today()]}曜。お店に ${ico(dayCrop)} ${esc(dayCrop.name)}の種 が並んでいます`,"good",4600,true);
+    toastC("day",`今日は${DAY_NAMES[today()]}曜。お店に ${ico(dayCrop)} ${esc(dayCrop.name)}の種 が並んでいます`,"good",4600,true);
   }
   consumeInbox();   // まだ受け取っていない分があれば受け取る
   flushInboxReport();
@@ -18801,7 +18801,7 @@ function enterIn(){
   crowVisit();
   flushToastBatch();
   clearInterval(loopId); clearInterval(saveId);
-  loopId=setInterval(()=>{ const q3=ev("Q3",30/60,3,0); /* 料理: 農園の時計(分) */ if(q3) applySkip(q3,"k"); { const kr=yzv("karakuri")/100; if(kr) applySkip(kr/60,"k"); } /* からくり時計 */ if(S.rusuMin>0){ const m=S.rusuMin; S.rusuMin=0; applySkip(m,"k"); toast(`${ico(YZ_NEWK.rusu)} 留守番の柱時計: 留守のあいだに、農園の時間が ${fmtLeft(m*60000)} 多く進みました`,"good",6000,true); } yzKimoriTick(); yzAutoMakeTick(); showCookNotice(); showRoseNotice(); showBtNotice(); showUpNotice(); showGiftNotice(); autoCookTick(); tick(); reportVillagers(); renderBar(); renderField(); renderInfo(); renderCounter(); renderBuff(); if(modal==="cook") $("g-cookNow").innerHTML=cookNowText(); },1000);
+  loopId=setInterval(()=>{ const q3=ev("Q3",30/60,3,0); /* 料理: 農園の時計(分) */ if(q3) applySkip(q3,"k"); { const kr=yzv("karakuri")/100; if(kr) applySkip(kr/60,"k"); } /* からくり時計 */ if(S.rusuMin>0){ const m=S.rusuMin; S.rusuMin=0; applySkip(m,"k"); toastC("inbox",`${ico(YZ_NEWK.rusu)} 留守番の柱時計: 留守のあいだに、農園の時間が ${fmtLeft(m*60000)} 多く進みました`,"good",6000,true); } yzKimoriTick(); yzAutoMakeTick(); showCookNotice(); showRoseNotice(); showBtNotice(); showUpNotice(); showGiftNotice(); autoCookTick(); tick(); reportVillagers(); renderBar(); renderField(); renderInfo(); renderCounter(); renderBuff(); if(modal==="cook") $("g-cookNow").innerHTML=cookNowText(); },1000);
   saveId=setInterval(save,15000);
 }
 function leave(){
