@@ -12043,7 +12043,6 @@ function recordHarvest(id,t,quiet){
 /* 村人の知らせ: 同じ種類(key)の知らせが まだ出ていれば、その枠の中身を書き換えて時間を延ばす。
    出ていなければ、数を0から数え直して新しく出す */
 const vilAcc={};
-let vilNewF=false, vilHidF=false, vilSndAt=0;   // 村人の知らせ: 新しく窓が出たか / 窓を出さずに一覧にだけ入れたか / 最後に鳴らした時刻
 function vilToast(key, add, make, cls, ms){
   let a=vilAcc[key];
   const live = a && a.o && liveToasts.includes(a.o);
@@ -12056,12 +12055,10 @@ function vilToast(key, add, make, cls, ms){
   }else{
     toast(html,kind,ms,true);
     a.o=liveToasts.find(o=>o.key===html)||null;
-    if(a.o) vilNewF=true; else vilHidF=true;
   }
 }
 function reportVillagers(){
   const L=S.vLog; if(!L || (!L.h && !L.k && !L.up && !L.mutWait && !L.mutGot && !L.mutSold)) return;
-  vilNewF=vilHidF=false;
   const mutOf = x => { const [id,q]=String(x).split(":"); return [id, q==="5"?5:3]; };   // "carrot" は変異、"carrot:5" は超変異
   // 変異・超変異は作物ごとにまとめて1つの知らせにする(長い時間がまとめて進むと何百個も穫れ、音が一度に鳴りすぎるため)
   const byCrop = arr => { const m={}; for(const [x,n] of vlogEntries(arr)){ const [id,t]=mutOf(x); if(CROP[id]){ const k=id+":"+t; m[k]=(m[k]||0)+n; } } return Object.entries(m).map(([k,n])=>{ const [id,t]=mutOf(k); return [id,t,n]; }); };
@@ -12084,8 +12081,7 @@ function reportVillagers(){
   const usedTxt = a => a.used ? ` ・ 手持ちの種 ${fmtNum(a.used)}つ` : "";   // 指示書3で使った種
   if(sold) vilToast("sold", a=>{ addH(L.h)(a); a.earn+=L.earn||0; a.spent+=L.spent||0; a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して売りました(売上 ${fmtNum(a.earn)} ・ 種代 ${fmtNum(a.spent)} キー${usedTxt(a)})`, ()=>"good", 6000);
   if(kept) vilToast("kept", a=>{ addH(L.k)(a); if(!sold) a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して、持ち物に入れました${a.used?`(手持ちの種 ${fmtNum(a.used)}つを使いました)`:""}`, ()=>"good", 6000);
-  { const now=Date.now();   // 音は、知らせの窓が新しく出たときだけ(出ている窓の数が増えるだけのときは鳴らさない)。窓を出せないとき(ほかの窓を開いているなど)は15秒に1回まで
-    if(vilNewF || (vilHidF && now-vilSndAt>=15000)){ sfxPlain.vil(); vilSndAt=now; } }   // 演出ありでも、演出なしと同じ控えめな音
+  if(got.length || wait.length || msold.length || sold || kept) sfxPlain.vil();   // 音は1回だけ。演出ありでも、演出なしと同じ控えめな音
   for(const m of (L.up||[])) toast(m,"good",5200,true);
   S.vLog={}; checkUnlocks(); save();
 }
