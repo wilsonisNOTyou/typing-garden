@@ -12043,6 +12043,7 @@ function recordHarvest(id,t,quiet){
 /* 村人の知らせ: 同じ種類(key)の知らせが まだ出ていれば、その枠の中身を書き換えて時間を延ばす。
    出ていなければ、数を0から数え直して新しく出す */
 const vilAcc={};
+let vilNewF=false, vilHidF=false, vilSndAt=0;   // 村人の知らせ: 新しく窓が出たか / 窓を出さずに一覧にだけ入れたか / 最後に鳴らした時刻
 function vilToast(key, add, make, cls, ms){
   let a=vilAcc[key];
   const live = a && a.o && liveToasts.includes(a.o);
@@ -12055,10 +12056,12 @@ function vilToast(key, add, make, cls, ms){
   }else{
     toast(html,kind,ms,true);
     a.o=liveToasts.find(o=>o.key===html)||null;
+    if(a.o) vilNewF=true; else vilHidF=true;
   }
 }
 function reportVillagers(){
   const L=S.vLog; if(!L || (!L.h && !L.k && !L.up && !L.mutWait && !L.mutGot && !L.mutSold)) return;
+  vilNewF=vilHidF=false;
   const mutOf = x => { const [id,q]=String(x).split(":"); return [id, q==="5"?5:3]; };   // "carrot" は変異、"carrot:5" は超変異
   // 変異・超変異は作物ごとにまとめて1つの知らせにする(長い時間がまとめて進むと何百個も穫れ、音が一度に鳴りすぎるため)
   const byCrop = arr => { const m={}; for(const [x,n] of vlogEntries(arr)){ const [id,t]=mutOf(x); if(CROP[id]){ const k=id+":"+t; m[k]=(m[k]||0)+n; } } return Object.entries(m).map(([k,n])=>{ const [id,t]=mutOf(k); return [id,t,n]; }); };
@@ -12081,7 +12084,8 @@ function reportVillagers(){
   const usedTxt = a => a.used ? ` ・ 手持ちの種 ${fmtNum(a.used)}つ` : "";   // 指示書3で使った種
   if(sold) vilToast("sold", a=>{ addH(L.h)(a); a.earn+=L.earn||0; a.spent+=L.spent||0; a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して売りました(売上 ${fmtNum(a.earn)} ・ 種代 ${fmtNum(a.spent)} キー${usedTxt(a)})`, ()=>"good", 6000);
   if(kept) vilToast("kept", a=>{ addH(L.k)(a); if(!sold) a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して、持ち物に入れました${a.used?`(手持ちの種 ${fmtNum(a.used)}つを使いました)`:""}`, ()=>"good", 6000);
-  if(got.length || wait.length || msold.length || sold || kept) sfx.vil();   // 音は1回だけ
+  { const now=Date.now();   // 音は、知らせの窓が新しく出たときだけ(出ている窓の数が増えるだけのときは鳴らさない)。窓を出せないとき(ほかの窓を開いているなど)は15秒に1回まで
+    if(vilNewF || (vilHidF && now-vilSndAt>=15000)){ sfx.vil(); vilSndAt=now; } }
   for(const m of (L.up||[])) toast(m,"good",5200,true);
   S.vLog={}; checkUnlocks(); save();
 }
@@ -16612,7 +16616,7 @@ const EFFS = {
   V:{ nm:"ノーミス勝負のお守り", n:"ノーミス勝負(タイピング・TOEIC)でミスしても1回まで続く(効果中はランキングに載りません)", s:"ノーミス勝負(タイピング・TOEIC)でミスしても3回まで続く(効果中はランキングに載りません)" },
   "α":{ nm:"種が戻る",           n:"収穫すると20%で同じ種が1つ戻る(貴重品は除く)", s:"収穫すると、かならず同じ種が1つ戻る(貴重品は除く)" },
   "β":{ nm:"時間を進める",       n:"食べた瞬間、水が効いている畑が3時間進む",    m:"食べた瞬間、水が効いている畑が12時間進む", s:"食べた瞬間、水が効いている畑が1日進む" },
-  XM:{ nm:"サンタの気分", n:"効いているあいだに農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の効果の時間が半分にならない", s:"効いているあいだに農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の時間が半分にならない。投げた自分にも、同じ料理の効果が同じ時間かかる(もらった料理の枠)" },
+  XM:{ nm:"サンタの気分", n:"農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の効果の時間が半分にならない", s:"農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の時間が半分にならない。投げた自分にも、同じ料理の効果が同じ時間かかる(もらった料理の枠)" },
   "γ":{ nm:"ガチャおかわり",     n:"ガチャ1回ごとに10%でもう1回",         s:"ガチャ1回ごとに50%でもう1回" },
   "ε":{ nm:"GUR が出やすい",     n:"わくわくガチャの GUR の確率 1.5倍",    s:"わくわくガチャの GUR の確率 3倍" },
   "μ":{ nm:"GHR が出やすい",     n:"ガチャの GHR の確率 1.5倍",            s:"ガチャの GHR の確率 3倍" },
