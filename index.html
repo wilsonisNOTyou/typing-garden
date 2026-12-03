@@ -694,6 +694,47 @@ h1.logo .gd::after{content:'🌱'; position:absolute; right:-.55em; top:-.55em; 
 /* ---- ゲーム画面 ---- */
 .hud{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:.6rem; font-size:1rem; color:var(--steel)}
 .hud b{color:var(--amber); font-size:1.6rem; margin:0 .15em}
+/* ---- クリスマスの演出: 12月、クリスマスツリーの苗木が付いたモードのプレイ画面 ---- */
+#xmasDeco{display:none}
+body.xmas-play{background:radial-gradient(ellipse at 70% -10%, #2a3c78 0%, #14204a 45%, #090f26 100%) fixed !important}
+body.xmas-play #xmasDeco{display:block; position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+body.xmas-play #app{position:relative; z-index:2}
+#xmasDeco::before,#xmasDeco::after{content:""; position:absolute; left:0; right:0; top:-320px; bottom:0; background-image:radial-gradient(2.2px 2.2px at 20px 30px,#fff 50%,transparent 52%),radial-gradient(1.6px 1.6px at 90px 120px,#fff 50%,transparent 52%),radial-gradient(2.6px 2.6px at 150px 60px,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 60px 170px,#fff 50%,transparent 52%),radial-gradient(2px 2px at 175px 150px,#fff 50%,transparent 52%); background-size:200px 200px; animation:xmSnow 13s linear infinite; opacity:.85}
+#xmasDeco::after{background-size:320px 320px; animation:xmSnow2 21s linear infinite; opacity:.45; transform-origin:center}
+@keyframes xmSnow{from{transform:translate(0,0)}to{transform:translate(-40px,200px)}}
+@keyframes xmSnow2{from{transform:translate(0,0) scale(1.6)}to{transform:translate(60px,320px) scale(1.6)}}
+#xmasDeco .xm-land{position:absolute; left:0; bottom:0; width:100%; height:30vh}
+#xmasDeco .xm-moon{position:absolute; top:7vh; right:9vw; width:74px; height:74px; border-radius:50%; box-shadow:inset -18px 10px 0 0 #fff3c4; filter:drop-shadow(0 0 18px rgba(255,240,190,.55)); transform:rotate(-20deg)}
+#xmasDeco .xm-stars i{position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; animation:xmTw 3s ease-in-out infinite}
+@keyframes xmTw{0%,100%{opacity:.25}50%{opacity:1}}
+#xmasDeco .xm-sleigh{position:absolute; top:13vh; left:0; width:190px; opacity:0; animation:xmFly 28s linear infinite 3s}
+@keyframes xmFly{0%{transform:translate(-220px,30px); opacity:0}2%{opacity:.9}36%{transform:translate(calc(100vw + 40px),-50px); opacity:.9}37%,100%{transform:translate(calc(100vw + 40px),-50px); opacity:0}}
+body.xmas-play #screen-game .xm-banner{display:block}
+.xm-banner,.xm-cap,.xm-lights,.xm-bow,.xm-holly{display:none}
+body.xmas-play #screen-game .xm-banner{margin:0 auto .5rem; width:fit-content; padding:.15rem 1.6rem; font-size:.95rem; letter-spacing:.2em; color:#fff6d8; background:linear-gradient(90deg,transparent,#a8162a 12%,#c81e3a 50%,#a8162a 88%,transparent); clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%); text-shadow:0 1px 0 #5a0a14}
+body.xmas-play #screen-game .hud b:not(#miss){color:#ffd24a !important; text-shadow:0 0 10px rgba(255,210,74,.55)}
+body.xmas-play #screen-game .timebar{border-color:#d8b04a; background:#1a1430}
+body.xmas-play #screen-game .timebar>i{background:repeating-linear-gradient(-45deg,#e8344a 0 7px,#fff6ec 7px 14px); background-size:19.8px 19.8px; animation:xmCane .8s linear infinite}
+@keyframes xmCane{to{background-position:19.8px 0}}
+body.xmas-play #screen-game .word-panel{margin-top:18px; background:linear-gradient(180deg,#1f4a33,#163a2a 55%,#1c412f); border:2px solid #d8b04a; box-shadow:0 0 0 3px #8a1626, inset 0 1px 0 rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.5), 0 0 34px rgba(255,214,110,.22)}
+body.xmas-play #screen-game .word-panel::before,body.xmas-play #screen-game .word-panel::after,body.xmas-play #screen-game .word-panel .corner::before,body.xmas-play #screen-game .word-panel .corner::after{width:15px; height:15px; border-radius:50%; background:radial-gradient(circle at 35% 32%,#fff 0 12%,#ff7a8a 22%,#c81e3a 72%); box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 8px rgba(255,90,110,.5)}
+body.xmas-play #screen-game .word-panel::after,body.xmas-play #screen-game .word-panel .corner::before{background:radial-gradient(circle at 35% 32%,#fff 0 12%,#ffe58a 22%,#d89a1a 72%); box-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 8px rgba(255,210,74,.55)}
+body.xmas-play #screen-game .word-panel::before,body.xmas-play #screen-game .word-panel::after{top:22px}
+body.xmas-play #screen-game #wordText{color:#fffaf0; text-shadow:0 0 12px rgba(255,240,200,.35)}
+body.xmas-play #screen-game #romaji .done{color:#ffd24a}
+body.xmas-play #screen-game .xm-cap{display:block; position:absolute; left:-8px; right:-8px; top:-14px; height:24px; pointer-events:none}
+body.xmas-play #screen-game .xm-lights{display:block; position:absolute; left:30px; right:30px; top:4px; height:22px; pointer-events:none}
+.xm-lights svg{position:absolute; inset:0; width:100%; height:100%}
+.xm-lights i{position:absolute; top:var(--y); left:var(--x); width:7px; height:10px; margin-left:-3.5px; border-radius:50% 50% 45% 45%; background:var(--c); box-shadow:0 0 8px 2px var(--c); animation:xmBlink 1.6s ease-in-out infinite; animation-delay:var(--d)}
+.xm-lights i::before{content:""; position:absolute; left:1.5px; top:-3px; width:4px; height:3px; background:#3a3a3a; border-radius:1px}
+@keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35; box-shadow:none}}
+body.xmas-play #screen-game .xm-bow{display:block; position:absolute; left:50%; top:-26px; width:58px; height:40px; margin-left:-29px; pointer-events:none; filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+body.xmas-play #screen-game .xm-holly{display:block; position:absolute; top:-18px; width:62px; height:44px; pointer-events:none}
+.xm-holly.l{left:-20px}
+.xm-holly.r{right:-20px; transform:scaleX(-1)}
+body.xmas-play #screen-game #nextWord{color:#b8c8f0}
+body.xmas-play #screen-game .plate{background:linear-gradient(90deg,transparent calc(50% - 9px),#e0b040 calc(50% - 9px) calc(50% + 9px),transparent calc(50% + 9px)),linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%),linear-gradient(180deg,#9a1a2a,#741220); border-color:#d8b04a; box-shadow:0 6px 0 #3a0a10, inset 0 2px 0 rgba(255,255,255,.12), 0 0 26px rgba(232,52,74,.25)}
+@media (prefers-reduced-motion:reduce){ #xmasDeco::before,#xmasDeco::after,#xmasDeco .xm-sleigh,#xmasDeco .xm-stars i,.xm-lights i,body.xmas-play #screen-game .timebar>i{animation:none} #xmasDeco .xm-sleigh{display:none} }
 .timebar{height:8px; background:#0d0f13; border-radius:4px; overflow:hidden; border:1px solid var(--line); margin-bottom:1.2rem}
 .timebar>i{display:block; height:100%; background:linear-gradient(90deg,var(--amber),#ffd75e); width:100%; transition:width .1s linear}
 .timebar>i.low{background:linear-gradient(90deg,#ff5c5c,#ff8a5c)}
@@ -5128,6 +5169,7 @@ function show(name){
   if(prev==="ranking" && name!=="ranking"){ try{ if(syncDirty) syncPush(false); syncMaybePull(); }catch(e){} }   // ランキングを見ているあいだ待っていた同期を、閉じたときに送る
   if(prev!==name){ try{ window.scrollTo(0,0); }catch(e){} }   // 同じ画面のまま(ランキングのタブの切りかえなど)は、上に戻さない
   for(const k in screens) screens[k].classList.toggle("active",k===name);
+  if(name!=="game") document.body.classList.remove("xmas-play");   // クリスマスの演出は、プレイ画面のあいだだけ
   document.body.classList.toggle("garden", name==="garden");
   if(!(mtOn() || mtRes)){ try{ Garden.applyTheme(); }catch(e){} }   // 料理の色(ホーム画面とタイピング)。対戦中は付けない
   if(name==="title"){ dbShown=""; refreshDaily(); refreshBara(true); refreshStatsLine(); refreshGardenStat(); syncOnTitle(); }
@@ -5674,11 +5716,44 @@ function refreshBara(reroll){
   if(reroll || baraTitleOn!==(left>0)){ baraTitleOn=left>0; baraTitle(left>0); }
 }
 setInterval(()=>{ if(scene==="title") refreshBara(); },15000);
+/* ---- クリスマスの演出: 12月、日替わりのご褒美にクリスマスツリーの苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになる ---- */
+const xmasPlayOn = d => { try{ return !gameBara && !mtOn() && (d in DB_LVS) && xmasNow() && ((myBonus()||{})[d]||{}).kind==="xmas"; }catch(e){ return false; } };
+function xmasPlaySet(on){
+  document.body.classList.toggle("xmas-play",!!on);
+  if(!on || $("xmasDeco")) return;
+  const f1=n=>n.toFixed(1), R=(()=>{ let x=7; return ()=>(x=(x*16807)%2147483647)/2147483647; })();
+  const tree=(x,y,h,c,snow)=>{ let o=`<rect x="${f1(x-h*.05)}" y="${f1(y-h*.18)}" width="${f1(h*.1)}" height="${f1(h*.2)}" fill="#3a2a2a"/>`;
+    for(let i=0;i<3;i++){ const w=h*(.26+i*.12), t=y-h+i*h*.26, b=t+h*.42; o+=`<path d="M${f1(x)} ${f1(t)} L${f1(x+w)} ${f1(b)} L${f1(x-w)} ${f1(b)}Z" fill="${c}"/>`; if(snow) o+=`<path d="M${f1(x)} ${f1(t)} L${f1(x+w*.45)} ${f1(t+h*.19)} Q${f1(x)} ${f1(t+h*.13)} ${f1(x-w*.45)} ${f1(t+h*.19)}Z" fill="#f4f8ff"/>`; }
+    return o; };
+  let land=`<path d="M0 140 Q150 100 300 130 T600 118 T900 136 T1200 112 V260 H0Z" fill="#9fb0d8" opacity=".35"/>`;
+  for(let i=0;i<16;i++){ const x=40+i*75+R()*30; land+=tree(x,138+R()*12,40+R()*26,"#24405a",false); }
+  land+=`<path d="M0 176 Q200 150 420 172 T820 162 T1200 178 V260 H0Z" fill="#dfe8f6"/>`;
+  const hx=930, hy=178; land+=`<rect x="${hx}" y="${hy-44}" width="64" height="44" fill="#6a4a3a"/><path d="M${hx-8} ${hy-42} L${hx+32} ${hy-74} L${hx+72} ${hy-42}Z" fill="#8a2a2a"/><path d="M${hx-8} ${hy-42} L${hx+32} ${hy-74} L${hx+72} ${hy-42} L${hx+64} ${hy-40} L${hx+32} ${hy-66} L${hx} ${hy-40}Z" fill="#fff"/><rect x="${hx+44}" y="${hy-80}" width="10" height="22" fill="#5a3a30"/><rect x="${hx+10}" y="${hy-32}" width="16" height="14" fill="#ffd27a"/><rect x="${hx+38}" y="${hy-32}" width="16" height="14" fill="#ffd27a"/><rect x="${hx+26}" y="${hy-26}" width="12" height="26" fill="#3a241a"/><circle cx="${hx+49}" cy="${hy-90}" r="5" fill="#fff" opacity=".4"/><circle cx="${hx+55}" cy="${hy-102}" r="7" fill="#fff" opacity=".28"/>`;
+  for(let i=0;i<9;i++){ const x=30+i*140+R()*40; if(Math.abs(x-hx-32)<80) continue; land+=tree(x,196+R()*16,56+R()*30,"#1e4a34",true); }
+  land+=`<path d="M0 214 Q300 196 600 212 T1200 206 V260 H0Z" fill="#f6f9ff"/>`;
+  let stars=""; for(let i=0;i<40;i++) stars+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*48).toFixed(1)}%;animation-delay:${(-R()*3).toFixed(2)}s;transform:scale(${(.5+R()).toFixed(2)})"></i>`;
+  const sleigh=`<svg viewBox="0 0 190 56" fill="#fff3c4">${[0,42].map(x=>`<g transform="translate(${x} 0)"><ellipse cx="18" cy="30" rx="12" ry="5.5"/><path d="M8 33l-4 10M12 34l-1 10M24 34l3 9M28 33l6 8" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/><path d="M28 27q4-6 8-7l2 3q-3 3-6 6z"/><path d="M35 20l-2-7m2 7l4-6m-6-1l-3-3m7 3l3-4" stroke="#fff3c4" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`).join("")}<path d="M64 26 L100 30" stroke="#fff3c4" stroke-width="1.2"/><path d="M100 22 h40 q14 0 16 -14 l6 2 q-4 22 -24 24 h-36 z"/><path d="M96 40 h52 q10 0 12 -6" stroke="#fff3c4" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="122" cy="10" r="5"/><path d="M114 20 q8 -10 16 0z"/><path d="M128 6 l8 -4 2 4z"/><rect x="140" y="8" width="12" height="10" rx="2"/></svg>`;
+  const deco=document.createElement("div"); deco.id="xmasDeco"; deco.setAttribute("aria-hidden","true");
+  deco.innerHTML=`<div class="xm-stars">${stars}</div><div class="xm-moon"></div><div class="xm-sleigh">${sleigh}</div><svg class="xm-land" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">${land}</svg>`;
+  document.body.insertBefore(deco, document.body.firstChild);
+  // 言葉の板: 積もった雪・電飾・リボン・ひいらぎ
+  const wp=$("wordPanel"), add=(cls,html)=>{ const e=document.createElement("div"); e.className=cls; e.setAttribute("aria-hidden","true"); e.innerHTML=html; wp.appendChild(e); };
+  let cap="M0 14 "; for(let i=0;i<=24;i++){ const x=i*100/24; cap+=`Q${f1(x-2)} ${i%2?22:18} ${f1(x)} ${i%2?16:19} `; } cap+="V6 Q50 -2 0 6 Z";
+  add("xm-cap",`<svg viewBox="0 0 100 24" preserveAspectRatio="none" width="100%" height="100%"><path d="${cap}" fill="#f6faff" stroke="#c4d6ea" stroke-width=".4" vector-effect="non-scaling-stroke"/></svg>`);
+  const N=16, cols=["#ff4a5e","#ffd24a","#4ab8ff","#6aff8a","#ff8ad8"]; let bulbs="", wire="M0 2";
+  for(let i=0;i<N;i++){ const a=i/N*100, b=(i+1)/N*100; wire+=` Q${f1((a+b)/2)} 14 ${f1(b)} 2`; const t=(i+.5)/N*100; bulbs+=`<i style="--x:${f1(t)}%;--y:7px;--c:${cols[i%cols.length]};--d:${(-(i%5)*.32).toFixed(2)}s"></i>`; }
+  add("xm-lights",`<svg viewBox="0 0 100 16" preserveAspectRatio="none"><path d="${wire}" stroke="#2a3a2a" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke"/></svg>${bulbs}`);
+  add("xm-bow",`<svg viewBox="0 0 58 40"><path d="M29 18 C20 2 2 4 6 16 C9 24 22 22 29 18Z M29 18 C38 2 56 4 52 16 C49 24 36 22 29 18Z" fill="#d8202e" stroke="#7a0a14" stroke-width="1"/><path d="M29 18 l-9 20 l6 -3 l3 -17z M29 18 l9 20 l-6 -3 l-3 -17z" fill="#b01020"/><circle cx="29" cy="18" r="5" fill="#ff4a5e" stroke="#7a0a14" stroke-width="1"/><path d="M12 10 q6 -3 12 4" stroke="#ff8a96" stroke-width="1.5" fill="none"/></svg>`);
+  const holly=`<svg viewBox="0 0 62 44"><path d="M6 30 q6 -14 22 -12 q-4 4 -2 8 q-6 -2 -8 4 q-3 -3 -6 2 q-2 -4 -6 -2z" fill="#2e8a46" stroke="#14502a" stroke-width=".8"/><path d="M24 34 q4 -16 22 -18 q-2 5 1 8 q-6 0 -6 6 q-4 -2 -6 3 q-3 -3 -7 0z" fill="#3aa056" stroke="#14502a" stroke-width=".8"/><circle cx="26" cy="22" r="4" fill="#e8263c" stroke="#7a0a14" stroke-width=".7"/><circle cx="32" cy="25" r="3.6" fill="#e8263c" stroke="#7a0a14" stroke-width=".7"/><circle cx="25" cy="29" r="3.4" fill="#d81e30" stroke="#7a0a14" stroke-width=".7"/><circle cx="25" cy="20.8" r="1" fill="#fff" opacity=".8"/></svg>`;
+  add("xm-holly l",holly); add("xm-holly r",holly);
+  const ban=document.createElement("div"); ban.className="xm-banner"; ban.textContent="🎄 メリークリスマス 🎄"; const scr=$("screen-game"); scr.insertBefore(ban, scr.firstChild);
+}
 function startGame(d){
   if(window.IS_MOBILE && !(d==="book" && wb4)) return;   // スマホではタイピングできない(単語帳の4択だけ遊べる)
   if(d==="barabara") d="normal";
   gameBara = baraOn() && d!=="book" && !mtOn(); baraQ=null; baraN=0;   // 対戦中はバラバラにしない
   diff=d;
+  xmasPlaySet(xmasPlayOn(d));   // 12月: クリスマスツリーの苗木が付いたモードは、プレイ画面がクリスマスに
   $("wordPanel").classList.toggle("bara", gameBara); $("wordPanel").classList.remove("quiz");
   $("wbWst").className="wb-wst"; $("wbWst").textContent=""; $("wbMemPop").classList.remove("on");
   const ta=isQ(d), oneshot=(d==="oneshot");
@@ -22015,9 +22090,11 @@ function burst(x,y,n,o){
 const ring=(x,y,col,r)=>{ if(!RM&&cfg.on&&top) add({ k:"ring", x, y, vx:0, vy:0, g:0, dr:0, life:.45, age:0, sz:r||46, col, top:1 }); };
 function ambient(dt,sc){
   if(RM || baraNow()) return;   // バラバラのあいだは、花びらと破片だけ(extras)
-  const rate = sc==="garden" ? (night()?1.1:1.6) : sc==="poem" ? 1.6 : sc==="toeic" ? 2.2 : sc==="game" ? 1.6 : sc==="battle" ? 0 : 5;
+  const xm = sc==="game" && document.body.classList.contains("xmas-play");   // クリスマスのプレイ画面: 雪
+  const rate = xm ? 7 : sc==="garden" ? (night()?1.1:1.6) : sc==="poem" ? 1.6 : sc==="toeic" ? 2.2 : sc==="game" ? 1.6 : sc==="battle" ? 0 : 5;
   amb+=dt*rate*(MOB?.5:1);
   while(amb>=1){ amb-=1;
+    if(xm){ add({ k:"dot", x:rnd(-40,W), y:-10, vx:rnd(-8,22), vy:rnd(36,90), g:0, dr:0, life:rnd(9,15), age:0, sz:rnd(1,2.4), col:"255,255,255", al:.75, amb:1, ph:R()*6 }); continue; }
     if(sc==="garden"){
       if(night()) add({ k:"fly", x:rnd(0,W), y:rnd(H*.25,H*.95), vx:rnd(-14,14), vy:rnd(-10,10), g:0, dr:0, life:rnd(5,9), age:0, sz:rnd(1.6,2.6), col:"190,255,120", ph:R()*6, amb:1 });
       else add({ k:"dot", x:rnd(-20,W), y:rnd(H*.3,H), vx:rnd(6,22), vy:rnd(-16,-4), g:0, dr:0, life:rnd(6,10), age:0, sz:rnd(1.2,2.4), col:"255,250,210", al:.55, amb:1, ph:R()*6 });
@@ -22104,7 +22181,9 @@ function vis(name,arg){
   if(name==="type"){ if(sc==="game"){ streak++; requestAnimationFrame(()=>{ const d=document.querySelector("#romaji .done"); if(!d) return; const r=d.getBoundingClientRect(); if(r.width) burst(r.right,r.top+r.height*.55,streak>40?5:3,{ ang:-Math.PI/2, spread:1.1, v0:60, v1:190, g:520, col:baraNow()?["255,90,120","255,180,200","214,40,70"]:GREEN, l0:.2, l1:.45, s0:1, s1:2 }); }); } return; }   // 打つたびに小さな火花(輪や光は、打っている途中には出さない)
   if(name==="done"){
     const s=document.querySelector("#plate .screw:not(.out):not(.gone)"), c=s&&center(s);
-    if(c){ burst(c[0],c[1],MOB?12:22,{ v0:90, v1:340, g:620, col:GOLD, l0:.35, l1:.8, s0:1.2, s1:2.8 }); ring(c[0],c[1],"255,196,84",44); }
+    const xm=document.body.classList.contains("xmas-play"), XM=["232,52,74","46,170,90","255,214,110","255,255,255"];
+    if(c){ burst(c[0],c[1],MOB?12:22,{ v0:90, v1:340, g:620, col:xm?XM:GOLD, l0:.35, l1:.8, s0:1.2, s1:2.8 }); ring(c[0],c[1],xm?"255,90,110":"255,196,84",44); }
+    if(xm){ const w=$("wordPanel"), r=w&&w.getBoundingClientRect(); if(r&&r.width) for(const x of [r.left+r.width*.2,r.left+r.width*.5,r.left+r.width*.8]) burst(x,r.top,MOB?5:9,{ ang:-Math.PI/2, spread:1.4, v0:80, v1:260, g:380, col:XM, l0:.5, l1:1.1, s0:1.4, s1:3 }); }
     kickAnim($("wordPanel"),"fx-done"); bandUp(); return;
   }
   if(name==="miss"){ if(sc==="game"){ streak=0; band=0; heat(); } flash("miss"); return; }
