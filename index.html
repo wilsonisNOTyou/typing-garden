@@ -12363,7 +12363,7 @@ const toastImp=(text,kind)=>/warn|mut|sup/.test(kind) || /手に入れました|
 const toastWarn=kind=>/warn/.test(kind) && !/mut|sup/.test(kind);
 const IMP_MAX=2;
 /* お知らせの種類ごとに、農園の画面に出すかを選べる(出さないものは、お知らせの一覧にだけ入れ、音も鳴らさない) */
-const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の畑の変異・超変異"],["km","🌳 木守りの村人の収穫"],["make","🧑‍🍳 村人の作り置き(工房・料理番)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC・柱時計)"],["day","📅 今日の曜日のお店"]];
+const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の収穫(変異・超変異)"],["make","🧑‍🍳 村人の作り置き(工房・料理番)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC など)"],["day","📅 今日だけお店に並ぶ種"]];
 const toastOff = c => !!(S.toastOff && S.toastOff[c]);
 function toastC(cat,text,kind="",ms=2600,html=false){ if(toastOff(cat)){ toastLogOnly(text,kind,html); return false; } toast(text,kind,ms,html); return true; }
 let toastWait=[], toastLog=[], toastUnread=0;   // 順番待ち / これまでのお知らせ(新しい順・60件まで。記録には残さない) / まだ一覧で見ていない大事なお知らせの数
@@ -15170,7 +15170,7 @@ function yzKimoriTick(force){
     t.ready=false; t.fr=0; btGive(id,m); S.btHarvest=(S.btHarvest||0)+m; got[id]=(got[id]||0)+m; } });
   if(kmGot){ for(const id in kmGot) got[id]=(got[id]||0)+kmGot[id]; kmGot=null; }   // 時間がまとめて進んだあいだに収穫したぶん
   const ks=Object.keys(got);
-  if(ks.length){ toastC("km",`${ico(YZ_NEWK.kimori)} 木守りの村人が ${ks.map(id=>`${ico(FOOD[id])} ${esc(FOOD[id].name)}×${fmtNum(got[id])}`).join(" ・ ")} を収穫しました`,"good",4200,true); save(); }
+  if(ks.length){ toastC(ks.some(id=>FOOD[id] && FOOD[id].up)?"mut":"vil",`${ico(YZ_NEWK.kimori)} 木守りの村人が ${ks.map(id=>`${ico(FOOD[id])} ${esc(FOOD[id].name)}×${fmtNum(got[id])}`).join(" ・ ")} を収穫しました`,"good",4200,true); save(); }
 }
 const fmtLeftD = ms => { const h=Math.ceil(ms/HOUR); return h>=24 ? `${Math.floor(h/24)}日${h%24?`${h%24}時間`:""}` : `${h}時間`; };
 /* 気まぐれ村人・超シゴデキ村人 */
