@@ -12085,7 +12085,7 @@ function reportVillagers(){
   if(sold) vilToast("sold", a=>{ addH(L.h)(a); a.earn+=L.earn||0; a.spent+=L.spent||0; a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して売りました(売上 ${fmtNum(a.earn)} ・ 種代 ${fmtNum(a.spent)} キー${usedTxt(a)})`, ()=>"good", 6000);
   if(kept) vilToast("kept", a=>{ addH(L.k)(a); if(!sold) a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して、持ち物に入れました${a.used?`(手持ちの種 ${fmtNum(a.used)}つを使いました)`:""}`, ()=>"good", 6000);
   { const now=Date.now();   // 音は、知らせの窓が新しく出たときだけ(出ている窓の数が増えるだけのときは鳴らさない)。窓を出せないとき(ほかの窓を開いているなど)は15秒に1回まで
-    if(vilNewF || (vilHidF && now-vilSndAt>=15000)){ sfx.vil(); vilSndAt=now; } }
+    if(vilNewF || (vilHidF && now-vilSndAt>=15000)){ sfxPlain.vil(); vilSndAt=now; } }   // 演出ありでも、演出なしと同じ控えめな音
   for(const m of (L.up||[])) toast(m,"good",5200,true);
   S.vLog={}; checkUnlocks(); save();
 }
@@ -12282,6 +12282,7 @@ const sfx={
   close:  ()=>beep(480,.06,"sine",.05),
   vil:    ()=>seq([523,659,784],70,"sine",.05,.09),
 };
+const sfxPlain = Object.assign({}, sfx);   // 演出のあり・なしにかかわらず、いつもの音(村人の収穫の知らせなど)
 for(const k of Object.keys(sfx)){ const o=sfx[k]; sfx[k]=(...a)=>{ if(!FXS("g:"+k)) o(...a); }; }   // 演出パッチに作り直した音があれば、そちらを鳴らす
 
 /* ---------- 表示用の小道具 ---------- */
