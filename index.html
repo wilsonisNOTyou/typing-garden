@@ -2637,7 +2637,6 @@ body:has(#screen-garden .modal.open){overflow:hidden}
 #screen-garden .btab.dim{opacity:.45}
 #screen-garden .broles{display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; margin:-.1rem 0 .45rem}
 #screen-garden .brl{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:#e8efe0; color:#4a6a3a; border:1px solid #c8d8b8}
-#screen-garden .brl.mut{background:#efe4fb; color:#7a4ab0; border-color:#d8c4f0}
 #screen-garden .bev{white-space:nowrap; font-size:.75rem; font-weight:700; border-radius:999px; padding:.1rem .6rem; background:linear-gradient(90deg,#d8323e,#2e8a46); color:#fff}
 
 /* ---- 庭: 描き起こした作物の絵・GHR ---- */
@@ -7765,7 +7764,7 @@ const NEWS=[
   ]},
   { d:"2026-12-03", t:"図鑑にロールが付きました", items:[
     "図鑑と料理図鑑の品に、作物・大木・木の実・木材・食材・仕込み・工房・貴重品・料理・飲み物・酒・おつまみなどのロールが付き、名前の下に出るようになりました",
-    "検索窓にロールの名前を打つと、そのロールの品がまとめて出ます。「上位種」で探すと、見つけた上位種が全部出ます",
+    "検索窓にロールの名前を打つと、そのロールの品がまとめて出ます。「上位種」「変異」「超変異」で探すと、見つけたものが出て、その段階のページが開きます",
     "図鑑の詳しい欄は、名前・ロール・説明文・数字の表の順に並べ、説明文を読みやすくしました",
   ]},
   { d:"2026-11-29", t:"TOEIC 英単語", items:[
@@ -17211,10 +17210,14 @@ const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).len
 const normQ = v => String(v||"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/\s+/g,"");
 const qHit = (names,q) => !q || names.some(n=>normQ(n).includes(q));
 /* [段階, 名前]: 作物は 0 / 3 変異 / 5 超変異、食材は 0 / 1 上位種、料理は 0 / 3 / 5 */
-function cropBookEntries(c){   // ロールの名前でも探せる(図鑑に載っているものだけ)。上位種は、上位種を見つけていれば
+function cropBookEntries(c){   // ロールの名前でも探せる(図鑑に載っているものだけ)。「上位種」「変異」「超変異」は、見つけている品だけ(その段階で開く)
   const e=cropBookEntries0(c); if(!e.length) return e;
-  const up=c.food && upOf(c.id), k=c.rosebook ? 0 : e[0][0];
-  return e.concat(cropRoles(c).map(r=>[k,r]), up && bookSeen(up) ? [[1,"上位種"]] : []);
+  const up=c.food && upOf(c.id), k=c.rosebook ? 0 : e[0][0], q=[];
+  if(up && bookSeen(up)) q.push([1,"上位種"]);
+  if(c.rosebook){ const cs=roseCells(); for(const t of [3,5]){ const i=cs.findIndex(([id,tt])=>tt===t && roseSeen(id,t)); if(i>=0) q.push(["r"+i, t===3?"変異":"超変異"]); } }
+  else if(c.bigtree){ for(const t of [3,5]) if(btBookQ(c.id,t)) q.push([t, t===3?"変異":"超変異"]); }
+  else if(!c.food && !c.treasure){ for(const t of [3,5]) if(qCount(c.id,t)>0) q.push([t, t===3?"変異":"超変異"]); }
+  return e.concat(cropRoles(c).map(r=>[k,r]), q);
 }
 function cropBookEntries0(c){
   if(c.rosebook) return bookSeen(c) ? [[0,"薔薇"]].concat(roseCells().map(([id,t],i)=>roseSeen(id,t)?["r"+i,qName(id,t)]:null).filter(Boolean)) : [];
@@ -17225,7 +17228,7 @@ function cropBookEntries0(c){
   if(!c.treasure){ if(qCount(c.id,3)>0) out.push([3,qName(c.id,3)]); if(qCount(c.id,5)>0) out.push([5,qName(c.id,5)]); }
   return out;
 }
-const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean)); const m=S.dishMade[d.id]||{}, e=[0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); return e.length ? e.concat(dishRoles(d).map(r=>[e[0][0],r])) : e; };
+const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean), [3,5].map(q=>{ const i=teaCells().findIndex(([x,t])=>t===q && (S.dishMade[x.id]||{})[t]); return i<0 ? null : ["c"+i, q===3?"変異":"超変異"]; }).filter(Boolean)); const m=S.dishMade[d.id]||{}, e=[0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); return e.length ? e.concat(dishRoles(d).map(r=>[e[0][0],r]), [3,5].filter(t=>m[t]).map(t=>[t, t===3?"変異":"超変異"])) : e; };
 const cropBookNames = c => cropBookEntries(c).map(e=>e[1]);
 const dishBookNames = d => dishBookEntries(d).map(e=>e[1]);
 /* 検索に合った名前(ふつうの名前を先に見る) */
@@ -17534,9 +17537,9 @@ function dishRoles(d){   // 料理図鑑
   const r = d.teabook || d.rose ? ["ローズティー"] : isDrinkD(d.id) ? ["酒"] : /^Z[1-3]$/.test(d.eff) ? ["おつまみ"] : DRINK_IDS.includes(d.id) ? ["飲み物"] : ["料理"];
   return d.ev ? r.concat(["イベント"]) : r;
 }
-const roleChip = x => x==="イベント" ? `<span class="bev">🎄 イベント</span>` : `<span class="brl${x==="上位種"?" mut":""}">${x}</span>`;
+const roleChip = x => x==="イベント" ? `<span class="bev">🎄 イベント</span>` : `<span class="brl">${x}</span>`;
 const roleRowOf = rs => `<div class="broles">${rs.map(roleChip).join("")}</div>`;
-const roleRow = (c,up) => roleRowOf(cropRoles(c).concat(up?["上位種"]:[]));   // 名前の下のロールの行
+const roleRow = c => roleRowOf(cropRoles(c));   // 名前の下のロールの行
 const bookSeen = c => c.bigtree ? !!(S.btBook && S.btBook[c.id]) : c.rosebook ? ROSE_ALL.some(r=>(S.harvestBy[r.id]||0)>0 || [0,3,5].some(t=>roseSeen(r.id,t))) : c.food ? (c.work ? workSeen(c.id) : (S.got[c.id]||0)>0) : c.treasure ? tre(c.id)>0 : (isUnlocked(c)||S.harvestBy[c.id]>0);
 let bookCur=0, bookTier=0, foodUp=false;   // foodUp: 食材の図鑑で上位種を見ているか
 /* 図鑑の印(絵にして、どの印も同じ高さにそろえる) */
@@ -17654,7 +17657,7 @@ function renderBook(){
     const tabs=`<div class="btabs"><span class="btab${f===c?" on":""}${bookSeen(c)?"":" dim"}" data-t="0">ふつう</span>${up?`<span class="btab mut${f===up?" on":""}${bookSeen(up)?"":" dim"}" data-t="1">上位種</span>`:""}</div>`;
     $("g-bookDetail").innerHTML = tabs + (fk ? `
       <div class="bic${f.up?" q2":""}">${ico(f)}</div>
-      <div class="bnm">${esc(f.name)}</div>${roleRow(c,f!==c)}
+      <div class="bnm">${esc(f.name)}</div>${roleRow(c)}
       <div class="lore">${esc(f.lore)}</div>
       <dl>
         <dt>持っている数</dt><dd>${fmtNum(f.work?(S[f.id]||0):foodN(f.id))}個</dd>
