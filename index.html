@@ -521,9 +521,8 @@ body.baraT #screen-title h1, body.baraT #screen-title .logo{transform:scaleX(-1)
 @keyframes bScatter{to{transform:translate(var(--dx),-50px) rotate(var(--dr)); opacity:0; letter-spacing:.8em; filter:blur(2px)}}
 .tq-card.bara .tq-word, .tq-card.bara #tqWord{animation:baraWob 1.8s ease-in-out infinite}
 @keyframes baraWob{0%,100%{transform:rotate(-1.2deg)} 50%{transform:rotate(1.2deg) translateY(-1px)}}
-.evnote{margin:.4rem auto .2rem; padding:.45rem .9rem; max-width:40rem; border-radius:12px; background:linear-gradient(90deg,rgba(216,50,62,.28),rgba(46,138,70,.28)); border:1px solid rgba(255,210,74,.6); color:#fff3c8; font-size:.9rem; line-height:1.5; text-align:center}
+.evnote{margin:.4rem auto .2rem; padding:.3rem 1rem; width:fit-content; max-width:40rem; border-radius:999px; background:linear-gradient(90deg,rgba(216,50,62,.28),rgba(46,138,70,.28)); border:1px solid rgba(255,210,74,.6); color:#fff3c8; font-size:.9rem; line-height:1.5; text-align:center}
 .evnote b{color:#ffd24a}
-.evnote .evh{display:block; font-size:1.05rem; font-weight:bold; color:#fff; letter-spacing:.05em}
 .dbtag.xm{color:#ffd0d4}
 .diff-btn.dbon.xm{border-color:#e8344a; box-shadow:0 0 0 2px rgba(232,52,74,.4),0 0 18px rgba(46,160,80,.5),0 4px 0 #10131a}
 .baranote{margin:.4rem auto .2rem; padding:.45rem .8rem; max-width:40rem; border-radius:10px; background:rgba(232,56,79,.18); border:1px solid rgba(232,56,79,.55); color:#ffd6dc; font-size:.9rem; text-align:center}
@@ -5187,19 +5186,15 @@ function dbLabel(b){
 }
 /* タイトル: ご褒美の付いたモードを光らせて、中身を出す */
 let dbShown="";
-/* 期間限定のイベント(12月: クリスマス)をトップ画面に出す */
-const DB_MODEN = { easy:"スコアアタックのイージー", normal:"スコアアタックのノーマル", hard:"スコアアタックのハード", "ta-easy":"タイムアタックのイージー", "ta-normal":"タイムアタックのノーマル", "ta-hard":"タイムアタックのハード" };
-function refreshEvent(bon){
+/* 期間限定のイベント(12月: クリスマス)をトップ画面に出す(中身は更新情報に) */
+function refreshEvent(){
   const el=$("evNote"); if(!el) return;
   if(!xmasNow()){ el.hidden=true; return; }
-  let bt=false; try{ bt=Garden.btOpen(); }catch(e){}
-  const d=Object.keys(bon||{}).find(k=>bon[k].kind==="xmas");
-  const html=`<span class="evh">🎄 12月限定イベント「クリスマス」 🎅</span>`+(!bt ? "累計収穫1万で大木が解放されると、日替わりのご褒美で<b>クリスマスツリーの苗木</b>がもらえます"
-    : `${d?`今日は<b>${DB_MODEN[d]}</b>に`:"日替わりのご褒美で"}<b>クリスマスツリーの苗木</b>(1日3本まで) ・ お店に<b>クリスマスケーキ</b>のレシピ`);
+  const html=`🎄 12月限定イベント「<b>クリスマス</b>」開催中 🎅`;
   if(el.innerHTML!==html) el.innerHTML=html; el.hidden=false;
 }
 function refreshDaily(){
-  try{ refreshEvent(baraOn() ? {} : myBonus(dbDay())); }catch(e){}
+  try{ refreshEvent(); }catch(e){}
   const day=dbDay(), bon=baraOn() ? {} : myBonus(day); if(!bon) return;   // バラバラ中はもらえないので出さない   // 読めないときは、出ている表示をそのまま残す
   const sig=JSON.stringify(bon)+"|"+(()=>{ try{ return Garden.dailySapLeft()+"/"+Garden.dailyXmasLeft(); }catch(e){ return ""; } })()+"|"+dbNeji(2);
   const lost=Object.keys(bon).some(d=>{ const b=document.querySelector(`#screen-title .diff-btn[data-diff="${d}"]`); return b && !b.querySelector(".dbtag"); });   // 表示が消えていたら描き直す
@@ -17091,13 +17086,12 @@ $("g-cookBody").addEventListener("click",e=>{
 root.querySelectorAll("#g-cookTabs .tab").forEach(t=>t.addEventListener("click",()=>{ cookTab=+t.dataset.tab; renderCook(); }));
 
 /* ---- お店のレシピ ---- */
-function recipeRows(){   // ローズティーのレシピは一番下
-  const a=recipeRows0(); if(S.roseTeaRecipe) return a;
-  return (DISHES.some(d=>!d.ev && !S.recipes[d.id]) ? a : [])   // 期間限定のレシピは数えない(ほかの月は買えないため)
-    .concat([roseTeaRecipeRow()]);
+function recipeRows(){   // ローズティーのレシピは一番下(薔薇ガチャの解放と一緒に並ぶ)
+  const a=recipeRows0(); if(S.roseTeaRecipe || !roseGachaOpen()) return a;
+  return (a.length===1 && a[0].locked ? [] : a).concat([roseTeaRecipeRow()]);
 }
 function recipeRows0(){
-  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)) && (!d.ev || (evXmas() && meets(BT_UNLOCK))));   // 期間限定の料理(クリスマスケーキ)は、12月のあいだだけ並ぶ   // 大木の料理は、大木と一緒に並ぶ
+  const left=DISHES.filter(d=>!S.recipes[d.id] && (!d.bt || meets(BT_UNLOCK)) && (!d.ev || evXmas()));   // 期間限定の料理(クリスマスケーキ)は、12月のあいだだけ並ぶ   // 大木の料理は、大木と一緒に並ぶ
   if(!left.length) return [{ ic:"📜", nm:"すべてのレシピを持っています", ds:kb("料理(0)で作れます","料理で作れます"), keys:"", locked:true, enter:()=>{}, shift:()=>{} }];
   return left.map(d=>{
     const has=!!S.recipes[d.id], cost=recipeCost(d);
