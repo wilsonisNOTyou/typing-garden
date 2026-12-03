@@ -16244,10 +16244,10 @@ const roseTeaRecipeRow = () => ({ ic:"📜", nm:`ローズティーのレシピ 
   ds:"効果: ホーム画面とタイピングが、使った薔薇の色に染まる<br>材料: 🌹 薔薇×1(収穫したことのある色ごとに作れる)",
   keys:"<b>Enter</b> 買う", enter:buyRoseTea, shift:buyRoseTea });
 const roseTeaSeen = d => (S.harvestBy[d.rose]||0)>0 || Object.values(S.dishes[d.id]||{}).some(n=>n>0);
-const dishesAll = () => DISHES.filter(d=>!d.bt).concat(ROSE_TEAS.filter(roseTeaSeen), DISHES.filter(d=>d.bt));   // 大木の料理はローズティーの後
+const dishesAll = () => DISHES.filter(d=>!d.bt && !d.ev).concat(ROSE_TEAS.filter(roseTeaSeen), DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev));   // 大木の料理はローズティーの後。期間限定の料理は一番下
 /* 料理図鑑: ローズティーは料理のあとに1行にまとめ、色のマスを ← → で選ぶ(シークレットは作ってから載る) */
 const TEA_BOOK = { id:"teabook", teabook:true, name:"ローズティー", icon:"🌹", eff:"M", ing:[], art:ROSE_TEAS[4].art };
-const DBK = () => DISHES.filter(d=>!d.bt && (!d.ev || dishMadeAny(d))).concat([TEA_BOOK], DISHES.filter(d=>d.bt));
+const DBK = () => DISHES.filter(d=>!d.bt && !d.ev).concat([TEA_BOOK], DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev && dishMadeAny(d)));   // 期間限定の料理は一番下(作ってはじめて載る)
 const teaCells = () => ROSE_TEAS.filter(d=>!d.one).flatMap(d=>[[d,0],[d,3],[d,5]]).concat(ROSE_TEAS.filter(d=>d.one).map(d=>[d,0]));
 const teaMadeQ = () => ({0:teaCells().some(([d,t])=>t===0&&(S.dishMade[d.id]||{})[0]), 3:teaCells().some(([d,t])=>t===3&&(S.dishMade[d.id]||{})[3]), 5:teaCells().some(([d,t])=>t===5&&(S.dishMade[d.id]||{})[5])});
 let teaCur=0;
@@ -17118,7 +17118,8 @@ const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).len
 const normQ = v => String(v||"").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60)).replace(/\s+/g,"");
 const qHit = (names,q) => !q || names.some(n=>normQ(n).includes(q));
 /* [段階, 名前]: 作物は 0 / 3 変異 / 5 超変異、食材は 0 / 1 上位種、料理は 0 / 3 / 5 */
-function cropBookEntries(c){
+function cropBookEntries(c){ const e=cropBookEntries0(c); return c.ev && e.length ? e.concat([[0,"イベント"]]) : e; }   // 期間限定の品は「イベント」でも探せる
+function cropBookEntries0(c){
   if(c.rosebook) return bookSeen(c) ? [[0,"薔薇"]].concat(roseCells().map(([id,t],i)=>roseSeen(id,t)?["r"+i,qName(id,t)]:null).filter(Boolean)) : [];
   if(c.food){ const up=upOf(c.id); return [bookSeen(c)&&[0,c.name], up&&bookSeen(up)&&[1,up.name]].filter(Boolean); }
   if(c.bigtree){ const b=BTS[c.id]; return bookSeen(c) ? [[0,b.name]].concat(btBookQ(c.id,3)?[[3,b.n3]]:[], btBookQ(c.id,5)?[[5,b.n5]]:[]) : []; }
@@ -17127,7 +17128,7 @@ function cropBookEntries(c){
   if(!c.treasure){ if(qCount(c.id,3)>0) out.push([3,qName(c.id,3)]); if(qCount(c.id,5)>0) out.push([5,qName(c.id,5)]); }
   return out;
 }
-const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean)); const m=S.dishMade[d.id]||{}; return [0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); };
+const dishBookEntries = d => { if(d.teabook) return (roseTeaN()?[[0,"ローズティー"]]:[]).concat(teaCells().map(([x,t],i)=>(S.dishMade[x.id]||{})[t]?["c"+i,dishName(x,t)]:null).filter(Boolean)); const m=S.dishMade[d.id]||{}, e=[0,3,5].filter(t=>m[t]).map(t=>[t,dishName(d,t)]); return d.ev && e.length ? e.concat([[e[0][0],"イベント"]]) : e; };
 const cropBookNames = c => cropBookEntries(c).map(e=>e[1]);
 const dishBookNames = d => dishBookEntries(d).map(e=>e[1]);
 /* 検索に合った名前(ふつうの名前を先に見る) */
@@ -17406,7 +17407,12 @@ function roseBookDetail(quick){
 const roseHarv = () => ROSE_ALL.reduce((a,r)=>a+(S.harvestBy[r.id]||0),0);
 const roseQGot = t => ROSES.some(r=>qCount(r.id,t)>0) ? 1 : 0;
 const roseSecGot = () => ROSE_SECRET.some(r=>qCount(r.id,0)>0) ? 1 : 0;
-const FOOD_BOOK = (()=>{ const bt=FOODS.filter(f=>!f.up && f.bt), i=bt.findIndex(f=>f.src==="工房");   // 大木の食材は最後に、材料 → できたものの順。腐葉土と梅の炭は工房の品の先頭に
+const FOOD_BOOK = (()=>{ const bt=FOODS.filter(f=>!f.up && f.bt);
+  for(const b of Object.values(BTS)) if(b.ev) for(const k of ["fruit","wood"]){   // 期間限定の木の実と木材は、ほかの大木の実・木材の後ろに(木の並びに合わせる)
+    const a=bt.findIndex(f=>f.id===b[k]); if(a<0) continue; const [x]=bt.splice(a,1);
+    const ids=Object.values(BTS).filter(y=>!y.ev).map(y=>y[k]); let j=-1; bt.forEach((f,n)=>{ if(ids.includes(f.id)) j=n; }); bt.splice(j+1,0,x);
+  }
+  const i=bt.findIndex(f=>f.src==="工房");   // 大木の食材は最後に、材料 → できたものの順。腐葉土と梅の炭は工房の品の先頭に
   bt.splice(i<0?bt.length:i, 0, ...WORK_FOODS.filter(f=>!f.up));
   return FOODS.filter(f=>!f.up && !f.bt).sort((a,b)=>a.price-b.price).concat(bt); })();
 const BT_BOOK = Object.values(BTS).map(b=>({ id:b.id, ev:!!b.ev, name:b.name, bigtree:true, art:`<svg viewBox="30 14 220 220">${btArt(b.kind,5,0,200,200,140,226)}</svg>` }));
