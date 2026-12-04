@@ -12057,7 +12057,7 @@ function recordHarvest(id,t,quiet){
    出ていなければ、数を0から数え直して新しく出す */
 const vilAcc={};
 function vilToast(key, add, make, cls, ms, cat){
-  if(toastOff(cat)){ const a={ m:{}, h:{}, earn:0, spent:0, o:null }; add(a); toastLogOnly(make(a),cls(a),true); return false; }   // 画面に出さない種類: 今回の分だけ一覧に
+  if(toastOff(cat)){ const a={ m:{}, h:{}, earn:0, spent:0, o:null }; add(a); toastLogOnly(make(a),cls(a),true,true); return false; }   // 画面に出さない種類: 今回の分だけ一覧に
   let a=vilAcc[key];
   const live = a && a.o && liveToasts.includes(a.o);
   if(!live) a=vilAcc[key]={ m:{}, h:{}, earn:0, spent:0, o:null };
@@ -12371,7 +12371,7 @@ const IMP_MAX=2;
 /* お知らせの種類ごとに、農園の画面に出すかを選べる(出さないものは、お知らせの一覧にだけ入れ、音も鳴らさない) */
 const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の収穫(変異・超変異)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC など)"],["day","📅 今日だけお店に並ぶ種"]];
 const toastOff = c => !!(S.toastOff && S.toastOff[c]);
-function toastC(cat,text,kind="",ms=2600,html=false){ if(toastOff(cat)){ toastLogOnly(text,kind,html); return false; } toast(text,kind,ms,html); return true; }
+function toastC(cat,text,kind="",ms=2600,html=false){ if(toastOff(cat)){ toastLogOnly(text,kind,html,true); return false; } toast(text,kind,ms,html); return true; }
 let toastWait=[], toastLog=[], toastUnread=0;   // 順番待ち / これまでのお知らせ(新しい順・60件まで。記録には残さない) / まだ一覧で見ていない大事なお知らせの数
 const toastTxt=(text,html)=>{ if(!html) return String(text); const d=document.createElement("div"); d.innerHTML=text; return d.textContent||""; };
 function toastNext(){ while(toastWait.length && liveToasts.filter(o=>o.imp && !o.warn).length<IMP_MAX) toastShow(...toastWait.shift()); toastBtn(); }
@@ -12417,9 +12417,9 @@ setInterval(()=>{ if(toastHold.length && !(modal==="gacha" && gachaBusy())){ con
 let toastInUser=false;
 for(const ev of ["keydown","pointerdown","pointerup","click","change"]) window.addEventListener(ev,()=>{ if(toastInUser) return; toastInUser=true; setTimeout(()=>{ toastInUser=false; },0); },true);
 const toastQuiet = kind => !!modal && !toastWarn(kind) && !toastInUser;
-function toastLogOnly(text,kind,html){
+function toastLogOnly(text,kind,html,off){   // off: 画面に出さないと決めた種類(未読の数には入れない)
   const imp=toastImp(String(text),kind), warn=toastWarn(kind), h=html?String(text):esc(String(text));
-  if(!(toastLog[0] && toastLog[0].h===h)){ toastLog.unshift({ h, imp:imp&&!warn, warn, at:Date.now() }); if(toastLog.length>60) toastLog.length=60; if(imp && !warn) toastUnread++; }
+  if(!(toastLog[0] && toastLog[0].h===h)){ toastLog.unshift({ h, imp:imp&&!warn, warn, at:Date.now() }); if(toastLog.length>60) toastLog.length=60; if(imp && !warn && !off) toastUnread++; }
   toastBtn();
 }
 function toast(text,kind="",ms=2600,html=false){
