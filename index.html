@@ -3375,6 +3375,13 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
 .glog-it span{min-width:0; overflow-wrap:anywhere}
 .glog-it svg{width:1.2em; height:1.2em; vertical-align:-.2em}
 .glog-none{font-weight:400; color:#8a7058; margin:.6rem 0}
+.glog-cfg{margin-top:.6rem; padding-top:.55rem; border-top:1px dashed #d9c8a8; display:flex; flex-direction:column; gap:.35rem; font-size:.82rem}
+.glog-cfg>small{font-size:.72rem; color:#8a7058}
+.glog-cats{display:flex; flex-wrap:wrap; gap:.35rem}
+.glog-cat{display:inline-flex; align-items:center; gap:.3rem; padding:.2rem .6rem; border-radius:999px; border:1px solid #d9c8a8; background:#f3ece0; color:#9a8a78; cursor:pointer; font-weight:700; text-decoration:line-through}
+.glog-cat.on{background:#fff6dc; color:#5a4428; border-color:#e0b860; text-decoration:none}
+.glog-cat input{margin:0; accent-color:#c8921a}
+.glog-cat kbd{font:inherit; font-size:.7rem; padding:0 .3rem; border-radius:4px; background:#e8dcc4; color:#6a5438}
 .glog-note{margin-top:.5rem; font-size:.72rem; font-weight:400; color:#8a7058}
 </style>
 </head>
@@ -7829,6 +7836,12 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-04", t:"お知らせを農園の画面に出すか選べるようになりました", items:[
+    "農園の左上の🔔(これまでのお知らせ)で、お知らせの種類ごとに農園の画面に出すかを選べるようになりました",
+    "選べるのは「村人の収穫」「村人の収穫(変異・超変異)」「届いた分・進んだ分」「今日だけお店に並ぶ種」の4つです",
+    "外した種類は画面に出さず、音も鳴らさずに、お知らせの一覧にだけ入ります。あとから🔔でまとめて読めます",
+    "演出ありのときの村人の収穫の音を、演出なしと同じ控えめな音にしました",
+  ]},
   { d:"2026-12-03", t:"12月限定イベント「クリスマス」", items:[
     "12月のあいだ、日替わりのご褒美が1つ増えます。スコアアタックかタイムアタックのどれかに「クリスマスツリーの苗木」が付きます(1日3本まで。大木が解放されてから)",
     "苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになります",
@@ -12043,7 +12056,8 @@ function recordHarvest(id,t,quiet){
 /* 村人の知らせ: 同じ種類(key)の知らせが まだ出ていれば、その枠の中身を書き換えて時間を延ばす。
    出ていなければ、数を0から数え直して新しく出す */
 const vilAcc={};
-function vilToast(key, add, make, cls, ms){
+function vilToast(key, add, make, cls, ms, cat){
+  if(toastOff(cat)){ const a={ m:{}, h:{}, earn:0, spent:0, o:null }; add(a); toastLogOnly(make(a),cls(a),true,true); return false; }   // 画面に出さない種類: 今回の分だけ一覧に
   let a=vilAcc[key];
   const live = a && a.o && liveToasts.includes(a.o);
   if(!live) a=vilAcc[key]={ m:{}, h:{}, earn:0, spent:0, o:null };
@@ -12056,6 +12070,7 @@ function vilToast(key, add, make, cls, ms){
     toast(html,kind,ms,true);
     a.o=liveToasts.find(o=>o.key===html)||null;
   }
+  return true;
 }
 function reportVillagers(){
   const L=S.vLog; if(!L || (!L.h && !L.k && !L.up && !L.mutWait && !L.mutGot && !L.mutSold)) return;
@@ -12074,14 +12089,15 @@ function reportVillagers(){
   const mutArr = a => Object.entries(a.m).map(([k,n])=>{ const [id,t]=mutOf(k); return [id,t,n]; });
   const addH = obj => a => { for(const [id,n] of Object.entries(obj||{})) a.h[id]=(a.h[id]||0)+n; };
   const hList = a => { const s=Object.entries(a.h).sort((x,y)=>y[1]-x[1]); return s.slice(0,VT_H).map(([id,n])=>`${ico(CROP[id])}×${fmtNum(n)}`).join(" ")+more(s.length-VT_H); };
-  if(got.length) vilToast("got", addMut(got), a=>`${head(mutArr(a))} 村人が ${mutList(mutArr(a))} を収穫しました(持ち物に入れました)`, a=>cls(mutArr(a)), 9000);
-  if(msold.length) vilToast("msold", a=>{ addMut(msold)(a); a.earn+=L.mutEarn||0; }, a=>`${head(mutArr(a))} 村人が ${mutList(mutArr(a))} を収穫して売りました(+${fmtNum(a.earn)}キー)`, a=>cls(mutArr(a)), 9000);
-  if(wait.length) vilToast("wait", addMut(wait), a=>`${head(mutArr(a))} 村人の畑で ${mutList(mutArr(a))} が実りました。村人は収穫せずに残しています(素手で収穫できます)`, a=>cls(mutArr(a)), 9000);
+  let shown=false;   // 画面に出した知らせがあるときだけ音を鳴らす
+  if(got.length) shown|=vilToast("got", addMut(got), a=>`${head(mutArr(a))} 村人が ${mutList(mutArr(a))} を収穫しました(持ち物に入れました)`, a=>cls(mutArr(a)), 9000, "mut");
+  if(msold.length) shown|=vilToast("msold", a=>{ addMut(msold)(a); a.earn+=L.mutEarn||0; }, a=>`${head(mutArr(a))} 村人が ${mutList(mutArr(a))} を収穫して売りました(+${fmtNum(a.earn)}キー)`, a=>cls(mutArr(a)), 9000, "mut");
+  if(wait.length) shown|=vilToast("wait", addMut(wait), a=>`${head(mutArr(a))} 村人の畑で ${mutList(mutArr(a))} が実りました。村人は収穫せずに残しています(素手で収穫できます)`, a=>cls(mutArr(a)), 9000, "mut");
   const sold=Object.keys(L.h||{}).length>0, kept=Object.keys(L.k||{}).length>0;
   const usedTxt = a => a.used ? ` ・ 手持ちの種 ${fmtNum(a.used)}つ` : "";   // 指示書3で使った種
-  if(sold) vilToast("sold", a=>{ addH(L.h)(a); a.earn+=L.earn||0; a.spent+=L.spent||0; a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して売りました(売上 ${fmtNum(a.earn)} ・ 種代 ${fmtNum(a.spent)} キー${usedTxt(a)})`, ()=>"good", 6000);
-  if(kept) vilToast("kept", a=>{ addH(L.k)(a); if(!sold) a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して、持ち物に入れました${a.used?`(手持ちの種 ${fmtNum(a.used)}つを使いました)`:""}`, ()=>"good", 6000);
-  if(got.length || wait.length || msold.length || sold || kept) sfxPlain.vil();   // 音は1回だけ。演出ありでも、演出なしと同じ控えめな音
+  if(sold) shown|=vilToast("sold", a=>{ addH(L.h)(a); a.earn+=L.earn||0; a.spent+=L.spent||0; a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して売りました(売上 ${fmtNum(a.earn)} ・ 種代 ${fmtNum(a.spent)} キー${usedTxt(a)})`, ()=>"good", 6000, "vil");
+  if(kept) shown|=vilToast("kept", a=>{ addH(L.k)(a); if(!sold) a.used=(a.used||0)+(L.used||0); }, a=>`村人が ${hList(a)} を収穫して、持ち物に入れました${a.used?`(手持ちの種 ${fmtNum(a.used)}つを使いました)`:""}`, ()=>"good", 6000, "vil");
+  if(shown) sfxPlain.vil();   // 音は1回だけ。演出ありでも、演出なしと同じ控えめな音
   for(const m of (L.up||[])) toast(m,"good",5200,true);
   S.vLog={}; checkUnlocks(); save();
 }
@@ -12205,14 +12221,14 @@ function consumeInbox(){
 }
 /* 受け取った分のお知らせ(庭に入ったときに出す) */
 function flushInboxReport(){
-  if(S.roseIn>0){ toast(`${ico(ROSE_SEED)} TOEIC から 薔薇の種 ×${fmtNum(S.roseIn)} が届きました(何色が咲くかは、育ててのお楽しみ)`,"good",6000,true); S.roseIn=0; save(); }
+  if(S.roseIn>0){ toastC("inbox",`${ico(ROSE_SEED)} TOEIC から 薔薇の種 ×${fmtNum(S.roseIn)} が届きました(何色が咲くかは、育ててのお楽しみ)`,"good",6000,true); S.roseIn=0; save(); }
   const m=S.inMsg;
   if(!m || (!m.min && !m.screws && !m.fert)) return;
   const parts=[];
   if(m.min>0) parts.push(`時間が ${fmtDur(m.min*60000)} 進みました(水の効いている${m.plots}区画)`);
   if(m.screws>0) parts.push(`外したキー ${fmtNum(m.screws)}個 が届きました`);
   if(m.fert>0) parts.push(`${FERT.icon} 肥料 ${fmtNum(m.fert)}つ が届きました`);
-  toast("タイピングから — "+parts.join(" / "), "good", 5200);
+  toastC("inbox","タイピングから — "+parts.join(" / "), "good", 5200);
   if(m.min>0 && m.plots===0) toast("水の効いている作物が無かったので、時間は使われませんでした", "warn", 5200);
   S.inMsg=null; save();
 }
@@ -12352,6 +12368,10 @@ function dropToast(o){
 const toastImp=(text,kind)=>/warn|mut|sup/.test(kind) || /手に入れました|開けました/.test(text);
 const toastWarn=kind=>/warn/.test(kind) && !/mut|sup/.test(kind);
 const IMP_MAX=2;
+/* お知らせの種類ごとに、農園の画面に出すかを選べる(出さないものは、お知らせの一覧にだけ入れ、音も鳴らさない) */
+const TOAST_CATS = [["vil","👩‍🌾 村人の収穫"],["mut","✦ 村人の収穫(変異・超変異)"],["inbox","⌨️ 届いた分・進んだ分(タイピング・TOEIC など)"],["day","📅 今日だけお店に並ぶ種"]];
+const toastOff = c => !!(S.toastOff && S.toastOff[c]);
+function toastC(cat,text,kind="",ms=2600,html=false){ if(toastOff(cat)){ toastLogOnly(text,kind,html,true); return false; } toast(text,kind,ms,html); return true; }
 let toastWait=[], toastLog=[], toastUnread=0;   // 順番待ち / これまでのお知らせ(新しい順・60件まで。記録には残さない) / まだ一覧で見ていない大事なお知らせの数
 const toastTxt=(text,html)=>{ if(!html) return String(text); const d=document.createElement("div"); d.innerHTML=text; return d.textContent||""; };
 function toastNext(){ while(toastWait.length && liveToasts.filter(o=>o.imp && !o.warn).length<IMP_MAX) toastShow(...toastWait.shift()); toastBtn(); }
@@ -12369,11 +12389,15 @@ function toastLogOpen(){
   const hm=t=>{ const d=new Date(t); return `${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`; };
   w.innerHTML=`<div class="glog-box" role="dialog" aria-modal="true" aria-label="これまでのお知らせ"><div class="glog-head"><b>🔔 これまでのお知らせ</b><button type="button" class="glog-x">閉じる${MOB?"":" (Esc)"}</button></div>
     <div class="glog-list">${toastLog.map(x=>`<div class="glog-it${x.imp?" imp":""}${x.warn?" warn":""}"><time>${hm(x.at)}</time><span>${x.h}</span></div>`).join("")||'<p class="glog-none">まだお知らせはありません</p>'}</div>
-    <small class="glog-note">新しい順に60件まで。ページを開き直すと消えます${MOB?"":" ・ ↑ ↓ で送る"}</small></div>`;
+    <div class="glog-cfg"><b>農園の画面に出すお知らせ</b><div class="glog-cats">${TOAST_CATS.map(([c,nm],i)=>`<label class="glog-cat${toastOff(c)?"":" on"}"><input type="checkbox" data-tc="${c}"${toastOff(c)?"":" checked"}>${MOB?"":`<kbd>${i+1}</kbd>`}${nm}</label>`).join("")}</div><small>外したものは画面に出さず、音も鳴らさずに、この一覧にだけ入ります</small></div>
+    <small class="glog-note">新しい順に60件まで。ページを開き直すと消えます${MOB?"":` ・ ↑ ↓ で送る ・ 1〜${TOAST_CATS.length} で出す・出さないを切り替え`}</small></div>`;
   document.body.appendChild(w);
   const list=w.querySelector(".glog-list");
   const close=()=>{ window.removeEventListener("keydown",key,true); w.remove(); };
-  const key=e=>{ e.stopImmediatePropagation(); e.preventDefault(); if(e.key==="Escape"||e.key==="Enter") close(); else if(e.key==="ArrowDown"||e.key==="ArrowUp") list.scrollBy(0,e.key==="ArrowDown"?80:-80); };
+  const flip=c=>{ S.toastOff=S.toastOff||{}; if(S.toastOff[c]) delete S.toastOff[c]; else S.toastOff[c]=true; save(); sfx.tool();
+    const cb=w.querySelector(`[data-tc="${c}"]`); if(cb){ cb.checked=!toastOff(c); cb.parentElement.classList.toggle("on",!toastOff(c)); } };
+  w.addEventListener("change",e=>{ const c=e.target.dataset && e.target.dataset.tc; if(c){ e.target.checked=!e.target.checked; flip(c); } });
+  const key=e=>{ e.stopImmediatePropagation(); e.preventDefault(); const n=+e.key; if(n>=1 && n<=TOAST_CATS.length){ flip(TOAST_CATS[n-1][0]); return; } if(e.key==="Escape"||e.key==="Enter") close(); else if(e.key==="ArrowDown"||e.key==="ArrowUp") list.scrollBy(0,e.key==="ArrowDown"?80:-80); };
   window.addEventListener("keydown",key,true);
   w.addEventListener("click",e=>{ if(e.target===w || e.target.closest(".glog-x")) close(); });
 }
@@ -12393,9 +12417,9 @@ setInterval(()=>{ if(toastHold.length && !(modal==="gacha" && gachaBusy())){ con
 let toastInUser=false;
 for(const ev of ["keydown","pointerdown","pointerup","click","change"]) window.addEventListener(ev,()=>{ if(toastInUser) return; toastInUser=true; setTimeout(()=>{ toastInUser=false; },0); },true);
 const toastQuiet = kind => !!modal && !toastWarn(kind) && !toastInUser;
-function toastLogOnly(text,kind,html){
+function toastLogOnly(text,kind,html,off){   // off: 画面に出さないと決めた種類(未読の数には入れない)
   const imp=toastImp(String(text),kind), warn=toastWarn(kind), h=html?String(text):esc(String(text));
-  if(!(toastLog[0] && toastLog[0].h===h)){ toastLog.unshift({ h, imp:imp&&!warn, warn, at:Date.now() }); if(toastLog.length>60) toastLog.length=60; if(imp && !warn) toastUnread++; }
+  if(!(toastLog[0] && toastLog[0].h===h)){ toastLog.unshift({ h, imp:imp&&!warn, warn, at:Date.now() }); if(toastLog.length>60) toastLog.length=60; if(imp && !warn && !off) toastUnread++; }
   toastBtn();
 }
 function toast(text,kind="",ms=2600,html=false){
@@ -15152,7 +15176,7 @@ function yzKimoriTick(force){
     t.ready=false; t.fr=0; btGive(id,m); S.btHarvest=(S.btHarvest||0)+m; got[id]=(got[id]||0)+m; } });
   if(kmGot){ for(const id in kmGot) got[id]=(got[id]||0)+kmGot[id]; kmGot=null; }   // 時間がまとめて進んだあいだに収穫したぶん
   const ks=Object.keys(got);
-  if(ks.length){ toast(`${ico(YZ_NEWK.kimori)} 木守りの村人が ${ks.map(id=>`${ico(FOOD[id])} ${esc(FOOD[id].name)}×${fmtNum(got[id])}`).join(" ・ ")} を収穫しました`,"good",4200,true); save(); }
+  if(ks.length){ toastC(ks.some(id=>FOOD[id] && FOOD[id].up)?"mut":"vil",`${ico(YZ_NEWK.kimori)} 木守りの村人が ${ks.map(id=>`${ico(FOOD[id])} ${esc(FOOD[id].name)}×${fmtNum(got[id])}`).join(" ・ ")} を収穫しました`,"good",4200,true); save(); }
 }
 const fmtLeftD = ms => { const h=Math.ceil(ms/HOUR); return h>=24 ? `${Math.floor(h/24)}日${h%24?`${h%24}時間`:""}` : `${h}時間`; };
 /* 気まぐれ村人・超シゴデキ村人 */
@@ -18775,7 +18799,7 @@ function enterIn(){
   const todayKey=new Date().toDateString();
   if(dayCrop && S.dayNotice!==todayKey){        // 同じ日に何度入っても一度だけ
     S.dayNotice=todayKey; save();
-    toast(`今日は${DAY_NAMES[today()]}曜。お店に ${ico(dayCrop)} ${esc(dayCrop.name)}の種 が並んでいます`,"good",4600,true);
+    toastC("day",`今日は${DAY_NAMES[today()]}曜。お店に ${ico(dayCrop)} ${esc(dayCrop.name)}の種 が並んでいます`,"good",4600,true);
   }
   consumeInbox();   // まだ受け取っていない分があれば受け取る
   flushInboxReport();
@@ -18783,7 +18807,7 @@ function enterIn(){
   crowVisit();
   flushToastBatch();
   clearInterval(loopId); clearInterval(saveId);
-  loopId=setInterval(()=>{ const q3=ev("Q3",30/60,3,0); /* 料理: 農園の時計(分) */ if(q3) applySkip(q3,"k"); { const kr=yzv("karakuri")/100; if(kr) applySkip(kr/60,"k"); } /* からくり時計 */ if(S.rusuMin>0){ const m=S.rusuMin; S.rusuMin=0; applySkip(m,"k"); toast(`${ico(YZ_NEWK.rusu)} 留守番の柱時計: 留守のあいだに、農園の時間が ${fmtLeft(m*60000)} 多く進みました`,"good",6000,true); } yzKimoriTick(); yzAutoMakeTick(); showCookNotice(); showRoseNotice(); showBtNotice(); showUpNotice(); showGiftNotice(); autoCookTick(); tick(); reportVillagers(); renderBar(); renderField(); renderInfo(); renderCounter(); renderBuff(); if(modal==="cook") $("g-cookNow").innerHTML=cookNowText(); },1000);
+  loopId=setInterval(()=>{ const q3=ev("Q3",30/60,3,0); /* 料理: 農園の時計(分) */ if(q3) applySkip(q3,"k"); { const kr=yzv("karakuri")/100; if(kr) applySkip(kr/60,"k"); } /* からくり時計 */ if(S.rusuMin>0){ const m=S.rusuMin; S.rusuMin=0; applySkip(m,"k"); toastC("inbox",`${ico(YZ_NEWK.rusu)} 留守番の柱時計: 留守のあいだに、農園の時間が ${fmtLeft(m*60000)} 多く進みました`,"good",6000,true); } yzKimoriTick(); yzAutoMakeTick(); showCookNotice(); showRoseNotice(); showBtNotice(); showUpNotice(); showGiftNotice(); autoCookTick(); tick(); reportVillagers(); renderBar(); renderField(); renderInfo(); renderCounter(); renderBuff(); if(modal==="cook") $("g-cookNow").innerHTML=cookNowText(); },1000);
   saveId=setInterval(save,15000);
 }
 function leave(){
