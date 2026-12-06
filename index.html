@@ -14700,7 +14700,9 @@ function gachaFollowSec(box,el){
     if(!el.isConnected) return;
     const r=el.getBoundingClientRect(), br=box.getBoundingClientRect();
     const bottom=(r.top+r.bottom)/2 + el.offsetHeight/2 + 14;
-    if(bottom>br.bottom) box.scrollTop += bottom-br.bottom;
+    let d=bottom-br.bottom;   // >0: 下で見切れている / <0: 下に余白がある
+    if(d<0){ const fr=el.closest(".gright")||el.parentElement; d=Math.max(d, Math.min(0, fr.getBoundingClientRect().top-6-br.top)); }   // 余白があるときは上へ戻して、前の段を見せる(結果の枠の上端より上には戻さない)
+    if(d) box.scrollTop += d;
   });
 }
 /* 出てきた札が見えるところまでスクロールする。
