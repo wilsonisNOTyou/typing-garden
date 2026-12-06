@@ -523,6 +523,14 @@ body.baraT #screen-title h1, body.baraT #screen-title .logo{transform:scaleX(-1)
 @keyframes baraWob{0%,100%{transform:rotate(-1.2deg)} 50%{transform:rotate(1.2deg) translateY(-1px)}}
 .evnote{margin:.4rem auto .2rem; padding:.3rem 1rem; width:fit-content; max-width:40rem; border-radius:999px; background:linear-gradient(90deg,rgba(216,50,62,.28),rgba(46,138,70,.28)); border:1px solid rgba(255,210,74,.6); color:#fff3c8; font-size:.9rem; line-height:1.5; text-align:center}
 .evnote b{color:#ffd24a}
+.evnote{cursor:pointer; transition:transform .12s, box-shadow .12s}
+.evnote:hover{transform:translateY(-1px); box-shadow:0 0 14px rgba(255,210,74,.35)}
+.evnote .evmore{margin-left:.6em; font-size:.8em; color:#ffe7a0; text-decoration:underline; text-underline-offset:2px}
+#evInfo .ev-art{display:flex; justify-content:center; align-items:flex-end; gap:.6rem; margin:-.2rem 0 .2rem}
+#evInfo .ev-art svg{width:130px; height:130px}
+#evInfo .ev-art .cake{display:inline-block; width:66px; height:66px; margin-bottom:6px}
+#evInfo .ev-art .cake svg{width:66px; height:66px}
+#evInfo .ev-today{text-align:center; margin:.2rem 0 .6rem; color:#ffd24a; font-weight:bold}
 .dbtag.xm{color:#ffd0d4}
 .diff-btn.dbon.xm{border-color:#e8344a; box-shadow:0 0 0 2px rgba(232,52,74,.4),0 0 18px rgba(46,160,80,.5),0 4px 0 #10131a}
 .baranote{margin:.4rem auto .2rem; padding:.45rem .8rem; max-width:40rem; border-radius:10px; background:rgba(232,56,79,.18); border:1px solid rgba(232,56,79,.55); color:#ffd6dc; font-size:.9rem; text-align:center}
@@ -4137,6 +4145,22 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
 </div>
 
 <!-- 日替わりのご褒美が始まったお知らせ -->
+<div id="evInfo" class="bk-modal">
+  <div class="bk-panel">
+    <div class="bk-head"><h2>🎄 12月限定イベント「クリスマス」</h2><button class="btn bk-x" id="evInfoClose">閉じる ✕</button></div>
+    <div class="ev-art" id="evArt" aria-hidden="true"></div>
+    <p class="ev-today" id="evToday"></p>
+    <ul class="news-list" style="line-height:1.8; padding-left:1.2rem">
+      <li>12月のあいだ、日替わりのご褒美が1つ増えます。スコアアタックかタイムアタックのどれかに「クリスマスツリーの苗木」が付きます(1日3本まで)。</li>
+      <li>苗木が付いたモードで遊ぶと、プレイ画面がクリスマスになり、植えたクリスマスツリーも10倍早く育ちます。</li>
+      <li>クリスマスツリーは10年で育ち、そのあとは毎年プレゼントの箱が実ります。斧で切ると、もみの木材が取れます。工房で、もみの木材からもプレゼントの箱を作れます。</li>
+      <li>お店に「クリスマスケーキ」のレシピが並びます。食べると「サンタの気分」になり、農園の寄り合いへ投げた料理がプレゼントになります。受け取った人の効果の時間が半分になりません。</li>
+      <li id="evLock" hidden>苗木とケーキのレシピは、累計収穫1万で大木が解放されてからもらえます。</li>
+    </ul>
+    <p class="keynav"><b>Enter</b> / <b>Esc</b> 閉じる</p>
+  </div>
+</div>
+
 <div id="dbInfo" class="bk-modal">
   <div class="bk-panel">
     <div class="bk-head"><h2>🎁 日替わりのご褒美が始まりました</h2><button class="btn bk-x" id="dbInfoClose">閉じる ✕</button></div>
@@ -5241,7 +5265,7 @@ let dbShown="";
 function refreshEvent(){
   const el=$("evNote"); if(!el) return;
   if(!xmasNow()){ el.hidden=true; return; }
-  const html=`🎄 12月限定イベント「<b>クリスマス</b>」開催中 🎅`;
+  const html=`🎄 12月限定イベント「<b>クリスマス</b>」開催中 🎅<span class="evmore">詳しく</span>`;
   if(el.innerHTML!==html) el.innerHTML=html; el.hidden=false;
 }
 function refreshDaily(){
@@ -5283,6 +5307,18 @@ function wbInfoMaybe(){
 }
 function closeWbInfo(go){ wbInfoOpen=false; $("wbInfo").classList.remove("open"); if(go) openBooks(); }
 function closeMtInfo(go){ mtInfoOpen=false; $("mtInfo").classList.remove("open"); if(go){ openWorld(); wcPaneShow("wcMatch"); wcMatchPane(""); } }
+/* クリスマスのイベントの詳しい窓(トップ画面の案内を押すと開く) */
+let evInfoOpen=false;
+const DB_MODEN = { easy:"スコアアタックのイージー", normal:"スコアアタックのノーマル", hard:"スコアアタックのハード", "ta-easy":"タイムアタックのイージー", "ta-normal":"タイムアタックのノーマル", "ta-hard":"タイムアタックのハード" };
+function openEvInfo(){
+  let bt=false, art=null; try{ bt=Garden.btOpen(); art=Garden.xmasArt(); }catch(e){}
+  if(art) $("evArt").innerHTML=`<svg viewBox="30 14 220 220">${art.tree}</svg><span class="cake">${art.cake}</span>`;
+  const bon=(()=>{ try{ return myBonus()||{}; }catch(e){ return {}; } })(), d=Object.keys(bon).find(k=>bon[k].kind==="xmas");
+  $("evToday").textContent = d ? `今日は ${DB_MODEN[d]} に苗木が付いています` : "";
+  $("evLock").hidden=bt;
+  evInfoOpen=true; $("evInfo").classList.add("open");
+}
+function closeEvInfo(){ evInfoOpen=false; $("evInfo").classList.remove("open"); }
 function closeDbInfo(){ dbInfoOpen=false; $("dbInfo").classList.remove("open"); }
 setInterval(()=>{ if(scene==="title") refreshDaily(); },5000);
 for(const ms of [200,1000]) setTimeout(()=>{ if(scene==="title") refreshDaily(); },ms);   // 開いた直後から出す
@@ -5936,6 +5972,7 @@ document.addEventListener("keydown",e=>{
     else if(e.key==="Escape"){ e.preventDefault(); closeNameWin(); }
     return;
   }
+  if(evInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeEvInfo(); } return; }
   if(dbInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeDbInfo(); } return; }
   if(mtInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeMtInfo(e.key==="Enter"); } return; }
   if(wbInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeWbInfo(e.key==="Enter"); } return; }
@@ -8165,6 +8202,9 @@ function closeNews(){ newsOpen=false; $("news").classList.remove("open"); }
 $("newsBtn").addEventListener("click",openNews);
 $("newsClose").addEventListener("click",closeNews);
 $("dbInfoClose").addEventListener("click",closeDbInfo);
+$("evInfoClose").addEventListener("click",closeEvInfo);
+$("evInfo").addEventListener("click",e=>{ if(e.target===$("evInfo")) closeEvInfo(); });
+$("evNote").addEventListener("click",openEvInfo);
 $("mtInfoClose").addEventListener("click",()=>closeMtInfo(false)); $("mtInfoNo").addEventListener("click",()=>closeMtInfo(false)); $("mtInfoGo").addEventListener("click",()=>closeMtInfo(true));
 $("mtInfo").addEventListener("click",e=>{ if(e.target===$("mtInfo")) closeMtInfo(false); });
 $("wbInfoClose").addEventListener("click",()=>closeWbInfo(false)); $("wbInfoNo").addEventListener("click",()=>closeWbInfo(false)); $("wbInfoGo").addEventListener("click",()=>closeWbInfo(true));
@@ -10098,7 +10138,16 @@ const ART = {
 };
 for(const id in ART){ if(CROP[id]) CROP[id].art=ART[id]; }
 /* 絵の出し方: 描き起こしがあればそれを、無ければ絵文字を使う */
-const ico = c => c.art ? `<span class="cart">${c.art}</span>` : c.icon;
+/* 絵の中の id(グラデーションなど)を、描くたびに別の名前にする。同じ絵が見えない場所(閉じた窓など)にも残っていると、
+   ブラウザがそちらの定義を使ってしまい、色が消えて白っぽく見えるため */
+let svgUN=0;
+function svgU(h){
+  if(!h || h.indexOf('id="')<0) return h;
+  const n="-u"+(svgUN++), ids=new Set(); h.replace(/\bid="([^"]+)"/g,(m,x)=>{ ids.add(x); return m; });
+  for(const x of ids){ const e=x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); h=h.replace(new RegExp('\\bid="'+e+'"',"g"),`id="${x}${n}"`).replace(new RegExp("url\\(#"+e+"\\)","g"),`url(#${x}${n})`).replace(new RegExp('href="#'+e+'"',"g"),`href="#${x}${n}"`); }
+  return h;
+}
+const ico = c => c.art ? `<span class="cart">${svgU(c.art)}</span>` : c.icon;
 /* スマホではキーが使えないので、説明の文もボタンやタップの言い方にする: kb(パソコンの文, スマホの文) */
 const MOB = !!window.IS_MOBILE;
 const kb = (pc,m) => MOB ? m : pc;
@@ -10515,7 +10564,7 @@ const pMut = k => Math.min(MUT_MAX, effMut()*k), pSup = k => Math.min(SUP_MAX, e
 const rollMut = id => { const k=mutK(id); return hasSup(id) && Math.random()<pSup(k) ? 5 : (hasMut(id) && Math.random()<pMut(k) ? 3 : 0); };
 const cropQ = p => p.crop.sup ? 5 : 3;          // 実っている変異の作物の品質
 /* 品質 t の絵(変異は専用の絵) */
-const icoQ = (c,t) => t===5 && SUPER[c.id] ? `<span class="cart mut sup">${SUPER[c.id].art}</span>` : (t===3 && MUTANT[c.id] ? `<span class="cart mut">${MUTANT[c.id].art}</span>` : ico(c));
+const icoQ = (c,t) => t===5 && SUPER[c.id] ? `<span class="cart mut sup">${svgU(SUPER[c.id].art)}</span>` : (t===3 && MUTANT[c.id] ? `<span class="cart mut">${svgU(MUTANT[c.id].art)}</span>` : ico(c));
 
 
 /* 品質: 同じ作物をたくさん収穫すると、次から穫れるものの品質が上がる
@@ -14651,7 +14700,9 @@ function gachaFollowSec(box,el){
     if(!el.isConnected) return;
     const r=el.getBoundingClientRect(), br=box.getBoundingClientRect();
     const bottom=(r.top+r.bottom)/2 + el.offsetHeight/2 + 14;
-    if(bottom>br.bottom) box.scrollTop += bottom-br.bottom;
+    let d=bottom-br.bottom;   // >0: 下で見切れている / <0: 下に余白がある
+    if(d<0){ const fr=el.closest(".gright")||el.parentElement; d=Math.max(d, Math.min(0, fr.getBoundingClientRect().top-6-br.top)); }   // 余白があるときは上へ戻して、前の段を見せる(結果の枠の上端より上には戻さない)
+    if(d) box.scrollTop += d;
   });
 }
 /* 出てきた札が見えるところまでスクロールする。
@@ -14955,9 +15006,9 @@ const yzSwapGet = r => { const a=YZ_SWAP[r]||1e6; xAdd(S,"money",a); S.totalSale
 /* 絵: 新しい品は、金の縁と光の粒をつけた丸い台の上に描く */
 let yzArtN=0;
 function yzRich(c1,c2,body){
-  const id="yzg"+(yzArtN++);
-  return `<svg viewBox="0 0 32 32"><defs><radialGradient id="${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>`
-    +`<circle cx="16" cy="16" r="15" fill="url(#${id})" stroke="#d9a520" stroke-width="1.3"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#fff3b0" stroke-width=".5" opacity=".8"/>`
+  // 丸い台は色の違う円を重ねて描く(id を使うグラデーションは、同じ絵が見えない場所にもあると色が消えるため)
+  return `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="${c2}"/><circle cx="14.6" cy="13.8" r="11.6" fill="${c1}" opacity=".45"/><circle cx="13.6" cy="12.4" r="8" fill="${c1}" opacity=".55"/><circle cx="12.8" cy="11.4" r="4.6" fill="${c1}" opacity=".7"/>`
+    +`<circle cx="16" cy="16" r="15" fill="none" stroke="#d9a520" stroke-width="1.3"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#fff3b0" stroke-width=".5" opacity=".8"/>`
     +body+spk(5.6,6.4,2.2)+spk(26.6,24.8,1.8)+`</svg>`;
 }
 const YZA = {
@@ -16600,7 +16651,7 @@ DISHES.push(...BT_DISHES);
 const DISH = Object.fromEntries(DISHES.concat(ROSE_TEAS).map(d=>[d.id,d]));
 /* 料理の名前と絵は、ふつう・変異・超変異で別のもの(ふつうの料理は ☆ の段階でも同じ) */
 const dishName = (d,g) => g===5 ? d.n5 : g===3 ? d.n3 : d.name;
-const dishIco  = (d,g) => `<span class="cart">${d.art[g===5?2:g===3?1:0]}</span>`;
+const dishIco  = (d,g) => `<span class="cart">${svgU(d.art[g===5?2:g===3?1:0])}</span>`;
 const PREPS = [
   { id:"p_miso", out:"miso", ing:[["soy", 3], ["salt", 1]], upOut:"oldmiso", upIng:[["soy", 3], ["salt", 1]] },
   { id:"p_shoyu", out:"shoyu", ing:[["soy", 2], ["wheat", 1], ["salt", 1]], upOut:"oldshoyu", upIng:[["soy", 2], ["wheat", 1], ["skysalt", 1]] },
@@ -18951,7 +19002,7 @@ function debugStart2(){
   save();
 }
 function alive(){ if(kitN("fridge")>0){ fridgeKeep(); save(); } }
-return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
+return { fmtNum, numStr, fxInfo:()=>({ kyo:!!(S.goals && S.goals.kei), bara:baraSeen() }), yzPress:()=>yzPress(false), yzBtn:()=>({ on:yzHas("button"), gain:yzBtnGain(), auto:yzv("izumi") }), peek:()=>{ consumeInbox(); tick(); return tutState(); }, roseName:roseNameHTML, roseNamePlate, roseRowStyle, roseRowCls, nameDeco, drunkNow, ask:gAsk, tqBoost:()=>({ rose:(1+rgGurPct("sh")/100)*otsuMul("Z2"), sc:1+rgGurPct("pen")/100, min:1+rgGurPct("dial")/100 }), rose:(lv,n)=>{ roseGive(lv,n); S.roseIn=(S.roseIn||0)+Math.floor(n); save(); }, screwMul, charmLives, applyTheme, alive, themeScrewArt, enter, leave, onKey, summary, dailyGive, dailyNeji, dailySapLeft, dailyXmasLeft, xmasArt:()=>({ tree:btArt("xmas",5,0,200,200,140,226), cake:DISH.xmascake.art[0] }), wcPresentG, wcSelfGift, dailyOpen, btOpen, mtGive, mtInfoSeen:()=>!!S.mtInfoSeen, mtInfoMark:()=>{ S.mtInfoSeen=true; save(); }, wbInfoSeen:()=>!!S.wbInfoSeen, wbInfoMark:()=>{ S.wbInfoSeen=true; save(); }, dbInfoSeen:()=>!!S.dbInfoSeen, dbInfoMark:()=>{ S.dbInfoSeen=true; save(); }, debugUnlock, debugStart2, tutState, tutGive, tutGrow, tutSeed, tutSandbox, refreshRank, openModal, ownerId, useName, baraOn, baraLeft, baraSeen, debugStart5, debugStart6, debugStart3, debugStart4, wcDishes, wcUse, wcRefund, wcLabel, wcReceive, wcTaken, wcAllDishes:()=>Object.keys(DISH).filter(wcCanThrow), wcCropIds:()=>CROPS.filter(c=>!c.secret && SUPER[c.id]).map(c=>c.id), wcFarmNow:()=>({ m:Math.floor(S.money), h:Math.floor(S.totalHarvest||0) }),
   wcGoalPicks:()=>[
     { name:"不思議な肥料と摩訶不思議な肥料", ic:ico(GUR.mfert), give:()=>{ S.sfert=(S.sfert||0)+1; S.mfert=(S.mfert||0)+1; } },
     { name:GUR.bento.name, ic:ico(GUR.bento), give:()=>{ S.bento=(S.bento||0)+1; } },
