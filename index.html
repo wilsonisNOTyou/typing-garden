@@ -18,6 +18,30 @@
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<script>
+/* 見るだけモード(管理用): アドレスの最後に #peek=同期コード を付けて開くと、その人のクラウドの記録を この画面の中だけで見る。
+   ブラウザの記録には書き込まない(この画面のあいだだけ覚えて、閉じると消える)。データベースにも書き込まないので、
+   持ち主・開いている一覧・番付などは変わらず、本人の画面にも何も起きない。ほかのタブとの切り替えにも参加しない */
+(function(){
+  var PFX="typinggarden:", raw=null, h=(location.hash||"").replace(/%20/g,"").replace(/\s/g,""), m=/^#peek=([A-Za-z0-9]{16})$/.exec(h);
+  try{ raw=sessionStorage.getItem(PFX+"peek"); }catch(e){}
+  if(!m && !raw) return;
+  var o=null; try{ o=raw?JSON.parse(raw):null; }catch(e){}
+  window.PEEK = m ? { code:m[1].toUpperCase(), loading:true } : o;
+  if(!window.PEEK) return;
+  var ls; try{ ls=window.localStorage; }catch(e){ return; }
+  var mem=new Map(), d=window.PEEK.data||{};
+  Object.keys(d).forEach(function(k){ mem.set(PFX+k,String(d[k])); });
+  mem.set(PFX+"sync:noauto","1");
+  var P=Storage.prototype, g=P.getItem, s=P.setItem, r=P.removeItem, k=P.key, c=P.clear, L=Object.getOwnPropertyDescriptor(P,"length");
+  P.getItem=function(x){ return this===ls ? (mem.has(String(x))?mem.get(String(x)):null) : g.call(this,x); };
+  P.setItem=function(x,v){ if(this===ls) mem.set(String(x),String(v)); else s.call(this,x,v); };
+  P.removeItem=function(x){ if(this===ls) mem.delete(String(x)); else r.call(this,x); };
+  P.key=function(i){ if(this!==ls) return k.call(this,i); var a=Array.from(mem.keys()); return i<a.length?a[i]:null; };
+  P.clear=function(){ if(this===ls) mem.clear(); else c.call(this); };
+  Object.defineProperty(P,"length",{ configurable:true, get:function(){ return this===ls ? mem.size : L.get.call(this); } });
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
@@ -1235,6 +1259,9 @@ html.mobile .wc-bottom .wc-sm .kbdh, html.mobile .wc-panel .kbdh{display:none}
 html.mobile #screen-garden .wcmini{right:.5rem; bottom:max(.5rem, env(safe-area-inset-bottom)); z-index:41; padding:.35rem .8rem; font-size:.85rem}   /* スマホ: 右下に固定。お知らせより手前に出し、少し押しやすく */
 .bk-modal{position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; background:rgba(8,10,14,.7); cursor:pointer}
 .bk-modal.open{display:flex}
+.peekbar{position:fixed; left:0; right:0; top:0; z-index:9999; padding:.45rem 1rem; text-align:center; font-size:.9rem; color:#1a1408; background:#ffd24a; box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.peekbar .btn{margin-left:.6rem; padding:.15rem .8rem; font-size:.85rem}
+.peekbar.cover{bottom:0; display:flex; align-items:center; justify-content:center; font-size:1.1rem; background:rgba(20,16,8,.92); color:#ffe08a}
 #asInfo .as-code{margin:.6rem auto; width:fit-content; padding:.4rem 1.2rem; border:2px dashed var(--amber,#f5b942); border-radius:10px; font-size:1.5rem; letter-spacing:.18em; font-family:monospace; color:var(--amber,#f5b942); user-select:text}
 /* 小窓を開いているあいだは、うしろの画面をスクロールさせない。中の一覧の端まで来ても、うしろへ回さない(二重スクロールにしない) */
 html:has(.bk-modal.open), html:has(#screen-garden .modal.open){overflow:hidden}
@@ -4890,6 +4917,7 @@ try{
     firebase.initializeApp(firebaseConfig);
     db = firebase.database();
   }
+  if(window.PEEK){ const pdb=db; db=null; setTimeout(()=>peekStart(pdb),0); }   // 見るだけモード: データベースには書き込まない
 }catch(e){ db = null; }
 /* ==================== ここまで ==================== */
 
@@ -19688,6 +19716,28 @@ function closeAsInfo(){ asInfoOpen=false; $("asInfo").classList.remove("open"); 
 $("asInfoClose").addEventListener("click",closeAsInfo);
 $("asInfo").addEventListener("click",e=>{ if(e.target===$("asInfo")) closeAsInfo(); });
 setInterval(()=>{ syncAutoMaybe(); asInfoMaybe(); },60000);
+/* 見るだけモード: 読み込み(#peek=コード で開いたとき)と、上の帯 */
+function peekStart(pdb){
+  const P=window.PEEK, KEY="typinggarden:peek";
+  const end=()=>{ try{ sessionStorage.removeItem(KEY); }catch(e){} location.replace(location.pathname+location.search); };
+  const bar=document.createElement("div"); bar.className="peekbar"; document.body.appendChild(bar);
+  const say=(html,btn)=>{ bar.innerHTML=html+(btn?` <button type="button" class="btn">${btn}</button>`:""); const b=bar.querySelector("button"); if(b) b.addEventListener("click",end); };
+  if(P.loading){
+    bar.classList.add("cover"); say("👀 見るだけモード: 記録を読み込んでいます…");
+    if(!pdb){ say("👀 データベースにつながらないため、見るだけモードにできません","閉じる"); return; }
+    pdb.ref(SYNC_PATH+"/"+P.code).once("value").then(sn=>{
+      const v=sn.val();
+      if(!v || !v.data){ say(`👀 同期コード ${wcEsc(P.code)} の記録はありません`,"閉じる"); return; }
+      let data; try{ data=JSON.parse(b64dec(v.data)); }catch(e){ say("👀 記録を読めませんでした","閉じる"); return; }
+      try{ sessionStorage.setItem(KEY, JSON.stringify({ code:P.code, n:(v.who&&v.who.n)||"", h:(v.who&&v.who.h)||0, t:(v.meta&&v.meta.t)||0, data })); }
+      catch(e){ say("👀 記録が大きすぎて、見るだけモードで開けませんでした","閉じる"); return; }
+      location.replace(location.pathname+location.search);   // 読み込んだ記録で開き直す(アドレスからコードは消す)
+    }).catch(()=>say("👀 記録を読み込めませんでした","閉じる"));
+    return;
+  }
+  const t=P.t ? new Date(P.t) : null, when=t ? `${t.getMonth()+1}/${t.getDate()} ${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")}` : "";
+  say(`👀 見るだけモード: <b>${wcEsc(P.n||"名前なし")}</b>さんの記録${when?`(${when} の時点)`:""}。ここでの操作はどこにも保存されません`,"やめる");
+}
 /* 記録が消えても戻せるように: ホーム画面用のリンク(#sync=コード) */
 const syncLinkOf = code => location.origin+location.pathname+"#sync="+code;
 $("bkLinkCopy").addEventListener("click",()=>{ const v=$("bkLink").value, n=$("bkKeepNote"); try{ navigator.clipboard.writeText(v).then(()=>{ n.textContent="✅ リンクをコピーしました。iPhone は Safari、Android は Chrome で開いて、ホーム画面に追加してください"; },()=>{ $("bkLink").select(); n.textContent="リンクを選んだので、コピーしてください"; }); }catch(e){ $("bkLink").select(); } });
