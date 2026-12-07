@@ -4250,7 +4250,7 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
     </div>
     <div class="bk-keep" id="bkKeep" hidden>
       <p class="bk-p"><b>記録が消えても戻せるように</b>(iPhone のホーム画面から遊ぶ人に、とくにおすすめ)</p>
-      <p class="bk-p"><b>ホーム画面用のリンク</b>: このリンクを Safari で開いて、共有ボタン →「ホーム画面に追加」で追加し直すと、そのアイコンは記録が消えても開くだけで自動でつなぎ直します。<b>リンクにはコードが入っているので、人に渡さないでください</b></p>
+      <p class="bk-p"><b>ホーム画面用のリンク</b>: このリンクを開いて「ホーム画面に追加」で追加し直すと、そのアイコンは記録が消えても開くだけで自動でつなぎ直します(iPhone は Safari の共有ボタン →「ホーム画面に追加」、Android は Chrome の右上のメニュー →「ホーム画面に追加」)。<b>リンクにはコードが入っているので、人に渡さないでください</b></p>
       <div class="bk-foot" style="justify-content:flex-start; flex-wrap:wrap"><input class="bk-codein bk-link" id="bkLink" readonly><button class="btn" id="bkLinkCopy">リンクをコピー</button></div>
       <span class="bk-note" id="bkKeepNote"></span>
     </div>
@@ -19639,7 +19639,7 @@ $("bkSyncStart").addEventListener("click",()=>{ syncCode?syncStop():syncBegin();
 $("bkJoin").addEventListener("click",()=>syncJoin());
 /* 記録が消えても戻せるように: ホーム画面用のリンク(#sync=コード) */
 const syncLinkOf = code => location.origin+location.pathname+"#sync="+code;
-$("bkLinkCopy").addEventListener("click",()=>{ const v=$("bkLink").value, n=$("bkKeepNote"); try{ navigator.clipboard.writeText(v).then(()=>{ n.textContent="✅ リンクをコピーしました。Safari で開いて、ホーム画面に追加してください"; },()=>{ $("bkLink").select(); n.textContent="リンクを選んだので、コピーしてください"; }); }catch(e){ $("bkLink").select(); } });
+$("bkLinkCopy").addEventListener("click",()=>{ const v=$("bkLink").value, n=$("bkKeepNote"); try{ navigator.clipboard.writeText(v).then(()=>{ n.textContent="✅ リンクをコピーしました。iPhone は Safari、Android は Chrome で開いて、ホーム画面に追加してください"; },()=>{ $("bkLink").select(); n.textContent="リンクを選んだので、コピーしてください"; }); }catch(e){ $("bkLink").select(); } });
 /* 記録が空で始まったとき(はじめてのガイドの前)に、同期コードで戻せるか聞く */
 let srOpen=false;
 function syncRestoreAsk(){
@@ -19654,7 +19654,7 @@ $("syncRestore").addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.prevent
 let syncHashJoining=false;
 function syncHashJoin(){   // syncInit のあとに呼ぶ
   const m=/^#sync=([A-Za-z0-9]{16})$/.exec(location.hash||""); if(!m) return;
-  // ホーム画面のアプリとして開いたときだけ、アドレスからコードを消す。Safari などで開いたときは、そのまま「ホーム画面に追加」できるように残す
+  // ホーム画面のアプリとして開いたときだけ、アドレスからコードを消す。Safari・Chrome などで開いたときは、そのまま「ホーム画面に追加」できるように残す
   let app=false; try{ app = navigator.standalone===true || matchMedia("(display-mode: standalone)").matches; }catch(e){}
   if(app){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
   if(syncCode || !hasDB() || tabInactive) return;
