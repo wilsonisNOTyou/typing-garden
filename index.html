@@ -11741,6 +11741,7 @@ function roseRust(p,now){
   }
 }
 function tick(now=Date.now()){
+  if(window.PEEK){ S.lastTick=now; return; }   // 見るだけモード: 時間は進めない(本人が最後に保存した時点のまま見る)
   const last=S.lastTick;
   if(now>last){
     withReal(()=>tickFields(last,now));     // 練習用の畑の間も、本当の畑の時間を進める
@@ -12203,6 +12204,7 @@ const sgkFields  = () => FS().filter(f=>f[POST].obj==="sgk").length + FS().filte
 const minPerKey  = () => MIN_PER_KEY + crowFields() + sgkFields() + effMinute() + ev("C",3,30,0) + ev("C2",2,15,0);
 /* タイピングで得た時間を、水の効いている作物にまとめて足す */
 function applySkip(minutes,src="s"){   // src: s タイピングの時短 / k 庭の時計の料理
+  if(window.PEEK && src==="k") return 0;   // 見るだけモード: 農園の時計・からくり時計・留守番の柱時計でも進めない
   const now=Date.now();
   tick(now);
   let n=withReal(()=>skipFields(minutes,now,src));   // 本当の畑にも届ける
@@ -16800,7 +16802,7 @@ function buff3Now(){
 /* 魔法の冷蔵庫: ゲームを閉じていた間の分だけ、料理の効果とお弁当箱の時間をずらす */
 function fridgeKeep(){
   const now=Date.now(), gap=now-(S.aliveAt||now);
-  { const r=yzv("rusu")/100; if(r>0 && gap>20000) S.rusuMin=(S.rusuMin||0)+gap/60000*r; }   // 留守番の柱時計: 閉じていた時間の分を、次に農園を開いたときに進める
+  { const r=yzv("rusu")/100; if(r>0 && gap>20000 && !window.PEEK) S.rusuMin=(S.rusuMin||0)+gap/60000*r; } if(window.PEEK) S.rusuMin=0;   // 留守番の柱時計: 閉じていた時間の分を、次に農園を開いたときに進める
   if(((S.kit&&S.kit.fridge)||0)>0 && gap>20000){
     if(S.buff) S.buff.until+=gap;
     if(S.buff2) S.buff2.until+=gap;
