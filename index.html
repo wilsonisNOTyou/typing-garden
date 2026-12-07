@@ -19658,9 +19658,10 @@ function renderSyncState(){
 $("bkSyncStart").addEventListener("click",()=>{ if(syncCode){ lsSet("sync:noauto","1"); syncStop(); } else { lsDel("sync:noauto"); syncBegin(); } });
 $("bkJoin").addEventListener("click",()=>syncJoin());
 /* 自動でクラウドに控える: 同期していない人も、ある程度遊んだら記録をクラウドに控える(消えても同期コードで戻せるように)。
-   名前を決めた・累計収穫10以上・タイピングか TOEIC を1回以上遊んだ、のどれか。自分で同期をやめた人には自動で始めない */
+   名前を決めていて(名前がないと、なくしたときに探せないため)、累計収穫10以上かタイピング・TOEIC を1回以上遊んだ人。自分で同期をやめた人には自動で始めない */
 const syncAutoReady = () => {
-  if(playerName || lsGet("sync:played")==="1") return true;
+  if(!playerName) return false;
+  if(lsGet("sync:played")==="1") return true;
   try{ const st=JSON.parse(lsGet("stats")||"null"); if(st && st.plays>0) return true; }catch(e){}
   try{ if(Object.keys(tqStat||{}).length) return true; }catch(e){}
   try{ return Garden.wcFarmNow().h>=10; }catch(e){ return false; }
