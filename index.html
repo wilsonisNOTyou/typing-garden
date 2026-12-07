@@ -1235,6 +1235,7 @@ html.mobile .wc-bottom .wc-sm .kbdh, html.mobile .wc-panel .kbdh{display:none}
 html.mobile #screen-garden .wcmini{right:.5rem; bottom:max(.5rem, env(safe-area-inset-bottom)); z-index:41; padding:.35rem .8rem; font-size:.85rem}   /* スマホ: 右下に固定。お知らせより手前に出し、少し押しやすく */
 .bk-modal{position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; background:rgba(8,10,14,.7); cursor:pointer}
 .bk-modal.open{display:flex}
+#asInfo .as-code{margin:.6rem auto; width:fit-content; padding:.4rem 1.2rem; border:2px dashed var(--amber,#f5b942); border-radius:10px; font-size:1.5rem; letter-spacing:.18em; font-family:monospace; color:var(--amber,#f5b942); user-select:text}
 /* 小窓を開いているあいだは、うしろの画面をスクロールさせない。中の一覧の端まで来ても、うしろへ回さない(二重スクロールにしない) */
 html:has(.bk-modal.open), html:has(#screen-garden .modal.open){overflow:hidden}
 html:has(.bk-modal.open) body, html:has(#screen-garden .modal.open) body{overflow:hidden}
@@ -4161,6 +4162,20 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
   </div>
 </div>
 
+<div id="asInfo" class="bk-modal">
+  <div class="bk-panel">
+    <div class="bk-head"><h2>☁️ 記録をクラウドに控えました</h2><button class="btn bk-x" id="asInfoClose">閉じる ✕</button></div>
+    <p class="bk-p">ブラウザの記録は、データの削除や容量不足などで消えてしまうことがあります。そのときのために、記録をクラウドにも控えるようにしました。</p>
+    <p class="as-code" id="asCode"></p>
+    <ul class="news-list" style="line-height:1.8; padding-left:1.2rem">
+      <li>記録が消えても、この<b>同期コード</b>を入れれば戻せます。<b>スクリーンショットやメモで控えておいてください。</b></li>
+      <li>コードには記録が入っているので、人には渡さないでください。</li>
+      <li>別の端末でも遊びたいときは、その端末の「別端末と同期(K)」でこのコードを入れます。コードはあとからいつでも「別端末と同期」で見られます。</li>
+    </ul>
+    <p class="keynav"><b>Enter</b> / <b>Esc</b> 閉じる</p>
+  </div>
+</div>
+
 <div id="dbInfo" class="bk-modal">
   <div class="bk-panel">
     <div class="bk-head"><h2>🎁 日替わりのご褒美が始まりました</h2><button class="btn bk-x" id="dbInfoClose">閉じる ✕</button></div>
@@ -4250,7 +4265,7 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
     </div>
     <div class="bk-keep" id="bkKeep" hidden>
       <p class="bk-p"><b>記録が消えても戻せるように</b>(iPhone のホーム画面から遊ぶ人に、とくにおすすめ)</p>
-      <p class="bk-p"><b>ホーム画面用のリンク</b>: このリンクを Safari で開いて、共有ボタン →「ホーム画面に追加」で追加し直すと、そのアイコンは記録が消えても開くだけで自動でつなぎ直します。<b>リンクにはコードが入っているので、人に渡さないでください</b></p>
+      <p class="bk-p"><b>ホーム画面用のリンク</b>: このリンクを開いて「ホーム画面に追加」で追加し直すと、そのアイコンは記録が消えても開くだけで自動でつなぎ直します(iPhone は Safari の共有ボタン →「ホーム画面に追加」、Android は Chrome の右上のメニュー →「ホーム画面に追加」)。<b>リンクにはコードが入っているので、人に渡さないでください</b></p>
       <div class="bk-foot" style="justify-content:flex-start; flex-wrap:wrap"><input class="bk-codein bk-link" id="bkLink" readonly><button class="btn" id="bkLinkCopy">リンクをコピー</button></div>
       <span class="bk-note" id="bkKeepNote"></span>
     </div>
@@ -5201,6 +5216,7 @@ function show(name){
   if(prev!==name){ try{ window.scrollTo(0,0); }catch(e){} }   // 同じ画面のまま(ランキングのタブの切りかえなど)は、上に戻さない
   for(const k in screens) screens[k].classList.toggle("active",k===name);
   if(name!=="game") document.body.classList.remove("xmas-play");   // クリスマスの演出は、プレイ画面のあいだだけ
+  if(name==="title") setTimeout(()=>{ try{ asInfoMaybe(); }catch(e){} },600);   // 記録をクラウドに控えたお知らせ(一度だけ)
   document.body.classList.toggle("garden", name==="garden");
   if(!(mtOn() || mtRes)){ try{ Garden.applyTheme(); }catch(e){} }   // 料理の色(ホーム画面とタイピング)。対戦中は付けない
   if(name==="title"){ dbShown=""; refreshDaily(); refreshBara(true); refreshStatsLine(); refreshGardenStat(); syncOnTitle(); }
@@ -5972,6 +5988,7 @@ document.addEventListener("keydown",e=>{
     else if(e.key==="Escape"){ e.preventDefault(); closeNameWin(); }
     return;
   }
+  if(asInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeAsInfo(); } return; }
   if(evInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeEvInfo(); } return; }
   if(dbInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeDbInfo(); } return; }
   if(mtInfoOpen){ if(e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); closeMtInfo(e.key==="Enter"); } return; }
@@ -6484,6 +6501,7 @@ async function setPlayerName(name){
     playerName=name;
     try{ await store.set("playerName",name); }catch(e){}
     try{ localStorage.setItem("typinggarden:nameSet","1"); }catch(e){}
+    setTimeout(()=>syncAutoMaybe(),1500);
     await Garden.useName(name, old);   // 番付も同じ名前で載せる(前の名前の分は消す)
     refreshNameLine();
     return {ok:true, moved:!!old};
@@ -9610,6 +9628,7 @@ $("dictBackBtn").addEventListener("click",()=>show("title"));
 /* ---------- 全体統計(総プレイ回数・外したキー累計) ---------- */
 /* screws: 実際に外した個数(統計に数える) / toGarden: 農園に届けるキー */
 async function recordStats(screws, toGarden=screws, noMul=false){
+  setTimeout(()=>syncAutoMaybe(true),3000);   // 1回遊んだら、記録をクラウドに控える
   sendToGarden(gardenKeys, toGarden, 0, noMul); gardenKeys=0;
   wcGoalAdd("type",screws);
   // 端末ローカルにも記録(オフライン時のフォールバック用)
@@ -19393,6 +19412,7 @@ async function syncPush(force,urgent,handoff){
     }
     await base.child("data").set(b64enc(bundle));
     await base.child("meta").set({ t, by:syncDevice });
+    try{ let h=0; try{ h=Garden.wcFarmNow().h; }catch(e){} base.child("who").set({ n:(playerName||"").slice(0,20), h, t }).catch(()=>{}); }catch(e){}   // 名前から探せるように
     syncLastT=t; lsSet("sync:t",String(t));
     unsentSub(sent);
     renderSyncState();
@@ -19635,11 +19655,42 @@ function renderSyncState(){
   if(kp){ kp.hidden = !syncCode || syncPreparing; if(syncCode){ $("bkLink").value=syncLinkOf(syncCode); } }
   renderMGate();
 }
-$("bkSyncStart").addEventListener("click",()=>{ syncCode?syncStop():syncBegin(); });
+$("bkSyncStart").addEventListener("click",()=>{ if(syncCode){ lsSet("sync:noauto","1"); syncStop(); } else { lsDel("sync:noauto"); syncBegin(); } });
 $("bkJoin").addEventListener("click",()=>syncJoin());
+/* 自動でクラウドに控える: 同期していない人も、ある程度遊んだら記録をクラウドに控える(消えても同期コードで戻せるように)。
+   名前を決めていて(名前がないと、なくしたときに探せないため)、累計収穫10以上かタイピング・TOEIC を1回以上遊んだ人。自分で同期をやめた人には自動で始めない */
+const syncAutoReady = () => {
+  if(!playerName) return false;
+  if(lsGet("sync:played")==="1") return true;
+  try{ const st=JSON.parse(lsGet("stats")||"null"); if(st && st.plays>0) return true; }catch(e){}
+  try{ if(Object.keys(tqStat||{}).length) return true; }catch(e){}
+  try{ return Garden.wcFarmNow().h>=10; }catch(e){ return false; }
+};
+let syncAutoBusy=false;
+async function syncAutoMaybe(played){
+  if(played) lsSet("sync:played","1");
+  if(syncCode || syncAutoBusy || syncPreparing || syncHashJoining || !hasDB() || tabInactive || lsGet("sync:noauto")==="1") return;
+  if(document.visibilityState==="hidden" || window.nejiReplacing || (typeof srOpen!=="undefined" && srOpen)) return;
+  if(!syncAutoReady()) return;
+  syncAutoBusy=true;
+  try{ await syncBegin(); if(syncCode){ lsSet("sync:auto","1"); lsSet("sync:autoInfo","1"); asInfoMaybe(); } }catch(e){}
+  finally{ syncAutoBusy=false; }
+}
+/* 自動で控えたことを、トップ画面で一度だけ知らせる(コードを控えてもらう) */
+let asInfoOpen=false;
+function asInfoMaybe(){
+  if(lsGet("sync:autoInfo")!=="1" || !syncCode || scene!=="title" || asInfoOpen || document.querySelector(".bk-modal.open")) return;
+  lsSet("sync:autoInfo","0");
+  $("asCode").textContent=syncCode.replace(/(.{4})(?=.)/g,"$1 ");
+  asInfoOpen=true; $("asInfo").classList.add("open");
+}
+function closeAsInfo(){ asInfoOpen=false; $("asInfo").classList.remove("open"); }
+$("asInfoClose").addEventListener("click",closeAsInfo);
+$("asInfo").addEventListener("click",e=>{ if(e.target===$("asInfo")) closeAsInfo(); });
+setInterval(()=>{ syncAutoMaybe(); asInfoMaybe(); },60000);
 /* 記録が消えても戻せるように: ホーム画面用のリンク(#sync=コード) */
 const syncLinkOf = code => location.origin+location.pathname+"#sync="+code;
-$("bkLinkCopy").addEventListener("click",()=>{ const v=$("bkLink").value, n=$("bkKeepNote"); try{ navigator.clipboard.writeText(v).then(()=>{ n.textContent="✅ リンクをコピーしました。Safari で開いて、ホーム画面に追加してください"; },()=>{ $("bkLink").select(); n.textContent="リンクを選んだので、コピーしてください"; }); }catch(e){ $("bkLink").select(); } });
+$("bkLinkCopy").addEventListener("click",()=>{ const v=$("bkLink").value, n=$("bkKeepNote"); try{ navigator.clipboard.writeText(v).then(()=>{ n.textContent="✅ リンクをコピーしました。iPhone は Safari、Android は Chrome で開いて、ホーム画面に追加してください"; },()=>{ $("bkLink").select(); n.textContent="リンクを選んだので、コピーしてください"; }); }catch(e){ $("bkLink").select(); } });
 /* 記録が空で始まったとき(はじめてのガイドの前)に、同期コードで戻せるか聞く */
 let srOpen=false;
 function syncRestoreAsk(){
@@ -19654,7 +19705,7 @@ $("syncRestore").addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.prevent
 let syncHashJoining=false;
 function syncHashJoin(){   // syncInit のあとに呼ぶ
   const m=/^#sync=([A-Za-z0-9]{16})$/.exec(location.hash||""); if(!m) return;
-  // ホーム画面のアプリとして開いたときだけ、アドレスからコードを消す。Safari などで開いたときは、そのまま「ホーム画面に追加」できるように残す
+  // ホーム画面のアプリとして開いたときだけ、アドレスからコードを消す。Safari・Chrome などで開いたときは、そのまま「ホーム画面に追加」できるように残す
   let app=false; try{ app = navigator.standalone===true || matchMedia("(display-mode: standalone)").matches; }catch(e){}
   if(app){ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
   if(syncCode || !hasDB() || tabInactive) return;
@@ -20131,6 +20182,7 @@ refreshStatsLine();
 refreshGardenStat();
 syncInit();
 syncHashJoin();   // ホーム画面用のリンクから開いたとき
+setTimeout(()=>syncAutoMaybe(),5000);   // ある程度遊んでいれば、記録をクラウドに控える
 // 取り込みで読み直したときは、庭にいたなら庭に戻す
 try{
   if(sessionStorage.getItem("typinggarden:return")==="garden") openGarden();
@@ -21247,6 +21299,7 @@ function tqOneOk(){
 }
 /* ---- 結果 ---- */
 function tqFinish(){
+  setTimeout(()=>syncAutoMaybe(true),3000);
   setTimeout(()=>{ try{ if(!tqBara) Garden.refreshRank(); }catch(e){} },0);   // TOEIC の覚えた数の番付を更新する
   clearTimeout(tqTimer); tqHush(); tqPhase="result";
   if(tqBaseFmt){ tqFmt=tqBaseFmt; tqBaseFmt=null; }   // バラバラ: 選んだ出題形式に戻す
