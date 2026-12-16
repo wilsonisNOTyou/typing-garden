@@ -5262,20 +5262,23 @@ let osLives=0, osCharm=false;   // ノーミス勝負: 料理のお守りで続�
 const DB_LVS = { easy:0, normal:1, hard:2, "ta-easy":0, "ta-normal":1, "ta-hard":2 };
 const DB_TREE = ["bt_ume","bt_grape","bt_sugi"];   // 難易度ごとの大木(そのモードで届いた時間は、この木だけ10倍で育つ)
 const DB_TREEN = ["十年梅","三十年葡萄","百年杉"];
-const DB_KINDS = [["neji",25],["min",20],["fuyo",15],["rose",15],["mut",12],["sup",8],["own",5]];   // くじの重み(%)
-const DB_VAL = { min:[10,20,40], fuyo:[1,2,3], rose:[3,6,12], mut:[6,12,24], sup:[.6,1.2,2.4], own:[.5,1,2], neji:[10,20,40] };
+const DB_KINDS0 = [["neji",25],["min",20],["fuyo",15],["rose",15],["mut",12],["sup",8],["own",5]];   // くじの重み(%)。2026-12-16 まで
+const DB_KINDS = [["neji",22],["min",18],["fuyo",13],["rose",13],["mut",11],["sup",7],["own",4],["bt",9],["vil",3]];   // くじの重み(%)。大木の育つ速さ・村人の区画の速さを足した表
+const DB_NEW_FROM = "2026-12-17";   // この日から新しい表(その日のご褒美が途中で変わらないように、日付で切り替える)
+const dbKinds = day => day>=DB_NEW_FROM ? DB_KINDS : DB_KINDS0;
+const DB_VAL = { min:[10,20,40], fuyo:[1,2,3], rose:[3,6,12], mut:[6,12,24], sup:[.6,1.2,2.4], own:[.5,1,2], neji:[10,20,40], bt:[10,15,20], vil:[2,3,5] };
 const dbDay = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const xmasNow = (day=dbDay()) => day.slice(5,7)==="12";   // 12月(日本時間)
 function dbRand(seed){ let h=2166136261; for(const c of seed){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return ()=>{ h=(h+0x6D2B79F5)|0; let t=h; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
 function dailyBonus(day=dbDay()){
-  const r=dbRand("daily-bonus-"+day), sapTa=r()<.5, out={};
+  const r=dbRand("daily-bonus-"+day), sapTa=r()<.5, out={}, K=dbKinds(day);
   for(const g of ["sa","ta"]){
     const lv=Math.floor(r()*3), d=(g==="ta"?"ta-":"")+["easy","normal","hard"][lv];
     let kind="sap";
-    if((g==="ta")!==sapTa){ let x=r()*100; kind=(DB_KINDS.find(([,w])=>(x-=w)<0)||DB_KINDS[0])[0]; }
+    if((g==="ta")!==sapTa){ let x=r()*100; kind=(K.find(([,w])=>(x-=w)<0)||K[0])[0]; }
     out[d]={ kind, lv };
   }
-  const alt=DB_KINDS.filter(([k])=>k!=="fuyo"), aw=alt.reduce((a,[,w])=>a+w,0);   // 大木が開く前の代わり(苗木と腐葉土の代わりに出す)
+  const alt=K.filter(([k])=>k!=="fuyo"&&k!=="bt"), aw=alt.reduce((a,[,w])=>a+w,0);   // 大木が開く前の代わり(苗木・腐葉土・大木の育つ速さの代わりに出す)
   for(const d in out){ let x=r()*aw; out[d].alt=(alt.find(([,w])=>(x-=w)<0)||alt[0])[0]; }
   if(xmasNow(day)){   // 12月だけの3つ目: 残りのスコアアタック・タイムアタックのどれかに、クリスマスツリーの苗木
     const free=Object.keys(DB_LVS).filter(d=>!out[d]), d=free[Math.floor(r()*free.length)]; let x=r()*aw;
@@ -5288,7 +5291,7 @@ function myBonus(day){
   let open=false, bt=false; try{ open=Garden.dailyOpen(); bt=Garden.btOpen(); }catch(e){ return null; }   // 庭の記録がまだ読めないとき: 分からないので null
   if(!open) return {};
   const out=dailyBonus(day);
-  if(!bt) for(const d in out) if(out[d].kind==="sap" || out[d].kind==="fuyo" || out[d].kind==="xmas") out[d].kind=out[d].alt;
+  if(!bt) for(const d in out) if(out[d].kind==="sap" || out[d].kind==="fuyo" || out[d].kind==="bt" || out[d].kind==="xmas") out[d].kind=out[d].alt;
   return out;
 }
 const dbNeji = lv => { try{ return Garden.dailyNeji(lv); }catch(e){ return 0; } };
@@ -5301,6 +5304,8 @@ function dbLabel(b){
     : b.kind==="rose" ? `薔薇の種 ${x}個`
     : b.kind==="mut" ? `最後まで遊ぶと 変異しやすさ +${x}%`
     : b.kind==="sup" ? `最後まで遊ぶと 超変異しやすさ +${x}%`
+    : b.kind==="bt" ? `最後まで遊ぶと 大木の育つ速さ ×${x}`
+    : b.kind==="vil" ? `最後まで遊ぶと 村人の区画の速さ ×${x}`
     : `所持キーの ${x}%`;
 }
 /* タイトル: ご褒美の付いたモードを光らせて、中身を出す */
@@ -5375,6 +5380,8 @@ function dbPk(d,done){
   if(b && b.kind==="min") pk.a=DB_VAL.min[lv];
   if(b && b.kind==="mut") pk.m=DB_VAL.mut[lv]/100;
   if(b && b.kind==="sup") pk.s=DB_VAL.sup[lv]/100;
+  if(b && b.kind==="bt") pk.b=DB_VAL.bt[lv];
+  if(b && b.kind==="vil") pk.v=DB_VAL.vil[lv];
   return pk;
 }
 /* 最後まで遊んだ: 日替わりのご褒美を受け取る(結果画面に出す) */
@@ -7919,6 +7926,11 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-16", t:"日替わりのご褒美", items:[
+    "12月17日から、日替わりのご褒美の種類が2つ増えます",
+    "大木の育つ速さ: 最後まで遊ぶと、そのプレイで農園に届く時間は、すべての大木がイージー10倍・ノーマル15倍・ハード20倍で育ちます。難易度に対応した大木も、いつもの10倍ではなく、この倍率で育ちます",
+    "村人の区画の速さ: 最後まで遊ぶと、そのプレイで農園に届く時間は、村人の区画がイージー2倍・ノーマル3倍・ハード5倍で進みます",
+  ]},
   { d:"2026-12-04", t:"お知らせを農園の画面に出すか選べるようになりました", items:[
     "農園の左上の🔔(これまでのお知らせ)で、お知らせの種類ごとに農園の画面に出すかを選べるようになりました",
     "選べるのは「村人の収穫」「村人の収穫(変異・超変異)」「届いた分・進んだ分」「今日だけお店に並ぶ種」の4つです",
@@ -10642,7 +10654,7 @@ const effSell    = () => (1 + effVal("blackvelvet")/100) * ev("A",1.2,2,1) * yzS
 const effDouble  = () => Math.min(1, effVal("navyblue")/100 + ev("B",.2,1,0) + yzv("taiko")/100);            // 2個穫れる確率
 const effMinute  = () => effVal("browneyes");               // 1打の時短(分)
 const effGrowth  = () => (1 + effVal("redflash")/100) * ev("D",1.5,3,1);        // 成長の速さ(畑ぜんぶ)
-const effVilGrow = () => effGrowth() * (1 + effVal("yellowghost")/100) * ev("G",2,4,1) * (1+yzv("flag")/100);  // 村人の区画はさらに速い
+const effVilGrow = () => effGrowth() * (1 + effVal("yellowghost")/100) * ev("G",2,4,1) * (1+yzv("flag")/100) * (typeof dbVilMul==="number" ? dbVilMul : 1);   // 日替わりのご褒美: そのプレイで届く時間だけ(薔薇農家は料理と同じく対象外)  // 村人の区画はさらに速い
 const effWater   = () => effVal("whitewizard")*HOUR;        // 水やりの持続(ミリ秒)
 const effMut     = () => MUT_RATE + effVal("pinkprincess")/100 + ev("F",.05,.2,0) + dbMutAdd;  // 変異の確率(1% + 貴重品)
 const effSup     = () => SUP_RATE + effVal("pinkprincess")/1000 + ev("F",.005,.02,0) + dbSupAdd; // 超変異の確率(0.1% + 貴重品1個につき0.02%)
@@ -10908,8 +10920,9 @@ function btGrow(t,ms){
   t.fr=(t.fr||0)+ms;
   if(t.fr>=btReNeed(t)){ t.fr=0; t.ready=true; }
 }
-let dbTree=null, dbTree2=null, dbMutAdd=0, dbSupAdd=0;   // 日替わり: いま届いているプレイの大木(10倍)・変異・超変異の上乗せ
-const btRate = t => effGrowth()*(t.mul||1)*(t.id===dbTree||t.id===dbTree2?10:1);
+let dbTree=null, dbTree2=null, dbMutAdd=0, dbSupAdd=0, dbBtMul=1, dbVilMul=1;   // 日替わり: いま届いているプレイの大木(10倍)・変異・超変異の上乗せ・大木の育つ速さ・村人の区画の速さ
+// 大木の倍率: 難易度の木(10倍)とご褒美の大木の育つ速さは、大きいほうだけ。木守りの村人に任せた木は、村人の区画の速さをさらにかける
+const btRate = t => effGrowth()*(t.mul||1)*Math.max(t.id===dbTree||t.id===dbTree2?10:1, dbBtMul)*(kmOn(t)?dbVilMul:1);
 /* dt のうち、9マスのどれかに水が効いていた時間 */
 function btWetMs(fi,gi,last,now,cov){
   const f=S.fields[fi]; let w=0;
@@ -12280,6 +12293,8 @@ function dailyGive(kind,lv){
   else if(kind==="min") msg=`このプレイは1打の時短 +${[10,20,40][lv]}分で農園に届きます`;
   else if(kind==="mut") msg=`このプレイで実る作物は、変異しやすさ +${[6,12,24][lv]}%`;
   else if(kind==="sup") msg=`このプレイで実る作物は、超変異しやすさ +${[.6,1.2,2.4][lv]}%`;
+  else if(kind==="bt") msg=`このプレイで農園に届く時間は、大木が ×${DB_VAL.bt[lv]} で育ちます`;
+  else if(kind==="vil") msg=`このプレイで農園に届く時間は、村人の区画が ×${DB_VAL.vil[lv]} で進みます`;
   S.dbGot=(S.dbGot||0)+1;   // 実績: 日替わりのご褒美を受け取った回数
   save(); return msg;
 }
@@ -12304,7 +12319,8 @@ function consumeInbox(){
     const k=Math.max(0,Math.floor(Number(pk.k)||0)), a=Math.max(0,Number(pk.a)||0);
     const mm=Math.round(k*(minPerKey()+a)*otsuMul("Z3"));
     dbTree=BTS[pk.t] ? pk.t : null; dbTree2=BTS[pk.x] ? pk.x : null; dbMutAdd=Math.min(.24,Math.max(0,Number(pk.m)||0)); dbSupAdd=Math.min(.024,Math.max(0,Number(pk.s)||0));
-    try{ if(mm>0) n=Math.max(n,applySkip(mm)); }finally{ dbTree=null; dbTree2=null; dbMutAdd=0; dbSupAdd=0; }
+    dbBtMul=Math.min(20,Math.max(1,Number(pk.b)||1)); dbVilMul=Math.min(5,Math.max(1,Number(pk.v)||1));
+    try{ if(mm>0) n=Math.max(n,applySkip(mm)); }finally{ dbTree=null; dbTree2=null; dbMutAdd=0; dbSupAdd=0; dbBtMul=1; dbVilMul=1; }
     minutes+=mm; pkKeys+=k;
   }
   const nk=yzv("neko"), scr=nk ? Math.floor(screws*(1+nk/100)) : screws;   // 招き猫
