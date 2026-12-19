@@ -14805,7 +14805,8 @@ function renderGacha(){
   else if(gachaRes.length>1 && !gachaBusy()){   // 11連・111連がめくり終わったら(早送りでも): いちばんレアな札をいちばん上に
     let bi=0; gachaRes.forEach((x,i)=>{ if(RARITY_ORDER.indexOf(x.r)>RARITY_ORDER.indexOf(gachaRes[bi].r)) bi=i; });
     const box=body.querySelector(".gcards"), card=box && box.children[bi];
-    if(card){ const go=()=>{ if(card.isConnected) body.scrollTop += card.getBoundingClientRect().top - body.getBoundingClientRect().top - 8; }; go(); requestAnimationFrame(go); setTimeout(go,350); }
+    if(card && gachaRes.filter(x=>!x.extra).length<=1) gachaFollow(body,card,"auto");   // 1回引き(おかわりで2枚になった)は、札が見えていれば動かさない
+    else if(card){ const go=()=>{ if(card.isConnected) body.scrollTop += card.getBoundingClientRect().top - body.getBoundingClientRect().top - 8; }; go(); requestAnimationFrame(go); setTimeout(go,350); }
   }
   else if(gachaRes.length>1){
     const card=body.querySelector(".gcard.pop");
