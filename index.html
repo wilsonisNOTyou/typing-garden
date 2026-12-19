@@ -14905,7 +14905,7 @@ function megaHeroHTML(B){
 }
 function gachaBigHTML(){
   const B=gachaBig;
-  if(B.megaHTML) return B.megaHTML+gachaMemoHTML();
+  if(B.megaHTML) return gachaMemoHTML()+B.megaHTML;   // はじめて手に入れた品は、結果の上に
   const shown=B.groups.slice(0,B.stage);
   const secs=shown.map((g,i)=>{
     const ri=RARITY_ORDER.indexOf(g.r), last=i===shown.length-1 && !B.done;
@@ -14927,9 +14927,9 @@ function gachaBigHTML(){
           ${x.upg?'<span class="gextra">化けた!</span>':""}${x.isNew?'<span class="gnew">NEW</span>':""}<span class="gcnt">×${fmtNum(x.n)}</span></div>`; }).join("")+`</div></div>`
       : `<div class="gspot plain">今回は HR 以上・NEW はありませんでした。また挑戦しましょう</div>`;
   }
-  return `${B.mega?megaHeroHTML(B)+(B.done?gachaMemoHTML():""):""}<div class="gsum">
+  return `${B.mega?megaHeroHTML(B):""}${B.done?gachaMemoHTML():""}<div class="gsum">
     <div class="gsumtop">${fmtNum(B.n)}連の結果${B.extra?` ・ ガチャおかわり +${fmtNum(B.extra)}回`:""}${B.bonus?` ・ 種・食材おかわり +${fmtNum(B.bonus)}個`:""}${B.done?` ・ NEW ${B.newKinds}種${B.soldAll?` ・ 種の自動売却 +${fmtNum(B.soldAll)}キー`:""}`:" ・ 開封中…"}</div>
-    ${secs}${spot}${B.done && !B.mega?gachaMemoHTML():""}
+    ${secs}${spot}
   </div>`;
 }
 function gachaHTML(){
@@ -16556,7 +16556,7 @@ const roseTeaSeen = d => (S.harvestBy[d.rose]||0)>0 || Object.values(S.dishes[d.
 const dishesAll = () => DISHES.filter(d=>!d.bt && !d.ev).concat(ROSE_TEAS.filter(roseTeaSeen), DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev));   // 大木の料理はローズティーの後。期間限定の料理は一番下
 /* 料理図鑑: ローズティーは料理のあとに1行にまとめ、色のマスを ← → で選ぶ(シークレットは作ってから載る) */
 const TEA_BOOK = { id:"teabook", teabook:true, name:"ローズティー", icon:"🌹", eff:"M", ing:[], art:ROSE_TEAS[4].art };
-const DBK = () => DISHES.filter(d=>!d.bt && !d.ev).concat([TEA_BOOK], DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev && dishMadeAny(d)));   // 期間限定の料理は一番下(作ってはじめて載る)
+const DBK = () => DISHES.filter(d=>!d.bt && !d.ev).concat([TEA_BOOK], DISHES.filter(d=>d.bt), DISHES.filter(d=>d.ev));   // 期間限定の料理は一番下(作る前は ？？？)
 const teaCells = () => ROSE_TEAS.filter(d=>!d.one).flatMap(d=>[[d,0],[d,3],[d,5]]).concat(ROSE_TEAS.filter(d=>d.one).map(d=>[d,0]));
 const teaMadeQ = () => ({0:teaCells().some(([d,t])=>t===0&&(S.dishMade[d.id]||{})[0]), 3:teaCells().some(([d,t])=>t===3&&(S.dishMade[d.id]||{})[3]), 5:teaCells().some(([d,t])=>t===5&&(S.dishMade[d.id]||{})[5])});
 let teaCur=0;
@@ -16781,7 +16781,7 @@ const gradeName = g => g===5?"超変異":g===3?"変異":(g?QUALITY[g].mark:"ふ�
 const bookKeyOf = g => g===5?5:g===3?3:0;                   // 料理図鑑の3項目(ふつう・変異・超変異)
 const dishMin = g => Math.round(DISH_MIN[g]*(1+kitVal("pan")/100));
 const dishMinOf = (d,g) => { const m = d && d.min ? Math.round(d.min*(1+kitVal("pan")/100)) : dishMin(g); return d && d.rose ? Math.round(m*(1+rgGurPct("perf")/100)) : m; };   // 薔薇の香水瓶: ローズティーは長く効く   // 料理ごとに決まった時間があるもの(バラバラのローズティー)も、鉄のフライパンで延びる   // 効果の時間(分)。鉄のフライパンで延びる
-const fmtMin = m => m>=1440 ? `${m/1440}日`.replace("1日","24時間") : m>=60 ? `${m/60}時間` : `${m}分`;
+const fmtMin = m => { m=Math.round(m); if(m<60) return `${m}分`; if(m>1440 && m%1440===0) return `${m/1440}日`; const h=Math.floor(m/60), r=m%60; return `${h}時間${r?r+"分":""}`; };   // 1.0166…時間 のような端数にしない(61分 → 1時間1分)
 /* レシピの値段: 材料のうちいちばんレアなもので決まる(農園の色の料理は一律) */
 const RECIPE_COST = { N:1000, R:1000, SR:3000, HR:8000, UR:15000, GSR:30000 };
 const rarOf = id => { const x=itemOf(id); if(!x) return "N"; if(x.r) return x.r; return x.price>=500 ? "SR" : "R"; };   // 曜日の作物はレア度が無いので売値で
@@ -17739,7 +17739,7 @@ const BOOK_ALL = CROPS.filter(c=>!c.treasure).sort((a,b)=>a.price-b.price).conca
 let BOOK_CROPS = BOOK_ALL;   // 図鑑に並べるもの: 期間限定(イベント)の品は、手に入れてはじめて載る
 function bookCropsSync(){
   const cur=BOOK_CROPS[bookCur], up=c=>c.food && upOf(c.id);
-  BOOK_CROPS=BOOK_ALL.filter(c=>!c.ev || bookSeen(c) || (up(c) && bookSeen(up(c))));
+  BOOK_CROPS=BOOK_ALL;   // 期間限定の品も、手に入れる前から ？？？ として並べる(図鑑の数にも入る。実績のコンプリートには数えない)
   bookCur=Math.max(0,BOOK_CROPS.indexOf(cur));
 }
 /* ロール: 図鑑の品の分類。名前の下に並べ、検索窓にロールの名前を打つと、そのロールの品が全部出る */
