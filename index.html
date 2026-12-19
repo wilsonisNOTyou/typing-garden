@@ -17419,7 +17419,7 @@ function buyRecipe(id){
 
 /* ---- 料理図鑑(Space の2番目) ---- */
 let dbookCur=0, dbookTier=0;
-const dishesN = (ev=true) => DISHES.filter(d=>ev || !d.ev).length;   // 数える料理(実績では期間限定を数えない)
+const dishesN = (ev=true) => DISHES.filter(d=>!d.ev || (ev && dishMadeAny(d))).length;   // 数える料理(実績では期間限定を数えない。図鑑の表示では、作って図鑑に出てから数える)   // 数える料理(実績では期間限定を数えない)
 const dishBookGot = (ev=true) => DISHES.reduce((a,d)=>a+(d.ev && !ev?0:1)*[0,3,5].filter(t=>(S.dishMade[d.id]||{})[t]).length,0) + Object.values(teaMadeQ()).filter(Boolean).length;   // ローズティーは3項目
 const dishMadeAny = d => !!S.dishMade[d.id] && Object.keys(S.dishMade[d.id]).length>0;
 /* ---- 図鑑の検索: 名前の一部で絞り込む ----
@@ -17835,6 +17835,7 @@ function bookProgress(ev=true){   // ev: 期間限定の品も数えるか(図�
   let got=0, all=0;
   for(const c of BOOK_ALL){
     if(c.ev && !ev) continue;
+    if(c.ev && !(bookSeen(c) || (c.food && upOf(c.id) && bookSeen(upOf(c.id))))) continue;   // 期間限定の品は、図鑑に出てから数える(出ていない品を「残り」に数えない)
     if(c.rosebook){ for(const t of [0,3,5]){ all++; if(ROSE_ALL.some(r=>roseSeen(r.id,t))) got++; }   /* 薔薇は ふつう・変異・超変異 の3項目(どの色でもよい) */ continue; }
     if(c.bigtree){ for(const q of [0,3,5]){ all++; if(btBookQ(c.id,q)) got++; } continue; }   // 大木は ふつう・変異・超変異 の3項目
     if(c.food){ for(const f of [c, upOf(c.id)]){ if(!f) continue; all++; if(bookSeen(f)) got++; } continue; }
