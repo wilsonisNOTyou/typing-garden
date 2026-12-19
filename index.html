@@ -16781,7 +16781,7 @@ const gradeName = g => g===5?"超変異":g===3?"変異":(g?QUALITY[g].mark:"ふ�
 const bookKeyOf = g => g===5?5:g===3?3:0;                   // 料理図鑑の3項目(ふつう・変異・超変異)
 const dishMin = g => Math.round(DISH_MIN[g]*(1+kitVal("pan")/100));
 const dishMinOf = (d,g) => { const m = d && d.min ? Math.round(d.min*(1+kitVal("pan")/100)) : dishMin(g); return d && d.rose ? Math.round(m*(1+rgGurPct("perf")/100)) : m; };   // 薔薇の香水瓶: ローズティーは長く効く   // 料理ごとに決まった時間があるもの(バラバラのローズティー)も、鉄のフライパンで延びる   // 効果の時間(分)。鉄のフライパンで延びる
-const fmtMin = m => m>=1440 ? `${m/1440}日`.replace("1日","24時間") : m>=60 ? `${m/60}時間` : `${m}分`;
+const fmtMin = m => { m=Math.round(m); if(m<60) return `${m}分`; if(m>1440 && m%1440===0) return `${m/1440}日`; const h=Math.floor(m/60), r=m%60; return `${h}時間${r?r+"分":""}`; };   // 1.0166…時間 のような端数にしない(61分 → 1時間1分)
 /* レシピの値段: 材料のうちいちばんレアなもので決まる(農園の色の料理は一律) */
 const RECIPE_COST = { N:1000, R:1000, SR:3000, HR:8000, UR:15000, GSR:30000 };
 const rarOf = id => { const x=itemOf(id); if(!x) return "N"; if(x.r) return x.r; return x.price>=500 ? "SR" : "R"; };   // 曜日の作物はレア度が無いので売値で
