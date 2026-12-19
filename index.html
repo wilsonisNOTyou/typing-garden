@@ -14905,7 +14905,7 @@ function megaHeroHTML(B){
 }
 function gachaBigHTML(){
   const B=gachaBig;
-  if(B.megaHTML) return B.megaHTML+gachaMemoHTML();
+  if(B.megaHTML) return gachaMemoHTML()+B.megaHTML;   // はじめて手に入れた品は、結果の上に
   const shown=B.groups.slice(0,B.stage);
   const secs=shown.map((g,i)=>{
     const ri=RARITY_ORDER.indexOf(g.r), last=i===shown.length-1 && !B.done;
@@ -14927,9 +14927,9 @@ function gachaBigHTML(){
           ${x.upg?'<span class="gextra">化けた!</span>':""}${x.isNew?'<span class="gnew">NEW</span>':""}<span class="gcnt">×${fmtNum(x.n)}</span></div>`; }).join("")+`</div></div>`
       : `<div class="gspot plain">今回は HR 以上・NEW はありませんでした。また挑戦しましょう</div>`;
   }
-  return `${B.mega?megaHeroHTML(B)+(B.done?gachaMemoHTML():""):""}<div class="gsum">
+  return `${B.mega?megaHeroHTML(B):""}${B.done?gachaMemoHTML():""}<div class="gsum">
     <div class="gsumtop">${fmtNum(B.n)}連の結果${B.extra?` ・ ガチャおかわり +${fmtNum(B.extra)}回`:""}${B.bonus?` ・ 種・食材おかわり +${fmtNum(B.bonus)}個`:""}${B.done?` ・ NEW ${B.newKinds}種${B.soldAll?` ・ 種の自動売却 +${fmtNum(B.soldAll)}キー`:""}`:" ・ 開封中…"}</div>
-    ${secs}${spot}${B.done && !B.mega?gachaMemoHTML():""}
+    ${secs}${spot}
   </div>`;
 }
 function gachaHTML(){
