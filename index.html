@@ -3961,9 +3961,9 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
     <div class="panel savebox">
       <div class="phead"><h2>番付</h2><button class="sbtn xbtn" data-close style="margin-left:auto">閉じる ✕</button></div>
       <p id="g-rankNow"></p>
-      <p class="rk-desc">所持キー・累計獲得キー・累計収穫数・図鑑・料理図鑑・薔薇・実績の番付(ランキング)です。プレイヤー名で自動で載り、庭を出るたびに更新されます。名前を書きかえて Enter で、ランキングと番付の名前をまとめて変えられます。</p>
+      <p class="rk-desc">所持キー・累計獲得キー・累計収穫数・図鑑・料理図鑑・薔薇・実績の番付(ランキング)です。プレイヤー名で自動で載り、農園を出るたびに更新されます。名前を書きかえて Enter で、ランキングと番付の名前をまとめて変えられます。</p>
       <div class="rk-row">
-        <input id="g-rankName" class="rk-input" maxlength="10" placeholder="庭主の名前" autocomplete="off">
+        <input id="g-rankName" class="rk-input" maxlength="10" placeholder="農園主の名前" autocomplete="off">
         <div class="pfoot"><span class="note" id="g-rankNote"></span><button class="sbtn main" id="g-rankBtn">決める(Enter)</button></div>
       </div>
       <div class="tabs grk-tabs" id="g-rankTabs">
@@ -9767,7 +9767,7 @@ const CROPS = [
     lore:"キーボード農園で最初に抜かれるもの。引き抜くときの手応えがキーを外すのに似ていると言い出した者がいて、それ以来この農園では「一本目」と呼ばれている。" },
   { id:"potato", r:"N", name:"じゃがいも", icon:"🥔", cost:10, hours:12, price:26,
     desc:"半日で育つ。地味だが裏切らない。",
-    lore:"掘るまで何個ついているか分からない。期待しすぎず、がっかりもしない。庭仕事の心構えは全部こいつから教わった。" },
+    lore:"掘るまで何個ついているか分からない。期待しすぎず、がっかりもしない。畑仕事の心構えは全部こいつから教わった。" },
   { id:"tomato", r:"N", name:"トマト", icon:"🍅", cost:20, hours:24, price:55,
     unlock:{sales:100}, desc:"赤くなるまで一日。",
     lore:"一日かけて赤くなる。朝に植えて、夜にタイピングで時間を進めて、寝る前に収穫する。そういう生活リズムを作った元凶。" },
@@ -9802,7 +9802,7 @@ const CROPS = [
     lore:"重さのほとんどが水。水やりを一度でも切らすと、叩いたときの音でばれる。" },
   { id:"apple", day:4, name:"りんご", icon:"🍎", cost:340, hours:48, price:900,
     desc:"木曜限定。木になるものはこれだけ。",
-    lore:"この庭で唯一、木のまま実る。収穫のときだけ少し見上げることになる。" },
+    lore:"畑の中で、木のまま実る。収穫のときだけ、少し見上げることになる。" },
   { id:"kumquat", day:5, name:"金柑", icon:"🍊", cost:560, hours:64, price:1500,
     desc:"金曜限定。小さいのに値が張る。",
     lore:"金曜の夕方に穫れると値が跳ねる、という言い伝えがある。実際の売値は変わらない。" },
@@ -9831,7 +9831,7 @@ const CROPS = [
     lore:"葉の先がとがっていて、抜くときに手袋がいる。それでも短い日数で実るので人気がある。" },
   { id:"grape", r:"HR", gacha:true, name:"ぶどう", icon:"🍇", cost:0, hours:130, price:2200,
     desc:"ガチャ限定。房ごと実る。",
-    lore:"一粒ずつ数えた者がいる。数え終わる前に食べてしまい、結局この庭では誰も正確な数を知らない。" },
+    lore:"一粒ずつ数えた者がいる。数え終わる前に食べてしまい、結局この農園では誰も正確な数を知らない。" },
   { id:"dragonfruit", r:"UR", gacha:true, name:"ドラゴンフルーツ", icon:"🐉", cost:0, hours:150, price:6500,
     desc:"ガチャ限定。夜にだけ花が開く。",
     lore:"花が開くのは夜の数時間だけ。深夜テンションで畑を見に来た者だけが、その瞬間に出会える。" },
@@ -9882,7 +9882,7 @@ const CROPS = [
     lore:"小さな渦が、同じ形の渦でできている。見つめていると時間を忘れる。畑仕事が止まるので注意。" },
   { id:"shadowqueen", r:"GSR", gacha:true, name:"シャドークイーン", icon:"🌑", cost:0, hours:240, price:20000,
     desc:"シークレット。土の中で紫に染まる。",
-    lore:"掘り出すまで何色か分からない。切った瞬間の濃い紫を見るために、十日を待つ価値がある。" },
+    lore:"掘り出すまで何色か分からない。切った瞬間の濃い紫を見られるなら、十日待つのも惜しくない。" },
   /* ここから下は わくわくガチャでしか手に入らない作物(料理の材料) */
   { id:"rice", r:"N", gacha:true, waku:true, name:"稲", icon:"🌾", cost:0, hours:14, price:210,
     desc:"わくわくガチャ限定。料理の主食になる。",
@@ -9892,7 +9892,7 @@ const CROPS = [
     lore:"風が吹くと畑一面が波打つ。たった二十七区画でも、見渡すと地平線まで続いているような気がしてくる。" },
   { id:"soy", r:"N", gacha:true, waku:true, name:"大豆", icon:"🫘", cost:0, hours:12, price:180,
     desc:"わくわくガチャ限定。みそもしょうゆも、もとはこれ。",
-    lore:"畑の肉と呼ばれる。さやを振るとからからと鳴り、数を当てる遊びがこの庭でひそかに流行っている。" },
+    lore:"畑の肉と呼ばれる。さやを振るとからからと鳴り、数を当てる遊びがこの農園でひそかに流行っている。" },
   { id:"sugarcane", r:"N", gacha:true, waku:true, name:"さとうきび", icon:"🎋", cost:0, hours:20, price:270,
     desc:"わくわくガチャ限定。かじると甘い。",
     lore:"茎をかじると、ほんのり甘い汁が出る。休憩のたびに一本ずつ減っていくので、収穫量の計算がいつも合わない。" },
@@ -9916,7 +9916,7 @@ const CROPS = [
     lore:"地上には何も出てこない。香りだけを頼りに掘り当てる。キーボードの下に眠っていると知る者は少ない。" },
   { id:"negi", r:"R", gacha:true, waku:true, name:"ねぎ", icon:"🌿", cost:0, hours:34, price:520,
     desc:"わくわくガチャ限定。薬味にも主役にもなる。",
-    lore:"白いところと緑のところで、味も使い道もちがう。どちらが好きかで、庭の中でたまに言い争いが起きる。" },
+    lore:"白いところと緑のところで、味も使い道もちがう。どちらが好きかで、農園の中でたまに言い争いが起きる。" },
   { id:"cabbage", r:"R", gacha:true, waku:true, name:"キャベツ", icon:"🥬", cost:0, hours:36, price:560,
     desc:"わくわくガチャ限定。葉が何枚も重なった丸い玉。",
     lore:"一枚ずつはがしていくと、いつまでも終わらない気がしてくる。数えた者はまだいない。" },
@@ -9925,13 +9925,13 @@ const CROPS = [
     lore:"かじると、口の中から体じゅうへ熱が広がる。冬の畑仕事のお供に欠かせない。" },
   { id:"daikon", r:"SR", gacha:true, waku:true, name:"大根", icon:"⚪", cost:0, hours:68, price:1320,
     desc:"わくわくガチャ限定。まっすぐな白い根。",
-    lore:"抜くときの手応えが、キーを外すときによく似ている。この庭の者は、大根を抜くと少しうれしそうな顔をする。" },
+    lore:"抜くときの手応えが、キーを外すときによく似ている。この農園の者は、大根を抜くと少しうれしそうな顔をする。" },
   { id:"spinach", r:"SR", gacha:true, waku:true, name:"ほうれん草", icon:"🥬", cost:0, hours:64, price:1290,
     desc:"わくわくガチャ限定。濃い緑の葉物。",
     lore:"ゆでると驚くほど小さくなる。かごいっぱい穫ったのに、と毎回同じことを言う者がいる。" },
   { id:"chestnut", r:"HR", gacha:true, waku:true, name:"栗", icon:"🌰", cost:0, hours:110, price:2400,
     desc:"わくわくガチャ限定。いがの中の宝物。",
-    lore:"いがを踏まずに拾える者は、この庭に一人もいない。痛い思いをするたびに、甘さがひとしお増す。" },
+    lore:"いがを踏まずに拾える者は、この農園に一人もいない。痛い思いをするたびに、甘さがひとしお増す。" },
   { id:"tea", r:"HR", gacha:true, waku:true, name:"茶葉", icon:"🍵", cost:0, hours:100, price:2300,
     desc:"わくわくガチャ限定。若い緑の茶の葉。",
     lore:"摘みたての葉をもむと、畑じゅうに青い香りが立つ。休憩の時間が、いつのまにか長くなる。" },
@@ -9940,7 +9940,7 @@ const CROPS = [
     lore:"赤松の根元にしか生えないはずが、なぜかキーボードの上にも生えた。香りだけで、ごはんが三杯いける。" },
   { id:"coffee", r:"UR", gacha:true, waku:true, name:"コーヒー豆", icon:"☕", cost:0, hours:170, price:8800,
     desc:"わくわくガチャ限定。赤い実の中の豆。",
-    lore:"煎ると、庭じゅうが香ばしい香りに包まれる。夜のタイピングには、これが欠かせないという者も多い。" },
+    lore:"煎ると、農園じゅうが香ばしい香りに包まれる。夜のタイピングには、これが欠かせないという者も多い。" },
   { id:"miracle", r:"GSR", gacha:true, waku:true, name:"ミラクルフルーツ", icon:"🔴", cost:0, hours:220, price:17000,
     desc:"わくわくガチャ限定。味をふしぎに変える実。",
     lore:"ひと粒食べると、しばらくのあいだ、すっぱいものが甘く感じる。レモンを丸かじりする者が続出した。" },
@@ -9962,7 +9962,7 @@ const CROPS = [
     desc:"貴重品。白い魔法使いの帽子。", lore:"一度まいた水が、なかなか乾かなくなる。" },
   { id:"pinkprincess", r:"GHR", gacha:true, treasure:true, name:"ピンクプリンセス", icon:"👑", cost:0, hours:48, price:0,
     eff:{ key:"mutant", per:0.2, unit:"%", cap:10, text:"変異の確率 +0.2%・超変異の確率 +0.02%(最大 +10%・+1%)" },
-    desc:"貴重品。桃色の王冠。", lore:"この王冠のある庭では、作物がときどき思いもよらない姿で実る。" },
+    desc:"貴重品。桃色の王冠。", lore:"この王冠のある農園では、作物がときどき思いもよらない姿で実る。" },
   { id:"yellowghost", r:"GHR", gacha:true, treasure:true, name:"イエローゴースト", icon:"👻", cost:0, hours:48, price:0,
     eff:{ key:"vilgrowth", per:2, unit:"%", cap:200, text:"村人の畑の成長 +2%(最大 +200%)" },
     desc:"貴重品。黄色い幽霊。", lore:"畑の隅に立って、村人の手をそっと速める。怖がられているのか慕われているのか、誰も知らない。" },
@@ -10231,7 +10231,7 @@ const FOODS = [
   { id:"cream", r:"SR", food:true, name:"生クリーム", icon:"🥛", price:250, up:null, lore:"泡立てるほどにふくらむ。腕が疲れたころに、ちょうど角が立つ。",
     art:`<svg viewBox="0 0 32 32"><path d="M8 28h16l-2-13H10z" fill="#e8eef6"/><path d="M10 15c-2-1-2-4 0-5 0-3 3-4.6 6-4 1.4-2.6 5-2.4 6 .4 2.4.6 3 3.6 1 5-.4 2.2-2 3.6-4 3.6z" fill="#fffdf6"/><path d="M12 11c2 1 5 1 8-1" stroke="#e8e0d0" stroke-width="1" fill="none"/></svg>` },
   { id:"honey", r:"SR", food:true, name:"はちみつ", icon:"🍯", price:250, up:null, lore:"花から花へ、蜂が運んだ甘さ。スプーンですくうと、いつまでも糸を引く。" },
-  { id:"bacon", r:"SR", food:true, name:"ベーコン", icon:"🥓", price:250, up:null, lore:"焼く音だけで、庭じゅうの者が台所に集まってくる。" },
+  { id:"bacon", r:"SR", food:true, name:"ベーコン", icon:"🥓", price:250, up:null, lore:"焼く音だけで、農園じゅうの者が台所に集まってくる。" },
   { id:"beef", r:"HR", food:true, name:"牛肉", icon:"🥩", price:700, up:null, lore:"ごちそうの日にだけ登場する。焼き加減で、毎回ちょっとした議論になる。" },
   { id:"jersey", r:"HR", food:true, name:"高原の朝しぼり牛乳", icon:"🥛", price:200, up:"milk", lore:"高原の牧場で、朝いちばんにしぼった牛乳。ひと口で、遠くの草原の風が吹く。",
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff0c0" opacity=".28"/><path d="M11 3h10v4l3 4v16c0 1.6-1.2 2.6-2.6 2.6H10.6C9.2 29.6 8 28.6 8 27V11l3-4z" fill="#fffef6"/><path d="M8 18h16v6H8z" fill="#7fbf6a"/><path d="M9 18c3-3 5-1 7-3s4-2 8 1" stroke="#5a9a46" stroke-width="1" fill="none"/><path d="M5 4.4l0.45 1.15 1.15 0.45-1.15 0.45-0.45 1.15-0.45-1.15-1.15-0.45 1.15-0.45z" fill="#ffe27a" opacity="1"/><path d="M27 7.6l0.39 1.01 1.01 0.39-1.01 0.39-0.39 1.01-0.39-1.01-1.01-0.39 1.01-0.39z" fill="#ffe27a" opacity="1"/></svg>` },
@@ -10376,7 +10376,7 @@ const MUTANT = {
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#ffe4ee" opacity=".55"/><path d="M16 29C9 29 2 25 2.4 18.6c2.4 1.4 3.2.2 4.4 1.4.6-1.6 2-2 3.2-1.2L16 29z" fill="#6fae3e"/><path d="M16 29c7 0 13.6-4 13.2-10.4-2.4 1.4-3.2.2-4.4 1.4-.6-1.6-2-2-3.2-1.2L16 29z" fill="#6fae3e"/><path d="M4 20.6c3 3 7 6 12 7.6M28 20.6c-3 3-7 6-12 7.6" stroke="#a8d870" stroke-width=".8" fill="none"/><circle cx="16" cy="16" r="10.4" fill="#bfe394"/><path d="M20.2 16.0m-6.2 0a6.2 5.5 0 0 1 12.4 0z" fill="#c8e8a0" stroke="#f0a8c0" stroke-width=".9" transform="rotate(90 20.2 16.0)"/><path d="M17.3 20.0m-6.2 0a6.2 5.5 0 0 1 12.4 0z" fill="#c8e8a0" stroke="#f0a8c0" stroke-width=".9" transform="rotate(162 17.3 20.0)"/><path d="M12.6 18.5m-6.2 0a6.2 5.5 0 0 1 12.4 0z" fill="#c8e8a0" stroke="#f0a8c0" stroke-width=".9" transform="rotate(234 12.6 18.5)"/><path d="M12.6 13.5m-6.2 0a6.2 5.5 0 0 1 12.4 0z" fill="#c8e8a0" stroke="#f0a8c0" stroke-width=".9" transform="rotate(306 12.6 13.5)"/><path d="M17.3 12.0m-6.2 0a6.2 5.5 0 0 1 12.4 0z" fill="#c8e8a0" stroke="#f0a8c0" stroke-width=".9" transform="rotate(378 17.3 12.0)"/><path d="M18.9 17.5m-4.8 0a4.8 4.3 0 0 1 9.7 0z" fill="#d4eeac" stroke="#f4b0c8" stroke-width=".9" transform="rotate(118 18.9 17.5)"/><path d="M15.4 19.2m-4.8 0a4.8 4.3 0 0 1 9.7 0z" fill="#d4eeac" stroke="#f4b0c8" stroke-width=".9" transform="rotate(190 15.4 19.2)"/><path d="M12.8 16.5m-4.8 0a4.8 4.3 0 0 1 9.7 0z" fill="#d4eeac" stroke="#f4b0c8" stroke-width=".9" transform="rotate(262 12.8 16.5)"/><path d="M14.6 13.1m-4.8 0a4.8 4.3 0 0 1 9.7 0z" fill="#d4eeac" stroke="#f4b0c8" stroke-width=".9" transform="rotate(334 14.6 13.1)"/><path d="M18.4 13.7m-4.8 0a4.8 4.3 0 0 1 9.7 0z" fill="#d4eeac" stroke="#f4b0c8" stroke-width=".9" transform="rotate(406 18.4 13.7)"/><path d="M17.3 17.9m-3.5 0a3.5 3.1 0 0 1 6.9 0z" fill="#e0f2bc" stroke="#f8bcd2" stroke-width=".9" transform="rotate(146 17.3 17.9)"/><path d="M14.1 17.3m-3.5 0a3.5 3.1 0 0 1 6.9 0z" fill="#e0f2bc" stroke="#f8bcd2" stroke-width=".9" transform="rotate(236 14.1 17.3)"/><path d="M14.7 14.1m-3.5 0a3.5 3.1 0 0 1 6.9 0z" fill="#e0f2bc" stroke="#f8bcd2" stroke-width=".9" transform="rotate(326 14.7 14.1)"/><path d="M17.9 14.7m-3.5 0a3.5 3.1 0 0 1 6.9 0z" fill="#e0f2bc" stroke="#f8bcd2" stroke-width=".9" transform="rotate(416 17.9 14.7)"/><path d="M16.1 17.4m-2.1 0a2.1 1.9 0 0 1 4.2 0z" fill="#eef8d4" stroke="#fcc8dc" stroke-width=".9" transform="rotate(174 16.1 17.4)"/><path d="M14.6 16.1m-2.1 0a2.1 1.9 0 0 1 4.2 0z" fill="#eef8d4" stroke="#fcc8dc" stroke-width=".9" transform="rotate(264 14.6 16.1)"/><path d="M15.9 14.6m-2.1 0a2.1 1.9 0 0 1 4.2 0z" fill="#eef8d4" stroke="#fcc8dc" stroke-width=".9" transform="rotate(354 15.9 14.6)"/><path d="M17.4 15.9m-2.1 0a2.1 1.9 0 0 1 4.2 0z" fill="#eef8d4" stroke="#fcc8dc" stroke-width=".9" transform="rotate(444 17.4 15.9)"/><path d="M14.6 16c0-1.4 1.4-2 2.4-1.2.6.6.2 1.8-.8 1.8" stroke="#e890b0" stroke-width=".9" fill="none"/><path d="M25 4.6c-1.2-1.6-3-.8-2.4.6-1.4-.4-1.8 1.4-.4 1.8 1.4.4 2.6-.6 2.8-2.4zM25 4.6c1.2-1.6 3-.8 2.4.6 1.4-.4 1.8 1.4.4 1.8-1.4.4-2.6-.6-2.8-2.4z" fill="#ffd84a"/><path d="M25 4.4v2.6" stroke="#5a4a2a" stroke-width=".6"/></svg>` },
   ginger:{ name:"ぽかぽかしょうが", lore:"持つだけで手が温まり、湯気がゆらゆら立つ。冬のあいだ、懐に入れて歩く者がいる。",
     art:`<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#fff1e2"/><circle cx="16" cy="17" r="11" fill="#ffc890" opacity="0.45"/><g transform="translate(4 4) scale(0.75)"><path d="M5 20c0-3 2-5 5-5 1-3 4-4 6-2 2-3 6-3 7 0 3 0 5 3 4 6-1 4-5 5-8 4-2 3-6 3-8 1-3 1-6-1-6-4z" fill="#f0b060"/><path d="M9 18c2-1 4-1 6 0M17 15c1 2 3 3 5 3M11 23c2 .6 4 .4 5-.6" stroke="#c8803a" stroke-width=".9" fill="none"/></g><g transform="translate(2 0) scale(1 1)"><path d="M0 31v-9c0-3 1.4-5 3.6-5.4 1-2 3.4-2.4 4.6-.4 1.6.4 2.4 2 2 3.6L8.4 31z" fill="#e0483a"/><path d="M.4 26.6h8.4M.4 28.6h8.4" stroke="#ffffff" stroke-width=".9" stroke-dasharray="1.2 .8"/><path d="M8.2 16.2c1.6-.6 3 .4 2.6 2.4" stroke="#b8302a" stroke-width="1" fill="none"/></g><g transform="translate(30 0) scale(-1 1)"><path d="M0 31v-9c0-3 1.4-5 3.6-5.4 1-2 3.4-2.4 4.6-.4 1.6.4 2.4 2 2 3.6L8.4 31z" fill="#e0483a"/><path d="M.4 26.6h8.4M.4 28.6h8.4" stroke="#ffffff" stroke-width=".9" stroke-dasharray="1.2 .8"/><path d="M8.2 16.2c1.6-.6 3 .4 2.6 2.4" stroke="#b8302a" stroke-width="1" fill="none"/></g><path d="M11 10c-1.4-1.6 1.4-2.6 0-4.6M16 9c-1.4-1.6 1.4-2.6 0-4.6M21 10c-1.4-1.6 1.4-2.6 0-4.6" stroke="#ffffff" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M11 10c-1.4-1.6 1.4-2.6 0-4.6M16 9c-1.4-1.6 1.4-2.6 0-4.6M21 10c-1.4-1.6 1.4-2.6 0-4.6" stroke="#f0b080" stroke-width=".5" fill="none" stroke-linecap="round"/></svg>` },
-  daikon:{ name:"桜島大根", lore:"まんまるで、ひと抱えもある巨大な大根。抜くのに、庭じゅうの者の手が要る。",
+  daikon:{ name:"桜島大根", lore:"まんまるで、ひと抱えもある巨大な大根。抜くのに、農園じゅうの者の手が要る。",
     art:`<svg viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="12" ry="9.6" fill="#fbf8f0"/><path d="M8 19c3 2 13 2 16 0" stroke="#00000014" stroke-width="1" fill="none"/><path d="M16 30.6v1.4" stroke="#d8d0c0" stroke-width=".8"/><path d="M16 10C14 6 10 4 7 4M16 10V2M16 10c2-4 6-6 9-6" stroke="#5fa04a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M13 15h3M14 19h3M14.4 23h2.4" stroke="#00000018" stroke-width=".8"/></svg>` },
   spinach:{ name:"力こぶほうれん草", lore:"葉に力こぶのような盛り上がりがある。食べると力が出る、とのうわさ。",
     art:`<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#eaf6dc"/><g transform="translate(0 0) scale(1 1)"><path d="M15 22c-3 0-6-.4-8.4-1.6C4.6 19.4 4 17.6 4.4 15.6L5.6 9.4c.2-1.2 1-2 2.2-2 1.4 0 2.2 1 2 2.4L9.4 14c1-1.6 2.6-2.4 4.2-2 1.4.4 2 1.6 1.8 3z" fill="#3f8f3a"/><path d="M14.6 19.6c-2.8.2-5.6-.4-7.6-1.6M7.4 16l.8-6.4M10 14.6c1.4-.8 3-.8 4 .2" stroke="#9fd07a" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="7.6" cy="7.6" r="2.4" fill="#4fa04a"/></g><g transform="translate(32 0) scale(-1 1)"><path d="M15 22c-3 0-6-.4-8.4-1.6C4.6 19.4 4 17.6 4.4 15.6L5.6 9.4c.2-1.2 1-2 2.2-2 1.4 0 2.2 1 2 2.4L9.4 14c1-1.6 2.6-2.4 4.2-2 1.4.4 2 1.6 1.8 3z" fill="#3f8f3a"/><path d="M14.6 19.6c-2.8.2-5.6-.4-7.6-1.6M7.4 16l.8-6.4M10 14.6c1.4-.8 3-.8 4 .2" stroke="#9fd07a" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="7.6" cy="7.6" r="2.4" fill="#4fa04a"/></g><path d="M16 26C12 22 11.4 14 13 6.4c1.6-1.6 4.4-1.6 6 0 1.6 7.6 1 15.6-3 19.6z" fill="#4fa04a"/><path d="M16 25V8" stroke="#9fd07a" stroke-width=".8"/><path d="M16 26v4" stroke="#c8506a" stroke-width="2"/><path d="M14 30h4" stroke="#c8506a" stroke-width="1.6"/><path d="M2 4l2 1.6M5 1.6l.8 2M30 4l-2 1.6M27 1.6l-.8 2" stroke="#f0a020" stroke-width="1.1" stroke-linecap="round"/></svg>` },
@@ -10444,7 +10444,7 @@ const MUTANT = {
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11.5" fill="#ffe7a8" opacity=".5"/><path d="M16 9c-2-2-7-2-8.6 3C5.6 17.6 9 26 16 27c7-1 10.4-9.4 8.6-15C23 7 18 7 16 9z" fill="#ffb3b0"/><path d="M16 9c.6 4 .6 11-1 17.6" stroke="#f28a8a" stroke-width="1.2" fill="none"/><ellipse cx="11" cy="15" rx="2.6" ry="3.4" fill="#fff" opacity=".5"/><path d="M16 9c1.4-3 4.6-4.6 8.6-4-1.6 3.2-4.6 4.6-8.6 4z" fill="#6fb24a"/><path d="M18.6 6.8c.8-.8 2-.8 2.6 0 .6-.6 1.8-.4 2 .4" stroke="#e8f7d0" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M16 9c-1.4-2.6-4-3.6-6.6-3.2 1.2 2.4 3.4 3.4 6.6 3.2z" fill="#4f8a3a"/></svg>` },
   kiwi:{ name:"ひなどりキウイ", lore:"毛がふわふわで、くちばしと足がある。目を離すと、畑の中をよちよち歩きまわっている。",
     art:`<svg viewBox="0 0 32 32"><ellipse cx="15" cy="18" rx="10" ry="8.5" fill="#9a7042"/><g stroke="#7a5230" stroke-width="1" stroke-linecap="round"><path d="M8 14l-1.4-1M10.5 11.4l-.8-1.4M14 10.2V8.6M18 10.6l.8-1.4M22 13l1.2-1M7 19.6l-1.6.4M9 23.6l-1.2 1"/></g><ellipse cx="12" cy="15" rx="3" ry="2" fill="#b58a58"/><circle cx="21" cy="15.6" r="1.3" fill="#1d1109"/><circle cx="21.4" cy="15.2" r=".4" fill="#fff"/><path d="M24.2 17.2l5.6 2.2-5.2.6z" fill="#e8c26a"/><g stroke="#e8a23a" stroke-width="1.4" stroke-linecap="round"><path d="M12 26v3M12 29l-1.6.6M12 29l1.6.6M17 26v3M17 29l-1.6.6M17 29l1.6.6"/></g></svg>` },
-  melon:{ name:"宝の地図メロン", lore:"網目をよく見ると地図になっていて、×印がついている。場所はだいたい、この庭のどこかだ。",
+  melon:{ name:"宝の地図メロン", lore:"網目をよく見ると地図になっていて、×印がついている。場所はだいたい、この農園のどこかだ。",
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11" fill="#b9c77a"/><g stroke="#8a9a4e" stroke-width=".9" fill="none"><path d="M6 14c4 1 6-2 10-1s6 3 10 1"/><path d="M5.6 20c4-1 6 2 10 1s6-3 10-1"/><path d="M11 8c-1 4 2 6 1 10s-2 6-1 10"/><path d="M21 8c1 4-2 6-1 10s2 6 1 10"/></g><path d="M9 23c2-2 4-1 6-3s3-4 5-4" stroke="#7a5230" stroke-width="1.2" stroke-dasharray="1.6 1.4" fill="none" stroke-linecap="round"/><path d="M19.6 13.8l3 3M22.6 13.8l-3 3" stroke="#d9421f" stroke-width="1.8" stroke-linecap="round"/><path d="M16 7c.4-2 1.6-3.4 3.6-3.6" stroke="#6b8a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>` },
   pineapple:{ name:"王様パイン", lore:"葉は王冠、皮は赤いマント。かごに入れると、ほかの作物が少しだけ背筋を伸ばす。",
     art:`<svg viewBox="0 0 32 32"><path d="M8 17c-2 4-2 9 0 12h16c2-3 2-8 0-12z" fill="#b8322b"/><path d="M8.6 28.4c3-1 4.6-3.6 4.6-7.4M23.4 28.4c-3-1-4.6-3.6-4.6-7.4" stroke="#fff" stroke-width="1.4" stroke-dasharray="1 1.4" fill="none"/><ellipse cx="16" cy="19.5" rx="6.4" ry="8" fill="#e8b23a"/><g stroke="#b5832a" stroke-width=".9"><path d="M11 15l9 9M10.4 20l6 6M13 12.4l8.6 8.6M21 15l-9 9M21.6 20l-6 6M19 12.4l-8.6 8.6"/></g><path d="M9.5 11.8l1.4-6 3 3.6L16 3.5l2.1 5.9 3-3.6 1.4 6z" fill="#e3c341"/><g fill="#d9421f"><circle cx="16" cy="9" r="1"/><circle cx="12.2" cy="10" r=".7"/><circle cx="19.8" cy="10" r=".7"/></g></svg>` },
@@ -10480,7 +10480,7 @@ const MUTANT = {
     art:`<svg viewBox="0 0 32 32"><path d="M9 11c-3 2-3.6 7-2.6 11 1 4 3.6 6.6 6.2 6.6 1.4 0 2.2-.8 3.4-.8s2 .8 3.4.8c2.6 0 5.2-2.6 6.2-6.6 1-4 .4-9-2.6-11-2-1.4-4.4-.6-7-.6s-5-.8-7 .6z" fill="#8fd6f5"/><path d="M16 11v17" stroke="#5fb3e0" stroke-width="1.2" opacity=".8"/><path d="M10 14c-1.6 2.4-1.8 6-1 9" stroke="#e8fbff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M7.6 12.4l1.4 2 1.2-1.6 1.4 2 1.4-1.8 1.4 1.8 1.6-2 1.6 2 1.4-1.8 1.4 1.8 1.4-2 1.2 1.6 1.4-2" stroke="#fff" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M16 10.6c0-2.6 1.2-4.6 3.4-5.6" stroke="#4f8a3a" stroke-width="2" stroke-linecap="round" fill="none"/><g stroke="#fff" stroke-width=".9" stroke-linecap="round"><path d="M25 3.5v5M22.5 6h5M23.2 4.2l3.6 3.6M26.8 4.2l-3.6 3.6"/></g></svg>` },
   watermelon:{ name:"金魚鉢すいか", lore:"切ってみると、中はまるごと澄んだ水だった。赤い金魚が一匹、のんびり泳いでいる。食べるわけにもいかない。",
     art:`<svg viewBox="0 0 32 32"><path d="M3 14h26a13 13 0 0 1-26 0z" fill="#2f8a3a"/><path d="M5 14h22a11 11 0 0 1-22 0z" fill="#f2f7e6"/><path d="M6.6 14h18.8a9.4 9.4 0 0 1-18.8 0z" fill="#8fd6f5"/><path d="M9 17.6c2 .8 4 .8 6 0s4-.8 6 0" stroke="#e8fbff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".9"/><path d="M13 19.4c1.4-1.6 3.8-1.8 5.4-.4l2.2-1.4-.4 2.4.6 2.2-2.2-1.2c-1.6 1.4-4 1.2-5.6-.6z" fill="#ff6a3a"/><circle cx="14.4" cy="19.2" r=".5" fill="#1d1109"/><g fill="#e8fbff"><circle cx="11" cy="16.4" r=".7"/><circle cx="10.4" cy="14.8" r=".5"/></g><path d="M3 14h26" stroke="#2f8a3a" stroke-width="1.4"/></svg>` },
-  apple:{ name:"魔女のりんご", lore:"紫がかった皮に、誰かがひと口かじった跡がある。この庭で木になるのはりんごだけなのに、誰がかじったのかは誰も知らない。",
+  apple:{ name:"魔女のりんご", lore:"紫がかった皮に、誰かがひと口かじった跡がある。畑の誰に聞いても、かじったのは自分ではないと言う。",
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="18" r="11" fill="#c9a6ff" opacity=".3"/><path d="M16 10c-3-2.4-9-1.6-9.6 4.6C5.8 21 9.6 28 13.6 28c1 0 1.6-.6 2.4-.6s1.4.6 2.4.6c4 0 7.8-7 7.2-13.4C25 8.4 19 7.6 16 10z" fill="#6a1f6e"/><path d="M26 15.6c-1.4-.2-2.6.8-2.6 2.2s1.2 2.4 2.6 2.2c-.6 1.4-.4 2.6.6 3.4" fill="#fbf7ee"/><path d="M25.6 15.4c-1.6.2-2.6 1.2-2.6 2.6s1 2.4 2.4 2.6" stroke="#f0d8a8" stroke-width=".8" fill="none"/><ellipse cx="11" cy="15" rx="2" ry="3" fill="#a860b0" opacity=".8"/><path d="M16 10c0-2.4.6-4.4 2-6" stroke="#4a3020" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M17 7c2-1.6 4.4-1.8 6.4-1-1.6 1.8-4 2.4-6.4 1z" fill="#3f6b2c"/><g fill="#b98bf0"><circle cx="6" cy="8" r=".8"/><circle cx="27" cy="26" r=".7"/><circle cx="4" cy="22" r=".6"/></g></svg>` },
   kumquat:{ name:"風鈴金柑", lore:"実の中が空洞で、下に短冊が下がっている。風が吹くと、小さな実から思ったより澄んだ音が鳴る。",
     art:`<svg viewBox="0 0 32 32"><path d="M16 2.5v4" stroke="#7a5230" stroke-width="1.4"/><path d="M16 5c1.6-1.6 3.6-2 5.6-1.4-1.4 1.6-3.4 2-5.6 1.4z" fill="#4f8a3a"/><path d="M8.6 17.6C8.6 11 11.8 6.6 16 6.6s7.4 4.4 7.4 11z" fill="#f59a1e"/><path d="M8.6 17.6h14.8" stroke="#d9771a" stroke-width="1.6" stroke-linecap="round"/><path d="M11.4 12c.8-2 2.2-3.2 3.8-3.6" stroke="#ffd08a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M16 17.6v4" stroke="#d25a3c" stroke-width="1"/><circle cx="16" cy="16.8" r="1" fill="#d9771a"/><path d="M13.6 21.6h4.8l-.4 7.4h-4z" fill="#f7f0d8"/><path d="M14.6 23.6h2.8M14.6 25.6h2.4" stroke="#5a9ad8" stroke-width=".8"/><g stroke="#9fc8ea" stroke-width="1" stroke-linecap="round" fill="none"><path d="M5.6 13.6c-1 1.4-1 3.2 0 4.6"/><path d="M26.4 13.6c1 1.4 1 3.2 0 4.6"/></g></svg>` },
@@ -10510,7 +10510,7 @@ const SUPER = {
     art:`<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#fff6e0"/><path d="M0 22L8 10l5 6 5-9 6 8 3-3 5 6v14H0z" fill="#5f8a5a"/><path d="M0 26l7-6 6 4 6-5 7 5 6-3v11H0z" fill="#3f6a3a"/><path d="M25.0 11.0L30.6 11.0M23.8 15.5L28.6 18.3M20.5 18.8L23.3 23.6M16.0 20.0L16.0 25.6M11.5 18.8L8.7 23.6M8.2 15.5L3.4 18.3M7.0 11.0L1.4 11.0M8.2 6.5L3.4 3.7M11.5 3.2L8.7 -1.6M16.0 2.0L16.0 -3.6M20.5 3.2L23.3 -1.6M23.8 6.5L28.6 3.7" stroke="#ffd88a" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/><g transform="translate(0 0) rotate(0 16 30) scale(1)"><path d="M12 30c0-6 .6-12 1.4-18h5.2c.8 6 1.4 12 1.4 18z" fill="#f8f0dc"/><path d="M12.6 22c2 .6 4.6.6 6.8 0M12.8 26c2 .6 4.4.6 6.4 0" stroke="#00000022" stroke-width=".8"/><path d="M7 13c0-5 4-8 9-8s9 3 9 8c-3 .8-6 1.2-9 1.2S10 13.8 7 13z" fill="#8a5030"/></g><path d="M11.8 18.4c2.6 1.2 5.8 1.2 8.4 0" stroke="#c8a050" stroke-width="2.2" fill="none"/><path d="M12.6 17.6l1 1.8M14.6 18.2l1 1.8M16.6 18.4l1 1.8M18.6 18.2l1 1.6" stroke="#8a6a20" stroke-width=".6"/><path d="M12.2 19.6h2l-1.2 1.6h1.8l-1.4 1.8h1.6l-1.6 2" stroke="#ffffff" stroke-width="1" fill="none"/><path d="M18 19.8h2l-1.2 1.6h1.8l-1.4 1.8h1.6l-1.6 2" stroke="#ffffff" stroke-width="1" fill="none"/></svg>` },
   coffee:{ name:"時を止める豆", lore:"豆に時計の模様がある。飲むと、まわりの時間がゆっくりに見える。",
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#e8dcff" opacity="0.4"/><ellipse cx="16" cy="17" rx="9" ry="11" fill="#5a3a20"/><circle cx="16" cy="17" r="6.4" fill="#f4efe6"/><circle cx="16" cy="17" r="5.6" fill="none" stroke="#c8a050" stroke-width=".6"/><path d="M20.8 17.0l0.8 0.0" stroke="#5a3a20" stroke-width=".8"/><path d="M20.2 19.4l0.7 0.4" stroke="#5a3a20" stroke-width=".8"/><path d="M18.4 21.2l0.4 0.7" stroke="#5a3a20" stroke-width=".8"/><path d="M16.0 21.8l0.0 0.8" stroke="#5a3a20" stroke-width=".8"/><path d="M13.6 21.2l-0.4 0.7" stroke="#5a3a20" stroke-width=".8"/><path d="M11.8 19.4l-0.7 0.4" stroke="#5a3a20" stroke-width=".8"/><path d="M11.2 17.0l-0.8 0.0" stroke="#5a3a20" stroke-width=".8"/><path d="M11.8 14.6l-0.7 -0.4" stroke="#5a3a20" stroke-width=".8"/><path d="M13.6 12.8l-0.4 -0.7" stroke="#5a3a20" stroke-width=".8"/><path d="M16.0 12.2l-0.0 -0.8" stroke="#5a3a20" stroke-width=".8"/><path d="M18.4 12.8l0.4 -0.7" stroke="#5a3a20" stroke-width=".8"/><path d="M20.2 14.6l0.7 -0.4" stroke="#5a3a20" stroke-width=".8"/><path d="M16 17v-4M16 17l3 1.6" stroke="#5a3a20" stroke-width="1" stroke-linecap="round"/><path d="M5 4.4l0.45 1.15 1.15 0.45-1.15 0.45-0.45 1.15-0.45-1.15-1.15-0.45 1.15-0.45z" fill="#c8b0ff" opacity="1"/><path d="M27 4.4l0.45 1.15 1.15 0.45-1.15 0.45-0.45 1.15-0.45-1.15-1.15-0.45 1.15-0.45z" fill="#c8b0ff" opacity="1"/></svg>` },
-  miracle:{ name:"奇跡の実", lore:"ひと粒で、どんな味も最高の味に変わる。この実を巡って、庭じゅうで静かな争奪戦が起きた。",
+  miracle:{ name:"奇跡の実", lore:"ひと粒で、どんな味も最高の味に変わる。この実を巡って、農園じゅうで静かな争奪戦が起きた。",
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffe0f0" opacity="0.6"/><path d="M26.0 15.0L31.4 15.0M25.2 18.8L30.2 20.9M23.1 22.1L26.9 25.9M19.8 24.2L21.9 29.2M16.0 25.0L16.0 30.4M12.2 24.2L10.1 29.2M8.9 22.1L5.1 25.9M6.8 18.8L1.8 20.9M6.0 15.0L0.6 15.0M6.8 11.2L1.8 9.1M8.9 7.9L5.1 4.1M12.2 5.8L10.1 0.8M16.0 5.0L16.0 -0.4M19.8 5.8L21.9 0.8M23.1 7.9L26.9 4.1M25.2 11.2L30.2 9.1" stroke="#ffd84a" stroke-width="1" stroke-linecap="round" opacity="0.65"/><path d="M5 26c0-3 5-4 11-4s11 1 11 4-5 4-11 4-11-1-11-4z" fill="#8a2a6a"/><path d="M6 25.4c3 1.4 17 1.4 20 0" stroke="#f4c542" stroke-width=".8" fill="none"/><circle cx="5.4" cy="26.4" r=".9" fill="#f4c542"/><circle cx="26.6" cy="26.4" r=".9" fill="#f4c542"/><ellipse cx="16" cy="4.6" rx="5" ry="1.4" fill="none" stroke="#ffe27a" stroke-width="1.2"/><path d="M16 10V7.6" stroke="#6a5030" stroke-width="1"/><ellipse cx="18.6" cy="8.4" rx="2.4" ry="1" fill="#4f9a3a" transform="rotate(-20 18.6 8.4)"/><ellipse cx="16" cy="16.4" rx="5.2" ry="7" fill="#ff2a4a"/><ellipse cx="14.2" cy="13.6" rx="1.6" ry="2.6" fill="#ffffff" opacity=".6"/><ellipse cx="16" cy="16.4" rx="5.2" ry="7" fill="none" stroke="#ffd0dc" stroke-width=".6"/><path d="M5 6.4l0.45 1.15 1.15 0.45-1.15 0.45-0.45 1.15-0.45-1.15-1.15-0.45 1.15-0.45z" fill="#ffffff" opacity="1"/><path d="M27 7.4l0.45 1.15 1.15 0.45-1.15 0.45-0.45 1.15-0.45-1.15-1.15-0.45 1.15-0.45z" fill="#ffffff" opacity="1"/><path d="M16 29l0.28 0.72 0.72 0.28-0.72 0.28-0.28 0.72-0.28-0.72-0.72-0.28 0.72-0.28z" fill="#ffffff" opacity="1"/></svg>` },
   rice:{ name:"天照の稲穂", lore:"穂が朝日のように光り、夜の畑まで明るくする。この稲が実った日は、誰も明かりをつけない。",
     art:`<svg viewBox="0 0 32 32"><circle cx="16" cy="14" r="14" fill="#fff0a0" opacity=".45"/><ellipse cx="23.4" cy="14.0" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(90 23.4 14.0)"/><ellipse cx="26.0" cy="14.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(90 26.0 14.0)"/><ellipse cx="28.4" cy="14.0" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(90 28.4 14.0)"/><ellipse cx="22.4" cy="17.7" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(120 22.4 17.7)"/><ellipse cx="24.7" cy="19.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(120 24.7 19.0)"/><ellipse cx="26.7" cy="20.2" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(120 26.7 20.2)"/><ellipse cx="19.7" cy="20.4" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(150 19.7 20.4)"/><ellipse cx="21.0" cy="22.7" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(150 21.0 22.7)"/><ellipse cx="22.2" cy="24.7" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(150 22.2 24.7)"/><ellipse cx="16.0" cy="21.4" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(180 16.0 21.4)"/><ellipse cx="16.0" cy="24.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(180 16.0 24.0)"/><ellipse cx="16.0" cy="26.4" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(180 16.0 26.4)"/><ellipse cx="12.3" cy="20.4" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(210 12.3 20.4)"/><ellipse cx="11.0" cy="22.7" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(210 11.0 22.7)"/><ellipse cx="9.8" cy="24.7" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(210 9.8 24.7)"/><ellipse cx="9.6" cy="17.7" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(240 9.6 17.7)"/><ellipse cx="7.3" cy="19.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(240 7.3 19.0)"/><ellipse cx="5.3" cy="20.2" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(240 5.3 20.2)"/><ellipse cx="8.6" cy="14.0" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(270 8.6 14.0)"/><ellipse cx="6.0" cy="14.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(270 6.0 14.0)"/><ellipse cx="3.6" cy="14.0" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(270 3.6 14.0)"/><ellipse cx="9.6" cy="10.3" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(300 9.6 10.3)"/><ellipse cx="7.3" cy="9.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(300 7.3 9.0)"/><ellipse cx="5.3" cy="7.8" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(300 5.3 7.8)"/><ellipse cx="12.3" cy="7.6" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(330 12.3 7.6)"/><ellipse cx="11.0" cy="5.3" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(330 11.0 5.3)"/><ellipse cx="9.8" cy="3.3" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(330 9.8 3.3)"/><ellipse cx="16.0" cy="6.6" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(360 16.0 6.6)"/><ellipse cx="16.0" cy="4.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(360 16.0 4.0)"/><ellipse cx="16.0" cy="1.6" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(360 16.0 1.6)"/><ellipse cx="19.7" cy="7.6" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(390 19.7 7.6)"/><ellipse cx="21.0" cy="5.3" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(390 21.0 5.3)"/><ellipse cx="22.2" cy="3.3" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(390 22.2 3.3)"/><ellipse cx="22.4" cy="10.3" rx="1.30" ry="2.08" fill="#ffd23a" transform="rotate(420 22.4 10.3)"/><ellipse cx="24.7" cy="9.0" rx="1.15" ry="1.84" fill="#ffd23a" transform="rotate(420 24.7 9.0)"/><ellipse cx="26.7" cy="7.8" rx="1.00" ry="1.60" fill="#ffd23a" transform="rotate(420 26.7 7.8)"/><circle cx="16" cy="14" r="5.4" fill="#fffdf0" stroke="#e8a81a" stroke-width="1.2"/><circle cx="16" cy="14" r="2.6" fill="#ffe27a"/><path d="M16 19.6V31" stroke="#c9a43a" stroke-width="1.8"/></svg>` },
@@ -10708,7 +10708,7 @@ const LORE_Q = {
   truffle: ["掘り当てるまでの時間が短くなった。香りが、前より強く呼んでいる。",
          "削った薄片が光を通す。香りだけで、畑の端から端まで歩けそうだ。"],
   carrot:     ["十本抜いたあたりで、抜く角度がわかってくる。そうして穫れたにんじんは、先までまっすぐ伸びている。",
-               "百本目を越えると、土の上からでも太さがわかる。この庭の者はこれを「一本目の完成形」と呼ぶ。"],
+               "百本目を越えると、土の上からでも太さがわかる。この農園の者はこれを「一本目の完成形」と呼ぶ。"],
   potato:     ["掘るたびに数が揃ってくる。裏切らないうえに、期待にも応え始めた。",
                "皮まで薄く、形が丸い。百回掘った手にしか見えない芋のつき方がある。"],
   tomato:     ["赤みにむらがない。一日の水やりを十回繰り返すと、トマトも生活リズムを覚えるらしい。",
@@ -10760,11 +10760,11 @@ const LORE_Q = {
   olive:      ["実が締まり、搾れる油が増えた。",
                "百個目。金色の油はますます澄み、もったいなさもますます増した。"],
   bluemoon:   ["青の光が強くなり、夜の畑で目印になる。",
-               "百粒目。摘んでも数秒だけ光が残る。その数秒のために十日を待つ。"],
+               "百粒目。摘んでも数秒だけ光が残る。その数秒を見るために、九日近く待つ。"],
   sunlemon:   ["酸味が澄み、香りが遠くまで届くようになった。",
                "百個目。切った瞬間、本当に部屋が明るくなる。もう誰も気のせいだとは言わない。"],
   chili:      ["色が濃くなり、香りだけで辛さが分かるようになった。",
-               "百本目。触れずに収穫する方法を、この庭の者は自然と身につけている。"],
+               "百本目。触れずに収穫する方法を、この農園の者は自然と身につけている。"],
   cucumber:   ["曲がりが減り、太さが揃ってきた。並べると気持ちがいい。",
                "水を切らさなかった日数が、そのまま真っ直ぐさになる。百本並べても一本も曲がっていない。"],
   broccoli:   ["粒が締まって、房の形が丸くなった。",
@@ -10774,7 +10774,7 @@ const LORE_Q = {
   pineapple:  ["葉の反りが揃い、香りが強くなった。",
                "切り口から蜜がにじむ。短い日数で、ここまで甘くできることを誰も信じない。"],
   grape:      ["粒の大きさが揃い、房がずっしりしている。",
-               "先端の粒まで甘い。百房目にして、この庭の名物と呼ばれるようになった。"],
+               "先端の粒まで甘い。百房目にして、この農園の名物と呼ばれるようになった。"],
   dragonfruit:["花の咲く時刻が読めるようになってきた。",
                "夜に畑へ出るのが習慣になった頃、実の赤が深くなっていることに気づく。"],
   lychee:     ["殻が薄く、月の光をよく通すようになった。",
@@ -10784,7 +10784,7 @@ const LORE_Q = {
   romanesco:  ["渦の巻きが細かく、深くなった。",
                "百株目。渦の奥にまだ渦がある。見つめる時間が一番長い作物。"],
   shadowqueen:["紫が濃くなり、皮まで艶が出た。",
-               "百個目。掘り出した瞬間に黒く光る。この庭の最後の到達点。"],
+               "百個目。掘り出した瞬間に黒く光る。ここまで育てた者は、この農園にも数えるほどしかいない。"],
 };
 
 /* じょうろ(水が保つ時間) */
@@ -12733,7 +12733,7 @@ function renderInfo(){
   if(p.bt!=null && field().bt && field().bt[p.bt]){ const r=btInfo(selKey,p); $("g-infoBig").innerHTML=r.big; $("g-infoSub").innerHTML=r.sub.join("<br>"); return; }
   if(p.s==="post"){
     big=`${selKey} ・ 案山子置き場`;
-    if(p.obj==="rsk"){ sub.push("薔薇でできた案山子がこの畑を見張っています(庭を開いているあいだ薔薇が1分で咲く・カラスが来ない)"); sub.push("6 で薔薇でできた案山子を持って押すと、手持ちに戻ります"); }
+    if(p.obj==="rsk"){ sub.push("薔薇でできた案山子がこの畑を見張っています(農園を開いているあいだ薔薇が1分で咲く・カラスが来ない)"); sub.push("6 で薔薇でできた案山子を持って押すと、手持ちに戻ります"); }
     else if(p.obj==="ssk"){ sub.push("超シゴデキ案山子がこの畑を見張っています(カラスが来ない・1打の時短+5分・水やりが自動)"); sub.push("6 で超シゴデキ案山子を持って押すと、手持ちに戻ります"); }
     else if(p.obj==="sgk"){ sub.push("シゴデキ案山子がこの畑を見張っています(カラスが来ない・1打の時短+3分・水やりが自動)"); sub.push("6 でシゴデキ案山子を持って押すと、手持ちに戻ります"); }
     else if(p.obj){ sub.push("🧑‍🌾 案山子がこの畑を見張っています(カラスが来ない・1打の時短+1分)"); sub.push("6 で案山子を持って押すと、手持ちに戻ります"); }
@@ -15014,7 +15014,7 @@ const RG_GHR = [
   { k:"hr", id:"rg:half_hr", lore:"握っていると、遠くで誰かが同じ種を握っているような温かさがある。", name:"薇の種", art:CROP.rose_hr.art, desc:"ふたつに割れた種の、もう片方。ひとりでは咲けず、ひとりで実ると消えてしまう。息の合う片割れがすぐそばにいれば……", n:()=>S.seeds.rose_hr||0,
     give:()=>{ S.seeds.rose_hr=(S.seeds.rose_hr||0)+1; return `${ico(CROP.rose_hr)} 薇の種を手に入れました。どこかに、この種の片割れがいるらしい……`; } },
   { k:"rsk", id:"rg:rsk", lore:"薔薇の蔓で編んだ案山子。カラスより先に、蜂が寄ってくる。", name:"薔薇でできた案山子", art:RSKA.art, desc:"P(案山子置き場)に置くと、農園を開いているあいだ、その畑の水が効いている薔薇が1分で咲きます。カラスも来ません", n:()=>(S.objs.rsk||0)+FS().filter(f=>f[POST].obj==="rsk").length,
-    give:()=>{ S.objs.rsk=(S.objs.rsk||0)+1; S.objSel="rsk"; return `${ico(RSKA)} 薔薇でできた案山子を手に入れました! ${kb("設置(6)","設置")}で畑の P に置くと、庭を開いているあいだ、その畑の薔薇が1分で咲きます`; } },
+    give:()=>{ S.objs.rsk=(S.objs.rsk||0)+1; S.objSel="rsk"; return `${ico(RSKA)} 薔薇でできた案山子を手に入れました! ${kb("設置(6)","設置")}で畑の P に置くと、農園を開いているあいだ、その畑の薔薇が1分で咲きます`; } },
   { k:"rfv", id:"rg:rfv", lore:"毎朝、薔薇に名前で呼びかける。返事をした薔薇から咲くらしい。", name:"薔薇農家", art:RFV.art, desc:"持ち物の薔薇の種を、1人につき3区画で植えて育て、咲いたら持ち物に入れてくれます(ふつうの畑と同じ速さ)", n:()=>S.roseVil||0,
     give:()=>{ S.roseVil=(S.roseVil||0)+1; S.objSel="rfvil"; return `${ico(RFV)} 薔薇農家が来てくれました! ${kb("設置(6)","設置")}で区画を任せると、持ち物の薔薇の種を${RF_SLOTS}区画で育ててくれます`; } },
   { k:"rkam", id:"rg:rkam", lore:"燃やしているのは薪ではなく、散った花びら。煙まで甘い。", name:"薔薇のかまど", art:RKAMA.art, desc:'好きな色の薔薇の花びらを、ホーム画面・農園・タイピングに舞わせます(2つ目からは 100,000キー に替わります)', n:()=>S.rkam||0,
@@ -16183,21 +16183,21 @@ const DISHES = [
   { id:"nikujaga", name:"肉じゃが", n3:"隕石肉じゃが", n5:"銀河肉じゃが", icon:"🍲", ing:[["potato", 1], ["carrot", 1], ["onion", 1], ["beef", 1], ["shoyu", 1]], eff:"L",
     l0:"ほっとする家の味。食べ終わるころには、空いた区画に何を植えるか決まっている。",
     l3:"隕石じゃがいもがほくほくと湯気を立てる。畑の空きが、端から順に埋まっていく。",
-    l5:"彗星じゃがいもにダイヤのにんじん、万華鏡たまねぎに和牛。どの具も超変異の肉じゃが。ひと口で、庭じゅうの空き地に種が飛んでいく。",
+    l5:"彗星じゃがいもにダイヤのにんじん、万華鏡たまねぎに和牛。どの具も超変異の肉じゃが。ひと口で、農園じゅうの空き地に種が飛んでいく。",
     art:[`<svg viewBox="0 0 32 32"><path d="M3 17h26c0 6.4-5.8 11.6-13 11.6S3 23.4 3 17z" fill="#3a5a8a"/><ellipse cx="16" cy="17" rx="13" ry="3" fill="#c88a4a"/><circle cx="11" cy="16.6" r="2.4" fill="#e8c890"/><circle cx="19" cy="16" r="2.6" fill="#e8c890"/><path d="M13.32 17.6c0-1.6 1.2-2.6 2.6-2.6s2.6 1 2.6 2.6-1.2 2.4-2.6 2.4-2.6-.8-2.6-2.4z" fill="#e87a2a"/><path d="M14.440000000000001 16.64l1.2 1.2 1.4-1.2" stroke="#ffffff66" stroke-width=".6" fill="none"/><path d="M20 18c2-.6 3.6 0 4.4 1" stroke="#8a3a2a" stroke-width="1.4" fill="none"/><path d="M11 8c-1.4-1.6 1.4-2.4 0-4.4M16 7c-1.4-1.6 1.4-2.4 0-4.4M21 8c-1.4-1.6 1.4-2.4 0-4.4" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.8"/></svg>`,
          `<svg viewBox="0 0 32 32"><path d="M26 2l-4 5M29 5l-3 3.4" stroke="#ffb35c" stroke-width="1.4" stroke-linecap="round"/><path d="M2.5999999999999996 16h26.8c0 6.4-5.8 11.6-13.4 11.6S2.5999999999999996 22.4 2.5999999999999996 16z" fill="#2a2a3a"/><ellipse cx="16" cy="16" rx="13.4" ry="3" fill="#7a4a2a"/><circle cx="9.6" cy="15.4" r="3" fill="#3e3a44"/><circle cx="8.8" cy="14.4" r=".8" fill="#ffb35c"/><circle cx="21.4" cy="14.8" r="3.2" fill="#3e3a44"/><circle cx="20.4" cy="13.8" r=".9" fill="#ffb35c"/><path d="M13.2 12.6l2.6-1.6 1.2 3-3 .6z" fill="#f6c21c"/><path d="M14 16.6c1.6-1.4 3.6-1.4 5 0" stroke="#b8a0ff" stroke-width="1.4" fill="none"/><path d="M13.6 18c1.6-1 3.4-1 4.6 0" stroke="#b8a0ff" stroke-width="1" fill="none"/><path d="M5 17.4c1.4-1.2 3-1.4 4.6-.6M23.6 17.6c1.4-.6 2.8-.4 3.8.6" stroke="#b84a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12.4" cy="15.4" r=".9" fill="#7fbf4a"/><circle cx="17.6" cy="13.4" r=".9" fill="#7fbf4a"/><circle cx="25" cy="16.2" r=".9" fill="#7fbf4a"/><path d="M8.4 16.6l1-1M20 15.6l1.4-1.2" stroke="#ffb35c" stroke-width=".8"/><path d="M11 8c-1.4-1.6 1.4-2.4 0-4.4M16 7c-1.4-1.6 1.4-2.4 0-4.4M21 8c-1.4-1.6 1.4-2.4 0-4.4" stroke="#d8d0ff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.6"/></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.4" fill="#141a3a"/><circle cx="5" cy="6" r="0.6" fill="#fff6c0"/><circle cx="9" cy="3.4" r="0.5" fill="#fff6c0"/><circle cx="25" cy="4" r="0.6" fill="#fff6c0"/><circle cx="28" cy="11" r="0.5" fill="#fff6c0"/><circle cx="4" cy="13" r="0.5" fill="#fff6c0"/><path d="M28 4l-6 3M30 8l-5 1.6" stroke="#9fd0ff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/><path d="M2.5999999999999996 17h26.8c0 6.4-5.8 11.6-13.4 11.6S2.5999999999999996 23.4 2.5999999999999996 17z" fill="#4a3a8a"/><ellipse cx="16" cy="17" rx="13.4" ry="3" fill="#6a4ab0"/><circle cx="9.6" cy="16" r="3" fill="#cfe4ff"/><path d="M6 14l-4-2" stroke="#9fd0ff" stroke-width="1.2" stroke-linecap="round"/><circle cx="21.6" cy="15.6" r="3" fill="#cfe4ff"/><path d="M24.6 14l4-2.4" stroke="#9fd0ff" stroke-width="1.2" stroke-linecap="round"/><path d="M14.6 11.4l2-2 2 2-2 2z" fill="#9fe3ff" stroke="#fff" stroke-width=".4"/><path d="M14 16.4c1.6-1.2 3.4-1.2 4.8 0" stroke="#ff9ec4" stroke-width="1.1" fill="none"/><path d="M14 17.6c1.6-1.2 3.4-1.2 4.8 0" stroke="#9fe3e6" stroke-width="1.1" fill="none"/><path d="M14 18.8c1.6-1.2 3.4-1.2 4.8 0" stroke="#ffe08a" stroke-width="1.1" fill="none"/><path d="M5.6 18.6c1.4-1 3-1.2 4.4-.4M22.4 18.8c1.4-.6 2.8-.4 3.8.6" stroke="#e8707a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M6.4 18.4l1.6-.4M23.4 18.6l1.4.2" stroke="#fff4f0" stroke-width=".6"/><path d="M16 3.2l0.50 1.30 1.30 0.50-1.30 0.50-0.50 1.30-0.50-1.30-1.30-0.50 1.30-0.50z" fill="#ffffff" opacity="1"/><path d="M27 20.6l0.39 1.01 1.01 0.39-1.01 0.39-0.39 1.01-0.39-1.01-1.01-0.39 1.01-0.39z" fill="#ffffff" opacity="1"/></svg>`] },
   { id:"mamegohan", name:"豆ごはん", n3:"雲海の豆ごはん", n5:"天照の豆ごはん", icon:"🍚", ing:[["rice", 1], ["peas", 1], ["salt", 1]], eff:"P",
     l0:"えんどう豆の緑が目にうれしい炊き込みごはん。じょうろが一度で畑じゅうに届く。",
     l3:"黄金の稲穂と天空えんどうで炊いた豆ごはん。湯気が雲になって、畑に雨を降らせる。",
-    l5:"天照の稲穂で炊いた豆ごはん。茶碗から虹が立ちのぼり、庭のすべての畑が潤う。",
+    l5:"天照の稲穂で炊いた豆ごはん。茶碗から虹が立ちのぼり、農園のすべての畑が潤う。",
     art:[`<svg viewBox="0 0 32 32"><path d="M3 18h26c0 6.4-5.8 11.6-13 11.6S3 24.4 3 18z" fill="#c8503a"/><ellipse cx="16" cy="18" rx="13" ry="3" fill="#fbf8ee"/><path d="M7 18c0-5 4-8.4 9-8.4s9 3.4 9 8.4z" fill="#fbf8ee"/><ellipse cx="11" cy="15" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="15" cy="13" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="19" cy="15.4" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="13.4" cy="17" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="21" cy="17" rx=".9" ry=".55" fill="#e8e2d0"/><circle cx="11" cy="15" r="1.2" fill="#7fbf4a"/><circle cx="15" cy="13" r="1.2" fill="#7fbf4a"/><circle cx="19" cy="15.6" r="1.2" fill="#7fbf4a"/><circle cx="13.6" cy="17" r="1.2" fill="#7fbf4a"/><circle cx="21" cy="17.4" r="1.2" fill="#7fbf4a"/><circle cx="17" cy="16.4" r="1.2" fill="#7fbf4a"/></svg>`,
          `<svg viewBox="0 0 32 32"><path d="M2 26c2-3 5-3 7 0 2-3 5-3 7 0 2-3 5-3 7 0 2-3 5-3 7 0v4H2z" fill="#ffffff" opacity=".9"/><path d="M3 16h26c0 6.4-5.8 11.6-13 11.6S3 22.4 3 16z" fill="#e8d8a0"/><ellipse cx="16" cy="16" rx="13" ry="3" fill="#fff7d6"/><path d="M7 16c0-5 4-8.4 9-8.4s9 3.4 9 8.4z" fill="#fff7d6"/><ellipse cx="11" cy="13" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="15" cy="11" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="19" cy="13.4" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="13.4" cy="15" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="21" cy="15" rx=".9" ry=".55" fill="#e8e2d0"/><circle cx="11" cy="13" r="1.2" fill="#ffd23a"/><circle cx="15" cy="11" r="1.2" fill="#ffd23a"/><circle cx="19" cy="13.6" r="1.2" fill="#ffd23a"/><circle cx="17" cy="14.4" r="1.2" fill="#ffd23a"/><path d="M5 11c1-2 3-2 4 0M23 9c1-2 3-2 4 0" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffe08a" opacity="0.5"/><path d="M26.0 13.0L31.0 13.0M24.7 18.0L29.0 20.5M21.0 21.7L23.5 26.0M16.0 23.0L16.0 28.0M11.0 21.7L8.5 26.0M7.3 18.0L3.0 20.5M6.0 13.0L1.0 13.0M7.3 8.0L3.0 5.5M11.0 4.3L8.5 0.0M16.0 3.0L16.0 -2.0M21.0 4.3L23.5 0.0M24.7 8.0L29.0 5.5" stroke="#ffcf40" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/><path d="M3 18h26c0 6.4-5.8 11.6-13 11.6S3 24.4 3 18z" fill="#c8503a"/><ellipse cx="16" cy="18" rx="13" ry="3" fill="#fff3c0"/><path d="M7 18c0-5 4-8.4 9-8.4s9 3.4 9 8.4z" fill="#fff9e0"/><ellipse cx="11" cy="15" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="15" cy="13" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="19" cy="15.4" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="13.4" cy="17" rx=".9" ry=".55" fill="#e8e2d0"/><ellipse cx="21" cy="17" rx=".9" ry=".55" fill="#e8e2d0"/><circle cx="11" cy="15" r="1.2" fill="#ffcf3a"/><circle cx="15" cy="13" r="1.2" fill="#ffcf3a"/><circle cx="19" cy="15.6" r="1.2" fill="#ffcf3a"/><circle cx="17" cy="16.4" r="1.2" fill="#ffcf3a"/><circle cx="16" cy="11.4" r="2.6" fill="#ffd23a" stroke="#fff" stroke-width=".6"/></svg>`] },
   { id:"chahan", name:"チャーハン", n3:"黄金チャーハン", n5:"太陽チャーハン", icon:"🍳", ing:[["rice", 1], ["egg", 1], ["lettuce", 1], ["shoyu", 1]], eff:"Q",
     l0:"強火で一気に仕上げるパラパラのチャーハン。収穫も一気にいきたくなる。",
     l3:"黄金の稲穂と金の卵の黄金チャーハン。カマを振るたびに、畑ごと実りが集まってくる。",
-    l5:"米粒の一つ一つが光るチャーハン。ひと振りで、庭じゅうの実りがかごに飛び込む。",
+    l5:"米粒の一つ一つが光るチャーハン。ひと振りで、農園じゅうの実りがかごに飛び込む。",
     art:[`<svg viewBox="0 0 32 32"><ellipse cx="16" cy="24" rx="14" ry="4.6" fill="#d9cfbd"/><ellipse cx="16" cy="23.2" rx="12.2" ry="3.4" fill="#f6f2ea"/><path d="M6 22c0-5 4.6-8.6 10-8.6s10 3.6 10 8.6z" fill="#e8c46a"/><circle cx="10" cy="19" r="1" fill="#ffe27a"/><circle cx="14" cy="17" r="1" fill="#7fbf4a"/><circle cx="19" cy="18" r="1.1" fill="#ffe27a"/><circle cx="22" cy="20" r="1" fill="#7fbf4a"/><circle cx="16" cy="20" r="0.9" fill="#c8503a"/><path d="M24 12l5-8" stroke="#a0a8b0" stroke-width="2" stroke-linecap="round"/><ellipse cx="22.6" cy="14" rx="3" ry="1.8" fill="#c8ccd2" transform="rotate(-30 22.6 14)"/></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffe27a" opacity="0.35"/><ellipse cx="16" cy="24" rx="14" ry="4.6" fill="#e8c45a"/><ellipse cx="16" cy="23.2" rx="12.2" ry="3.4" fill="#fff6d8"/><path d="M6 22c0-5 4.6-8.6 10-8.6s10 3.6 10 8.6z" fill="#f6c21c"/><circle cx="10" cy="19" r="1" fill="#fff6c0"/><circle cx="14" cy="17" r="1" fill="#fff6c0"/><circle cx="19" cy="18" r="1" fill="#fff6c0"/><circle cx="22" cy="20" r="1" fill="#fff6c0"/><circle cx="16" cy="20" r="1" fill="#fff6c0"/><ellipse cx="16" cy="13.4" rx="4" ry="2.4" fill="#ffcf3a" stroke="#fff" stroke-width=".5"/><path d="M5 5.2l0.50 1.30 1.30 0.50-1.30 0.50-0.50 1.30-0.50-1.30-1.30-0.50 1.30-0.50z" fill="#fffbe0" opacity="1"/><path d="M27 6.2l0.50 1.30 1.30 0.50-1.30 0.50-0.50 1.30-0.50-1.30-1.30-0.50 1.30-0.50z" fill="#fffbe0" opacity="1"/></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#ffcf6a" opacity="0.4"/><path d="M26.0 15.0L31.6 15.0M24.7 20.0L29.5 22.8M21.0 23.7L23.8 28.5M16.0 25.0L16.0 30.6M11.0 23.7L8.2 28.5M7.3 20.0L2.5 22.8M6.0 15.0L0.4 15.0M7.3 10.0L2.5 7.2M11.0 6.3L8.2 1.5M16.0 5.0L16.0 -0.6M21.0 6.3L23.8 1.5M24.7 10.0L29.5 7.2" stroke="#ff9a2a" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/><circle cx="16" cy="16" r="9" fill="#ffcf3a"/><path d="M8 18c0-4 3.6-7 8-7s8 3 8 7z" fill="#ffe27a"/><circle cx="11" cy="16" r=".9" fill="#ff8a2a"/><circle cx="15" cy="14" r=".9" fill="#ff8a2a"/><circle cx="19" cy="15" r=".9" fill="#ff8a2a"/><circle cx="21" cy="17" r=".9" fill="#ff8a2a"/><circle cx="13" cy="17.6" r=".9" fill="#ff8a2a"/><ellipse cx="16" cy="25" rx="11" ry="3" fill="#e8a020"/></svg>`] },
@@ -16252,7 +16252,7 @@ const DISHES = [
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15.4" fill="#141a3a"/><circle cx="16" cy="16" r="4.4" fill="#ffcf3a"/><ellipse cx="14.6" cy="15" rx=".6" ry="1" fill="#a8701a"/><ellipse cx="17" cy="14.6" rx=".6" ry="1" fill="#a8701a"/><ellipse cx="16" cy="17.2" rx=".6" ry="1" fill="#a8701a"/><ellipse cx="17.6" cy="16.8" rx=".6" ry="1" fill="#a8701a"/><ellipse cx="14.6" cy="17" rx=".6" ry="1" fill="#a8701a"/><ellipse cx="16" cy="16" rx="8" ry="3.4" fill="none" stroke="#5a6ab0" stroke-width=".6"/><ellipse cx="16" cy="16" rx="11.6" ry="4.9" fill="none" stroke="#5a6ab0" stroke-width=".6"/><ellipse cx="16" cy="16" rx="14.6" ry="6.1" fill="none" stroke="#5a6ab0" stroke-width=".6"/><circle cx="24" cy="16" r="1.8" fill="#e0a85a"/><ellipse cx="22.6" cy="15" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="25" cy="14.6" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="24" cy="17.2" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="25.6" cy="16.8" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="22.6" cy="17" rx=".6" ry="1" fill="#5a3a1a"/><circle cx="5.4" cy="17.4" r="2.2" fill="#d89a6a"/><ellipse cx="4.0" cy="16.4" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="6.4" cy="15.999999999999998" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="5.4" cy="18.599999999999998" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="7.0" cy="18.2" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="4.0" cy="18.4" rx=".6" ry="1" fill="#5a3a1a"/><circle cx="19" cy="21.6" r="1.4" fill="#c8a0ff"/><ellipse cx="17.6" cy="20.6" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="20" cy="20.200000000000003" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="19" cy="22.8" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="20.6" cy="22.400000000000002" rx=".6" ry="1" fill="#5a3a1a"/><ellipse cx="17.6" cy="22.6" rx=".6" ry="1" fill="#5a3a1a"/><circle cx="5" cy="6" r="0.5" fill="#fff6c0"/><circle cx="27" cy="6" r="0.5" fill="#fff6c0"/><circle cx="26" cy="26" r="0.5" fill="#fff6c0"/></svg>`] },
   { id:"ratatouille", name:"ラタトゥイユ", n3:"氷と炎のラタトゥイユ", n5:"蒸気機関ラタトゥイユ", icon:"🥘", ing:[["paprika", 1], ["tomato", 1], ["eggplant", 1], ["onion", 1], ["basil", 1]], eff:"I",
     l0:"夏野菜をじっくり煮込んだ南仏の味。ガチャの主人が、少しまけてくれる。",
-    l3:"氷結パプリカのラタトゥイユ。ひんやりした香りに、ガチャの主人の財布もゆるむ。",
+    l3:"氷結パプリカのラタトゥイユ。ひんやりした香りに、ガチャの主人もつい値をまけてくれる。",
     l5:"蒸気パプリカのラタトゥイユ。湯気の向こうで、ガチャの値札が半分になっている。",
     art:[`<svg viewBox="0 0 32 32"><path d="M4 15h24v9c0 3-2 5-5 5H9c-3 0-5-2-5-5z" fill="#c8503a"/><ellipse cx="16" cy="15" rx="12" ry="3" fill="#d8402a"/><path d="M2 16h3M27 16h3" stroke="#c8503a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="9" cy="14.6" rx="2" ry="1.2" fill="#ffcf3a"/><ellipse cx="13" cy="15.4" rx="2" ry="1.2" fill="#6a3a7a"/><ellipse cx="17" cy="14.4" rx="2" ry="1.2" fill="#5fb04a"/><ellipse cx="21" cy="15.4" rx="2" ry="1.2" fill="#ffcf3a"/><ellipse cx="24" cy="14.4" rx="2" ry="1.2" fill="#6a3a7a"/><path d="M16 11c1-2 3-2 3.4-.4" stroke="#4fa04a" stroke-width="1.4" fill="none"/><path d="M11 8c-1.4-1.6 1.4-2.4 0-4.4M16 7c-1.4-1.6 1.4-2.4 0-4.4M21 8c-1.4-1.6 1.4-2.4 0-4.4" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.8"/></svg>`,
          `<svg viewBox="0 0 32 32"><path d="M0 0h16v32H0z" fill="#ff8a5a" opacity=".3"/><path d="M16 0h16v32H16z" fill="#8ad0ff" opacity=".35"/><path d="M4 15h24v9c0 3-2 5-5 5H9c-3 0-5-2-5-5z" fill="#4a4a5a"/><ellipse cx="16" cy="15" rx="12" ry="3" fill="#d8402a"/><path d="M2 16h3M27 16h3" stroke="#4a4a5a" stroke-width="2.4" stroke-linecap="round"/><path d="M4 15c4 2 8 2 12 0" stroke="#ff6a2a" stroke-width="2" fill="none"/><path d="M16 15c4 2 8 2 12 0" stroke="#9fe0ff" stroke-width="2" fill="none"/><path d="M8 10c-1-2 1-3 0-6 2 1 3 3 2 6z" fill="#ff7a2a"/><path d="M24 4l1 3 3 .4-2.4 2 .8 3-2.4-1.6-2.4 1.6.8-3-2.4-2 3-.4z" fill="#dff4ff"/></svg>`,
@@ -16405,9 +16405,9 @@ const DISHES = [
          `<svg viewBox="0 0 32 32"><ellipse cx="16" cy="27" rx="14" ry="4.6" fill="#2a2a2a"/><ellipse cx="16" cy="26.2" rx="12.2" ry="3.4" fill="#3a3a3a"/><ellipse cx="16" cy="18" rx="12" ry="8" fill="#f4ecd8"/><ellipse cx="16" cy="14" rx="9" ry="4" fill="#fbf6ea"/><ellipse cx="16" cy="13.6" rx="6" ry="2.4" fill="#a8702a"/><path d="M11 8c-1.4-1.6 1.4-2.4 0-4.4M16 7c-1.4-1.6 1.4-2.4 0-4.4M21 8c-1.4-1.6 1.4-2.4 0-4.4" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.8"/></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#ffe8f0" opacity=".7"/><ellipse cx="16" cy="25" rx="14" ry="4.6" fill="#f0c0d0"/><ellipse cx="16" cy="24.2" rx="12.2" ry="3.4" fill="#ffffff"/><ellipse cx="16" cy="20" rx="8" ry="3" fill="#d8d0c0"/><path d="M8 20v-5c0 1.6 3.6 3 8 3s8-1.4 8-3v5c0 1.6-3.6 3-8 3s-8-1.4-8-3z" fill="#fbf6ea"/><ellipse cx="16" cy="15" rx="8" ry="3" fill="#fbf6ea"/><ellipse cx="16" cy="14.6" rx="5" ry="1.8" fill="#c8803a"/><path d="M14 12.6c.4-1 1.2-1.4 2-1.2.8-.2 1.6.2 2 1.2-.8.8-3.2.8-4 0z" fill="#ff9ec4"/><path d="M6 8c-1-1-1-2 0-2.6 1 .6 1 1.6 0 2.6z" fill="#ffb0c8" transform="rotate(-20 6 8)"/><path d="M12 4c-1-1-1-2 0-2.6 1 .6 1 1.6 0 2.6z" fill="#ffb0c8" transform="rotate(10 12 4)"/><path d="M22 5c-1-1-1-2 0-2.6 1 .6 1 1.6 0 2.6z" fill="#ffb0c8" transform="rotate(-10 22 5)"/><path d="M27 10c-1-1-1-2 0-2.6 1 .6 1 1.6 0 2.6z" fill="#ffb0c8" transform="rotate(20 27 10)"/><path d="M4 16c-1-1-1-2 0-2.6 1 .6 1 1.6 0 2.6z" fill="#ffb0c8" transform="rotate(30 4 16)"/><path d="M28 18c-1-1-1-2 0-2.6 1 .6 1 1.6 0 2.6z" fill="#ffb0c8" transform="rotate(-30 28 18)"/></svg>`] },
   { id:"quiche", name:"ほうれん草のキッシュ", n3:"力こぶキッシュ", n5:"鋼鉄キッシュ", icon:"🥧", ing:[["spinach", 1], ["egg", 1], ["cream", 1], ["wheat", 1], ["bacon", 1]], eff:"P5",
-    l0:"ほうれん草とベーコンの焼き菓子のような一品。タイピングで打った分だけ、肥料が届く。",
+    l0:"ほうれん草とベーコンを、卵でとじて焼いた一品。タイピングで打った分だけ、肥料が届く。",
     l3:"力こぶほうれん草のキッシュ。打鍵に力がこもり、肥料がどんどん届く。",
-    l5:"鋼鉄ほうれん草のキッシュ。打つたびに、肥料袋が庭に運ばれてくる。",
+    l5:"鋼鉄ほうれん草のキッシュ。打つたびに、肥料袋が農園に運ばれてくる。",
     art:[`<svg viewBox="0 0 32 32"><ellipse cx="16" cy="28" rx="14" ry="4.6" fill="#d9cfbd"/><ellipse cx="16" cy="27.2" rx="12.2" ry="3.4" fill="#f6f2ea"/><path d="M3 18h26l-2 7c-.3 1-1.2 1.6-2.2 1.6H7.2c-1 0-1.9-.6-2.2-1.6z" fill="#d8a050"/><path d="M3 18h26" stroke="#b8803a" stroke-width="1.6"/><ellipse cx="16" cy="18" rx="12" ry="3.4" fill="#f4dc8a"/><ellipse cx="9" cy="18" rx="1.6" ry="1" fill="#3f8a3a"/><ellipse cx="14" cy="17" rx="1.6" ry="1" fill="#3f8a3a"/><ellipse cx="19" cy="18.6" rx="1.6" ry="1" fill="#3f8a3a"/><ellipse cx="23" cy="17.4" rx="1.6" ry="1" fill="#3f8a3a"/><rect x="11" y="18" width="2.4" height="1.2" fill="#c8603a"/><rect x="20" y="16.6" width="2.4" height="1.2" fill="#c8603a"/></svg>`,
          `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#eaf6dc"/><ellipse cx="16" cy="28" rx="14" ry="4.6" fill="#d9cfbd"/><ellipse cx="16" cy="27.2" rx="12.2" ry="3.4" fill="#f6f2ea"/><path d="M3 18h26l-2 7c-.3 1-1.2 1.6-2.2 1.6H7.2c-1 0-1.9-.6-2.2-1.6z" fill="#d8a050"/><path d="M3 18h26" stroke="#b8803a" stroke-width="1.6"/><ellipse cx="16" cy="18" rx="12" ry="3.4" fill="#f4dc8a"/><ellipse cx="8" cy="18.4" rx="1.4" ry=".9" fill="#3f8a3a"/><ellipse cx="23" cy="17.4" rx="1.4" ry=".9" fill="#3f8a3a"/><ellipse cx="20" cy="19.2" rx="1.4" ry=".9" fill="#3f8a3a"/><rect x="11" y="18.6" width="2.4" height="1.1" fill="#c8603a"/><svg x="7" y="0" width="18" height="18" viewBox="0 0 32 32"><g transform="translate(0 0) scale(1 1)"><path d="M15 22c-3 0-6-.4-8.4-1.6C4.6 19.4 4 17.6 4.4 15.6L5.6 9.4c.2-1.2 1-2 2.2-2 1.4 0 2.2 1 2 2.4L9.4 14c1-1.6 2.6-2.4 4.2-2 1.4.4 2 1.6 1.8 3z" fill="#3f8f3a"/><path d="M14.6 19.6c-2.8.2-5.6-.4-7.6-1.6M7.4 16l.8-6.4M10 14.6c1.4-.8 3-.8 4 .2" stroke="#9fd07a" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="7.6" cy="7.6" r="2.4" fill="#4fa04a"/></g><g transform="translate(32 0) scale(-1 1)"><path d="M15 22c-3 0-6-.4-8.4-1.6C4.6 19.4 4 17.6 4.4 15.6L5.6 9.4c.2-1.2 1-2 2.2-2 1.4 0 2.2 1 2 2.4L9.4 14c1-1.6 2.6-2.4 4.2-2 1.4.4 2 1.6 1.8 3z" fill="#3f8f3a"/><path d="M14.6 19.6c-2.8.2-5.6-.4-7.6-1.6M7.4 16l.8-6.4M10 14.6c1.4-.8 3-.8 4 .2" stroke="#9fd07a" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="7.6" cy="7.6" r="2.4" fill="#4fa04a"/></g><path d="M16 26C12 22 11.4 14 13 6.4c1.6-1.6 4.4-1.6 6 0 1.6 7.6 1 15.6-3 19.6z" fill="#4fa04a"/><path d="M16 25V8" stroke="#9fd07a" stroke-width=".8"/><path d="M16 26v4" stroke="#c8506a" stroke-width="2"/><path d="M14 30h4" stroke="#c8506a" stroke-width="1.6"/><path d="M2 4l2 1.6M5 1.6l.8 2M30 4l-2 1.6M27 1.6l-.8 2" stroke="#f0a020" stroke-width="1.1" stroke-linecap="round"/></svg></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#e0e8f0" opacity="0.6"/><ellipse cx="16" cy="28" rx="14" ry="4.6" fill="#9fb0c0"/><ellipse cx="16" cy="27.2" rx="12.2" ry="3.4" fill="#e8eef4"/><path d="M3 18h26l-2 7c-.3 1-1.2 1.6-2.2 1.6H7.2c-1 0-1.9-.6-2.2-1.6z" fill="#9aa6b4"/><path d="M3 18h26" stroke="#6a7686" stroke-width="1.6"/><circle cx="7" cy="22.6" r=".8" fill="#dfe6ee"/><circle cx="11" cy="22.6" r=".8" fill="#dfe6ee"/><circle cx="16" cy="22.6" r=".8" fill="#dfe6ee"/><circle cx="21" cy="22.6" r=".8" fill="#dfe6ee"/><circle cx="25" cy="22.6" r=".8" fill="#dfe6ee"/><ellipse cx="16" cy="18" rx="12" ry="3.4" fill="#c8d0da"/><path d="M7.6 18h2.8M9 17v2" stroke="#6a7686" stroke-width=".7"/><circle cx="9" cy="18" r="1.3" fill="none" stroke="#6a7686" stroke-width=".6"/><path d="M14.6 17h2.8M16 16v2" stroke="#6a7686" stroke-width=".7"/><circle cx="16" cy="17" r="1.3" fill="none" stroke="#6a7686" stroke-width=".6"/><path d="M21.6 18.4h2.8M23 17.4v2" stroke="#6a7686" stroke-width=".7"/><circle cx="23" cy="18.4" r="1.3" fill="none" stroke="#6a7686" stroke-width=".6"/><g transform="rotate(30 16 10)"><path d="M16 17c-3-2.4-4.2-7-3.4-12 .8-3 2.4-4.6 3.4-5 1 .4 2.6 2 3.4 5 .8 5-.4 9.6-3.4 12z" fill="#8a97a6"/><path d="M16 16.6V.6" stroke="#5a6676" stroke-width=".8"/><path d="M14.2 4.6c.4-1.6 1-2.6 1.8-3.4" stroke="#ffffff" stroke-width=".9" fill="none"/></g><path d="M5 4.6l0.39 1.01 1.01 0.39-1.01 0.39-0.39 1.01-0.39-1.01-1.01-0.39 1.01-0.39z" fill="#ffffff" opacity="1"/><path d="M28 7.8l0.34 0.86 0.86 0.34-0.86 0.34-0.34 0.86-0.34-0.86-0.86-0.34 0.86-0.34z" fill="#ffffff" opacity="1"/></svg>`] },
@@ -16433,9 +16433,9 @@ const DISHES = [
          `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#f6ecd8"/><path d="M0 26h32v6H0z" fill="#c8202a"/><path d="M0 27h32" stroke="#ffffff" stroke-width=".8" stroke-dasharray="1.4 1"/><circle cx="16" cy="13" r="10" fill="#ffe0a0" opacity="0.35"/><path d="M3 17h26c0 6-5 11-13 11S3 23 3 17z" fill="#5a3a28"/><path d="M3 17h26" stroke="#3a2418" stroke-width="1.6"/><path d="M5 21c2 3 6 5 11 5" stroke="#7a5038" stroke-width=".8" fill="none"/><path d="M1 18.4h3M28 18.4h3" stroke="#5a3a28" stroke-width="2.4" stroke-linecap="round"/><path d="M5 17c0-3 5-5 11-5s11 2 11 5z" fill="#e8d8b0"/><ellipse cx="8" cy="15.6" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="12" cy="14" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="20" cy="14" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="24" cy="15.6" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="16" cy="15.4" rx=".9" ry=".5" fill="#d8c090"/><g transform="translate(16 9.6) scale(1.15)"><path d="M-2 6c0-3 .4-6 1-8h2c.6 2 1 5 1 8z" fill="#f2e8d0"/><path d="M-4 -2c0-2.6 1.8-4 4-4s4 1.4 4 4c-1.4.4-2.6.6-4 .6s-2.6-.2-4-.6z" fill="#7a4020"/></g><path d="M11.4 4.6l1.4 2.2 1.6-3 1.6 3 1.6-3 1.6 3 1.4-2.2-.6 2.6h-8z" fill="#f4c542" stroke="#c89a20" stroke-width=".4"/><g transform="translate(6.6 13) scale(0.55)"><path d="M-2 6c0-3 .4-6 1-8h2c.6 2 1 5 1 8z" fill="#f2e8d0"/><path d="M-4 -2c0-2.6 1.8-4 4-4s4 1.4 4 4c-1.4.4-2.6.6-4 .6s-2.6-.2-4-.6z" fill="#8a5a30"/></g><g transform="translate(25.4 13) scale(0.55)"><path d="M-2 6c0-3 .4-6 1-8h2c.6 2 1 5 1 8z" fill="#f2e8d0"/><path d="M-4 -2c0-2.6 1.8-4 4-4s4 1.4 4 4c-1.4.4-2.6.6-4 .6s-2.6-.2-4-.6z" fill="#8a5a30"/></g></svg>`,
          `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#fff6e0"/><path d="M0 16L7 6l5 5 5-8 6 7 3-3 6 6v15H0z" fill="#5f8a5a"/><path d="M22.0 9.0L28.0 9.0M21.2 12.0L26.4 15.0M19.0 14.2L22.0 19.4M16.0 15.0L16.0 21.0M13.0 14.2L10.0 19.4M10.8 12.0L5.6 15.0M10.0 9.0L4.0 9.0M10.8 6.0L5.6 3.0M13.0 3.8L10.0 -1.4M16.0 3.0L16.0 -3.0M19.0 3.8L22.0 -1.4M21.2 6.0L26.4 3.0" stroke="#ffd88a" stroke-width="1" stroke-linecap="round" opacity="0.7"/><path d="M3 17h26c0 6-5 11-13 11S3 23 3 17z" fill="#5a3a28"/><path d="M3 17h26" stroke="#3a2418" stroke-width="1.6"/><path d="M5 21c2 3 6 5 11 5" stroke="#7a5038" stroke-width=".8" fill="none"/><path d="M1 18.4h3M28 18.4h3" stroke="#5a3a28" stroke-width="2.4" stroke-linecap="round"/><path d="M5 17c0-3 5-5 11-5s11 2 11 5z" fill="#e8d8b0"/><ellipse cx="8" cy="15.6" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="12" cy="14" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="20" cy="14" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="24" cy="15.6" rx=".9" ry=".5" fill="#d8c090"/><ellipse cx="16" cy="15.4" rx=".9" ry=".5" fill="#d8c090"/><g transform="translate(16 9.6) scale(1.15)"><path d="M-2 6c0-3 .4-6 1-8h2c.6 2 1 5 1 8z" fill="#f2e8d0"/><path d="M-4 -2c0-2.6 1.8-4 4-4s4 1.4 4 4c-1.4.4-2.6.6-4 .6s-2.6-.2-4-.6z" fill="#8a5030"/></g><path d="M13.4 13c1.6.8 3.6.8 5.2 0" stroke="#c8a050" stroke-width="1.6" fill="none"/><path d="M13 13.6h2l-1.2 1.6h1.8l-1.4 1.8h1.6l-1.6 2" stroke="#ffffff" stroke-width=".8" fill="none"/><path d="M17.4 13.8h2l-1.2 1.6h1.8l-1.4 1.8h1.6l-1.6 2" stroke="#ffffff" stroke-width=".8" fill="none"/><path d="M8 20c1 1.4 3 2 5 2" stroke="#ffffff" stroke-width=".6" fill="none" opacity=".5"/></svg>`] },
   { id:"tiramisu", name:"ティラミス", n3:"夜ふかしティラミス", n5:"時を止めるティラミス", icon:"🍰", ing:[["coffee", 1], ["cheese", 1], ["egg", 1], ["cacao", 1], ["sugarcane", 1]], eff:"Q3",
-    l0:"コーヒーをしみこませたケーキ。庭を開いている間、畑の時計が少しずつ進む。",
-    l3:"夜ふかし豆のティラミス。目がさえて、庭の時計がどんどん進む。",
-    l5:"時を止めるティラミス。止まったのは自分の時間だけで、庭の時計はぐんぐん進む。",
+    l0:"コーヒーをしみこませたケーキ。農園を開いている間、畑の時計が少しずつ進む。",
+    l3:"夜ふかし豆のティラミス。目がさえて、農園の時計がどんどん進む。",
+    l5:"時を止めるティラミス。止まったのは自分の時間だけで、農園の時計はぐんぐん進む。",
     art:[`<svg viewBox="0 0 32 32"><ellipse cx="16" cy="29" rx="14" ry="4.6" fill="#d9cfbd"/><ellipse cx="16" cy="28.2" rx="12.2" ry="3.4" fill="#f6f2ea"/><path d="M5 14h22v11c0 1.4-1.2 2.6-2.6 2.6H7.6C6.2 27.6 5 26.4 5 25z" fill="#f4efe6" fill-opacity=".85" stroke="#d8d0c0" stroke-width=".6"/><rect x="5.4" y="15" width="21.2" height="3" fill="#6a4020"/><rect x="5.4" y="18" width="21.2" height="3" fill="#fff6e0"/><rect x="5.4" y="21" width="21.2" height="2.4" fill="#8a5a30"/><rect x="5.4" y="23.4" width="21.2" height="3" fill="#fff6e0"/><path d="M8 15.6h16" stroke="#3a2010" stroke-width=".6" stroke-dasharray="1 1.4"/></svg>`,
          `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1a1e3a"/><circle cx="4" cy="4" r=".5" fill="#fff"/><circle cx="13" cy="3" r=".5" fill="#fff"/><circle cx="9" cy="8" r=".5" fill="#fff"/><circle cx="19" cy="5" r=".5" fill="#fff"/><path d="M26 2.4a3.4 3.4 0 1 0 3 5.2 2.8 2.8 0 1 1-3-5.2z" fill="#f4e7a4"/><ellipse cx="16" cy="28" rx="14" ry="3" fill="#3a3e5a"/><path d="M6 15l14-4 8 4-14 4z" fill="#5a3a20"/><path d="M6 15l8 4v9l-8-4z" fill="#fff4dc"/><path d="M14 19l14-4v9l-14 4z" fill="#f6e6c4"/><path d="M6 18.4l8 4 14-4M6 21.4l8 4 14-4" stroke="#7a4a2a" stroke-width="1.4" fill="none"/><ellipse cx="12" cy="14.4" rx="1.8" ry="1.2" fill="#2a1a10" transform="rotate(-15 12 14.4)"/><circle cx="11.4" cy="14.200000000000001" r=".45" fill="#fff"/><circle cx="12.6" cy="14.200000000000001" r=".45" fill="#fff"/><circle cx="11.4" cy="14.200000000000001" r=".2" fill="#000"/><circle cx="12.6" cy="14.200000000000001" r=".2" fill="#000"/><ellipse cx="19" cy="13" rx="1.8" ry="1.2" fill="#2a1a10" transform="rotate(-15 19 13)"/><circle cx="18.4" cy="12.8" r=".45" fill="#fff"/><circle cx="19.6" cy="12.8" r=".45" fill="#fff"/><circle cx="18.4" cy="12.8" r=".2" fill="#000"/><circle cx="19.6" cy="12.8" r=".2" fill="#000"/><path d="M2 21h6l-.6 5c-.1.8-.8 1.4-1.6 1.4H4.2c-.8 0-1.5-.6-1.6-1.4z" fill="#f4efe6"/><ellipse cx="5" cy="21" rx="3" ry=".8" fill="#5a3418"/><path d="M4 19.4c-.8-1 .8-1.4 0-2.6M6 19.4c-.8-1 .8-1.4 0-2.6" stroke="#ffffff" stroke-width=".7" fill="none" opacity=".8"/></svg>`,
          `<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#e8dcff" opacity="0.55"/><ellipse cx="16" cy="17" rx="14" ry="6" fill="none" stroke="#b49cf0" stroke-width=".8" stroke-dasharray="2 1.4"/><ellipse cx="16" cy="28.4" rx="13" ry="2.6" fill="#ece4fa"/><path d="M6 15l14-4 8 4-14 4z" fill="#6a4424"/><path d="M6 15l8 4v9l-8-4z" fill="#fff4dc"/><path d="M14 19l14-4v9l-14 4z" fill="#f6e6c4"/><path d="M6 18.4l8 4 14-4M6 21.4l8 4 14-4" stroke="#7a4a2a" stroke-width="1.4" fill="none"/><ellipse cx="17" cy="15" rx="5.6" ry="2.6" fill="#f4efe6" transform="rotate(-8 17 15)"/><circle cx="21.6" cy="15.0" r=".35" fill="#5a3a20"/><circle cx="21.0" cy="16.0" r=".35" fill="#5a3a20"/><circle cx="19.3" cy="16.7" r=".35" fill="#5a3a20"/><circle cx="17.0" cy="17.0" r=".35" fill="#5a3a20"/><circle cx="14.7" cy="16.7" r=".35" fill="#5a3a20"/><circle cx="13.0" cy="16.0" r=".35" fill="#5a3a20"/><circle cx="12.4" cy="15.0" r=".35" fill="#5a3a20"/><circle cx="13.0" cy="14.0" r=".35" fill="#5a3a20"/><circle cx="14.7" cy="13.3" r=".35" fill="#5a3a20"/><circle cx="17.0" cy="13.0" r=".35" fill="#5a3a20"/><circle cx="19.3" cy="13.3" r=".35" fill="#5a3a20"/><circle cx="21.0" cy="14.0" r=".35" fill="#5a3a20"/><path d="M17 15l-.4-1.8M17 15l2.4.4" stroke="#3a2010" stroke-width=".7" stroke-linecap="round"/><circle cx="10" cy="6" r="0.6" fill="#6a4424"/><circle cx="13" cy="3.4" r="0.5" fill="#6a4424"/><circle cx="17" cy="7" r="0.6" fill="#6a4424"/><circle cx="21" cy="4" r="0.5" fill="#6a4424"/><circle cx="24" cy="8" r="0.5" fill="#6a4424"/><circle cx="8" cy="10" r="0.4" fill="#6a4424"/><path d="M27 4a3 3 0 1 1-1-2.2" stroke="#8a70d0" stroke-width=".8" fill="none"/><path d="M26 1.2l.4 1.4-1.4.2" stroke="#8a70d0" stroke-width=".8" fill="none"/><path d="M4 2.6l0.39 1.01 1.01 0.39-1.01 0.39-0.39 1.01-0.39-1.01-1.01-0.39 1.01-0.39z" fill="#c8b0ff" opacity="1"/><path d="M29 20.8l0.34 0.86 0.86 0.34-0.86 0.34-0.34 0.86-0.34-0.86-0.86-0.34 0.86-0.34z" fill="#c8b0ff" opacity="1"/></svg>`] },
@@ -16754,7 +16754,7 @@ const EFFS = {
   V:{ nm:"ノーミス勝負のお守り", n:"ノーミス勝負(タイピング・TOEIC)でミスしても1回まで続く(効果中はランキングに載りません)", s:"ノーミス勝負(タイピング・TOEIC)でミスしても3回まで続く(効果中はランキングに載りません)" },
   "α":{ nm:"種が戻る",           n:"収穫すると20%で同じ種が1つ戻る(貴重品は除く)", s:"収穫すると、かならず同じ種が1つ戻る(貴重品は除く)" },
   "β":{ nm:"時間を進める",       n:"食べた瞬間、水が効いている畑が3時間進む",    m:"食べた瞬間、水が効いている畑が12時間進む", s:"食べた瞬間、水が効いている畑が1日進む" },
-  XM:{ nm:"サンタの気分", n:"農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の効果の時間が半分にならない", s:"農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の時間が半分にならない。投げた自分にも、その料理の効果がプレゼントされる(もらった料理の枠として)" },
+  XM:{ nm:"サンタの気分", n:"農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の時間が半分にならない", s:"農園の寄り合いへ投げた料理がプレゼントになり、受け取った人の時間が半分にならない。投げた自分にも、その料理の効果がプレゼントされる(もらった料理の枠として)" },
   "γ":{ nm:"ガチャおかわり",     n:"ガチャ1回ごとに10%でもう1回",         s:"ガチャ1回ごとに50%でもう1回" },
   "ε":{ nm:"GUR が出やすい",     n:"わくわくガチャの GUR の確率 1.5倍",    s:"わくわくガチャの GUR の確率 3倍" },
   "μ":{ nm:"GHR が出やすい",     n:"ガチャの GHR の確率 1.5倍",            s:"ガチャの GHR の確率 3倍" },
@@ -17799,15 +17799,15 @@ const LORE_Q3 = {
   pumpkin: "三百個目。ひとつ持ち上げるたびに、四日間の打鍵の音が聞こえる気がする。",
   melon: "三百個目。網目が地図のように細かい。切り分ける日は、誰も遅刻しない。",
   mushroom: "三百本目。月曜の朝、畑に並ぶかさが整列した兵隊のように見える。",
-  paprika: "三百個目。切ると中から色がこぼれる。火曜の献立は、もうこれ一つで決まっている。",
-  watermelon: "三百個目。叩かなくても分かる。歩く音の響き方で、どの玉が食べ頃か当てられる。",
+  paprika: "三百個目。切ると中から色がこぼれ、まな板まで赤く染まる。火曜を待ちわびる者が、この農園に増えた。",
+  watermelon: "三百個目。もう叩かなくても分かる。畑を見渡すだけで、どの玉が食べ頃か当てられる。",
   apple: "三百個目。木曜の朝、枝の下に立つと、穫られたい実のほうから手のひらに落ちてくる。",
   kumquat: "三百個目。ひと粒の皮に、金曜の夕日と週末の予感が両方入っている。",
-  sweetpotato: "三百本目。焼きあがる前から、蜜の匂いで庭の全員が集まってくる。",
+  sweetpotato: "三百本目。焼きあがる前から、蜜の匂いで農園の全員が集まってくる。",
   sunflower: "三百本目。花がみな同じ角度で揃い、日曜の畑が一枚の絵になる。",
   onion: "三百個目。皮をむくと、透き通るほど白い。包丁を入れても、もう誰も涙を流さない。",
   lettuce: "三百個目。葉を一枚はがすたびに、澄んだ音がする。朝いちばんの音として親しまれている。",
-  garlic: "三百個目。一片で料理がまるごと決まる。香りの届く範囲で、庭の広さを測る者もいる。",
+  garlic: "三百個目。一片で料理がまるごと決まる。香りの届く範囲で、農園の広さを測る者もいる。",
   peas: "三百さや目。開けなくても中の粒が透けて見える気がする。数を外したことはもうない。",
   peach: "三百個目。触れた指の跡さえ残らない。持ち上げる手つきが、ほとんど祈りに近い。",
   kiwi: "三百個目。切るたびに、宝石箱を開けたような歓声が上がる。外見は相変わらず地味なまま。",
@@ -17817,13 +17817,13 @@ const LORE_Q3 = {
   olive: "三百個目。搾った油に顔が映るほど澄んでいる。使うたびに、少しだけ手が震える。",
   bluemoon: "三百粒目。摘んだあとも、手のひらで一晩じゅう青く光り続ける。",
   sunlemon: "三百個目。切らなくても、置いてあるだけで部屋が明るい。夜でもそこだけ昼のようだ。",
-  chili: "三百本目。見ているだけで汗が出る。収穫かごは専用のものを使うのが、この庭の決まり。",
+  chili: "三百本目。見ているだけで汗が出る。収穫かごは専用のものを使うのが、この農園の決まり。",
   cucumber: "三百本目。並べると定規の代わりに使える。誰が測っても、一本も曲がっていない。",
   broccoli: "三百株目。房のひとつひとつが小さな木に見える。畑に小さな森ができたようだ。",
   avocado: "三百個目。食べ頃の日を、収穫した日に言い当てられる。もう外れたことはない。",
   pineapple: "三百個目。葉の先まで香りが行き渡り、畑を歩くだけで南の島の気分になる。",
   grape: "三百房目。光にかざすと粒の中に種の影が見える。房ごと飾っておきたくなる。",
-  dragonfruit: "三百個目。花の開く夜は、この庭の者が全員起きている。誰も約束していないのに。",
+  dragonfruit: "三百個目。花の開く夜は、この農園の者が全員起きている。誰も約束していないのに。",
   lychee: "三百個目。殻を外すと、白い実の向こうに本当に月が見える。言い張る者はもういない。全員が見ている。",
   butternut: "三百個目。反りの曲線がどれも同じで、型で抜いたのかと疑われる。",
   romanesco: "三百株目。渦の奥の渦の、さらに奥まで見えた気がした。見つめていると一日が終わる。",
@@ -18577,7 +18577,7 @@ async function pushRank(name){
   const tqc=tqLearnCounts();
   const refF=db.ref(`${RANK_PATH}/field/${key}`);   // 畑の枚数   // TOEIC 英単語の覚えた数(単語・穴埋め・リスニング)
   const old=(await refM.once("value")).val();
-  if(old && old.o && old.o!==S.owner) return {ok:false, msg:"その名前は別の庭が使っています。別の名前にしてください"};
+  if(old && old.o && old.o!==S.owner) return {ok:false, msg:"その名前は別の農園が使っています。別の名前にしてください"};
   const t=(old&&old.t)||Date.now(), rkd=nameDeco();   // rkd: 薔薇の紋章・薔薇色の名前
   // 6つの番付を同時に書く(所持と累計収穫のほかは書けなくても続ける。図鑑は番付の画面で知らせる)
   await Promise.all([
@@ -18621,7 +18621,7 @@ function refreshRank(){
 }
 function prepareRankNow(){
   $("g-rankNow").innerHTML=`所持キー <b>${xFmt(S.money,"money")}</b> ・ 累計獲得 <b>${fmtNum(earnedTotal())}</b>キー ・ 累計収穫 <b>${fmtNum(S.totalHarvest)}</b>個 ・ 図鑑 <b>${bookProgress().got}</b>項目 ・ 料理図鑑 <b>${dishBookGot()}</b>項目 ・ 薔薇 <b>${roseGot()}</b>色 ・ 実績 <b>${GOALS.filter(goalClaimed).length}</b>個`+
-    (S.rankName?`<br>「${esc(S.rankName)}」として載っています。ページを開いたときと、庭に出入りするたびに自動で更新されます`:"")+
+    (S.rankName?`<br>「${esc(S.rankName)}」として載っています。ページを開いたときと、農園に出入りするたびに自動で更新されます`:"")+
     (rankBookErr?`<br><span style="color:#c0392b">※図鑑の番付に書き込めませんでした。Firebase のルールを最新の database.rules.json で公開してください(${esc(rankBookErr.slice(0,40))})</span>`:"");
 }
 function prepareRank(){
@@ -18671,7 +18671,7 @@ async function submitRank(){
   if(!r.ok){ note.textContent=r.msg; sfx.nope(); return; }
   if(name===cur && hasDb() && !isDebugSave()){ try{ await pushRank(name); }catch(e){} }
   sfx.buy();
-  note.textContent = r.moved ? "名前を変えました。ランキングと番付も新しい名前になりました" : "載っています。庭を出るたびに自動で更新されます";
+  note.textContent = r.moved ? "名前を変えました。ランキングと番付も新しい名前になりました" : "載っています。農園を出るたびに自動で更新されます";
   $("g-rankName").blur();
   prepareRankNow(); renderGardenRank();
 }
@@ -19227,9 +19227,9 @@ function backupImport(){
   }
   // 庭の「記録」でコピーした、庭だけの文字列
   if(o && typeof o.money==="number" && Array.isArray(o.fields)){
-    if(!confirm("キーボード農園の記録を、読み込んだ庭に置き換えます(ほかの記録はそのまま)。よろしいですか?")) return;
+    if(!confirm("キーボード農園の記録を、読み込んだ農園に置き換えます(ほかの記録はそのまま)。よろしいですか?")) return;
     try{ window.tgReplacing=true; localStorage.setItem(LS_PREFIX+"garden:save", JSON.stringify(o)); }catch(e){ note.textContent="保存できませんでした"; return; }
-    note.textContent="庭を読み込みました。画面を読み直します…";
+    note.textContent="農園を読み込みました。画面を読み直します…";
     setTimeout(()=>location.reload(),600);
     return;
   }
@@ -19992,7 +19992,7 @@ function tutView(){
     }
     case "toGarden":
       if(scene==="toeic") return { sel:".tq-view.on .tq-gardenBtn", text:'正解したぶんのキーと時間が、農園に届いています。農園へ行ってみよう' };
-      return scene==="result" ? { sel:"#toGardenBtn", text:"外したキーは農園に届いています。庭へ行ってみよう(G)" }
+      return scene==="result" ? { sel:"#toGardenBtn", text:"外したキーは農園に届いています。農園へ行ってみよう(G)" }
            : scene==="title" ? { sel:".diff-btn.garden", text: window.IS_MOBILE ? "キーボード農園を開こう" : "キーボード農園を開こう(キー 9)" }
            : { sel:null, text:"キーボード農園へ行こう" };
     case "till":
@@ -20012,8 +20012,8 @@ function tutView(){
       }
       if(g) return { sel:"#g-backBtn", text:"水が効いている作物は、タイピングするほど早く育ちます(1打で数分ぶん)。タイトルに戻って(Esc)、もう1回打ってみよう" };
       if(scene==="title") return { sel:'.diff-btn[data-diff="easy"]', text:"もう1回タイピングして、作物の時間を進めよう(ガイドで植えたにんじんは12打ほどで実ります)" };
-      if(scene==="game")  return { sel:null, text:"打つほど畑の時間が進みます! 12打ほど打ったら、Esc で戻って庭を見に行ってもOK" };
-      if(scene==="result")return { sel:"#toGardenBtn", text:"庭で作物のようすを見てみよう(G)。まだ実っていなければ、もう1回打とう" };
+      if(scene==="game")  return { sel:null, text:"打つほど畑の時間が進みます! 12打ほど打ったら、Esc で戻って農園を見に行ってもOK" };
+      if(scene==="result")return { sel:"#toGardenBtn", text:"農園で作物のようすを見てみよう(G)。まだ実っていなければ、もう1回打とう" };
       return { sel:null, text:"タイピングで作物を育てよう" };
     case "harvest":
       if(!g) return toFarm;
