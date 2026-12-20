@@ -2879,7 +2879,7 @@ html.mobile #screen-garden .gacha.r .rgconvbtn{flex:0 0 100%; margin-bottom:0; w
 #screen-garden .rgconv .rghead{display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-bottom:.3rem}
 #screen-garden .rgconv .rghead .rgback{order:-1}
 #screen-garden .rgnote{font-size:.8rem; color:var(--ink-l); margin:.2rem 0 .5rem}
-#screen-garden .rgrow{display:grid; grid-template-columns:2.2rem 1fr auto auto; gap:.5rem; align-items:center}
+#screen-garden .rgrow{display:grid; grid-template-columns:2.2rem 1fr auto auto; gap:.5rem; align-items:center; cursor:pointer}
 #screen-garden .rgrow .rgv{font-size:.82rem; color:var(--ink-l); white-space:nowrap}
 #screen-garden .rgrow .acts{display:flex; gap:.3rem}
 html.mobile #screen-garden .rgrow{grid-template-columns:2rem 1fr; }
@@ -7926,6 +7926,11 @@ function endBookGame(){
 /* ---------- 更新情報 ----------
    新しいものを上に足していく。d は YYYY-MM-DD */
 const NEWS=[
+  { d:"2026-12-20", t:"薔薇ガチャ", items:[
+    "薔薇ガチャコインに変換したとき、すぐにコインの表示が増えず、カーソルを動かすまで変わらない不具合を直しました",
+    "変換する薔薇を、クリックして選べるようにしました",
+    "大連ガチャの演出が、途中で止まることがある不具合を直しました",
+  ]},
   { d:"2026-12-16", t:"日替わりのご褒美", items:[
     "12月17日から、日替わりのご褒美の種類が2つ増えます",
     "大木の育つ速さ: 最後まで遊ぶと、そのプレイで農園に届く時間は、すべての大木がイージー10倍・ノーマル15倍・ハード20倍で育ちます。難易度に対応した大木も、いつもの10倍ではなく、この倍率で育ちます",
@@ -12423,7 +12428,8 @@ function numJp(str,mode){
   return (neg?"-":"")+out.join("");
 }
 const numStr = s => { const m=(typeof S!=="undefined"&&S&&S.numMode)||0; return (m && numJp(s,m)) || BigInt(s).toLocaleString("ja-JP"); };
-const fmtNum=n=>{ const v=Math.floor(n); if(!((typeof S!=="undefined")&&S&&S.numMode) || Math.abs(v)<1e8 || !isFinite(v)) return v.toLocaleString("ja-JP"); try{ return numStr(BigInt(v).toString()); }catch(e){ return v.toLocaleString("ja-JP"); } };
+const fmtNum=n=>{ if(typeof n==="bigint") return ((typeof S!=="undefined")&&S&&S.numMode && (n>=100000000n||n<=-100000000n)) ? numStr(n.toString()) : n.toLocaleString("ja-JP");   // 大きな数のまま(薔薇ガチャコインへの変換など)
+  const v=Math.floor(n); if(!((typeof S!=="undefined")&&S&&S.numMode) || Math.abs(v)<1e8 || !isFinite(v)) return v.toLocaleString("ja-JP"); try{ return numStr(BigInt(v).toString()); }catch(e){ return v.toLocaleString("ja-JP"); } };
 /* 9000兆を超えても1の位まで数える(キー・薔薇ガチャコイン・種)。
    ふつうの数は9000兆を超えると細かい桁を持てず、小さい足し引きが丸めで消える。消えた分を S.xc[キー] に「端数」としてためておき、
    たまって本体の刻みを超えたら本体に移す。9000兆より小さいあいだは、端数はいつも 0(これまでと同じ) */
@@ -14275,11 +14281,11 @@ function megaCardShow(M,y,now){
   if(hit){ M.spotShown[y.id]=1; M.spotMax=ri; }
   if(MEGA_FULL.includes(M.fx) && M.fx!==5){
     const shelf=$("g-megaShelf");
-    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; shelf.firstElementChild.insertAdjacentHTML("afterend",`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`); }
+    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; const h=`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`, fc=shelf.firstElementChild; if(fc) fc.insertAdjacentHTML("afterend",h); else shelf.insertAdjacentHTML("afterbegin",h); }   // 棚が空でも止まらないように
   }
   if(M.fx>=11){
     const full=document.getElementById("g-megaFull"), shelf=null;
-    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; shelf.firstElementChild.insertAdjacentHTML("afterend",`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`); }   // ガチャの画面には、HR 以上の種類を並べる
+    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; const h=`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`, fc=shelf.firstElementChild; if(fc) fc.insertAdjacentHTML("afterend",h); else shelf.insertAdjacentHTML("afterbegin",h); }   // 棚が空でも止まらないように   // ガチャの画面には、HR 以上の種類を並べる
     if(!full) return false;
     const c=itemOf(y.id), col=RARITY[y.r].color, big=ri>=3, top=ri>=M.top2;
     const lab = big && full.querySelectorAll(".gfl").length<4 ? `<span class="gfl">${c.name}</span>` : "";
@@ -14333,7 +14339,7 @@ function megaCardShow(M,y,now){
     old.replaceWith(el);
   }else if(M.fx===5){   // 札の滝: HR 以上は上の棚に残り、ほかは流れ落ちる
     const fall=$("g-megaFall"), shelf=$("g-megaShelf"); if(!fall) return false;
-    if(ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; shelf.firstElementChild.insertAdjacentHTML("afterend",`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`); }   // 新しいものを左に
+    if(ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; const h=`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`, fc=shelf && shelf.firstElementChild; if(fc) fc.insertAdjacentHTML("afterend",h); else if(shelf) shelf.insertAdjacentHTML("afterbegin",h); }   // 新しいものを左に
     else{
       if(fall.childElementCount<MEGA_CAP(45)){   // 落ちている途中の札は消さない(多すぎるときは、新しい札を見せないだけ)
         const d=document.createElement("div"); d.className=`gcard ${y.r} gmdrop`; d.innerHTML=megaCardIn(y);
@@ -14870,6 +14876,7 @@ $("g-gachaBody").addEventListener("click",e=>{
   const b=e.target.closest && e.target.closest("[data-gm]"); if(b){ switchMachine(b.dataset.gm); return; }
   const v=e.target.closest && e.target.closest("[data-rgv]"); if(v){ rgView=v.dataset.rgv; sfx.tab(); renderGacha(); return; }
   const c=e.target.closest && e.target.closest("[data-cv]"); if(c){ const [i,n]=c.dataset.cv.split("|"); rgSel=+i; rgConvert(+i, n==="all"?Infinity:n[0]==="k"?-(+n.slice(1)):+n); return; }
+  const ri=e.target.closest && e.target.closest("[data-rgi]"); if(ri && +ri.dataset.rgi!==rgSel){ rgSel=+ri.dataset.rgi; sfx.tab(); renderGacha(); return; }   // 薔薇ガチャコインへの変換: 行をクリックして選ぶ
 });
 $("g-gachaHint").addEventListener("click",e=>{
   const m=e.target.closest("[data-gm]"); if(m){ switchMachine(m.dataset.gm); return; }
