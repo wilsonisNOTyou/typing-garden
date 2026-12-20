@@ -2879,7 +2879,7 @@ html.mobile #screen-garden .gacha.r .rgconvbtn{flex:0 0 100%; margin-bottom:0; w
 #screen-garden .rgconv .rghead{display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-bottom:.3rem}
 #screen-garden .rgconv .rghead .rgback{order:-1}
 #screen-garden .rgnote{font-size:.8rem; color:var(--ink-l); margin:.2rem 0 .5rem}
-#screen-garden .rgrow{display:grid; grid-template-columns:2.2rem 1fr auto auto; gap:.5rem; align-items:center}
+#screen-garden .rgrow{display:grid; grid-template-columns:2.2rem 1fr auto auto; gap:.5rem; align-items:center; cursor:pointer}
 #screen-garden .rgrow .rgv{font-size:.82rem; color:var(--ink-l); white-space:nowrap}
 #screen-garden .rgrow .acts{display:flex; gap:.3rem}
 html.mobile #screen-garden .rgrow{grid-template-columns:2rem 1fr; }
@@ -12423,7 +12423,8 @@ function numJp(str,mode){
   return (neg?"-":"")+out.join("");
 }
 const numStr = s => { const m=(typeof S!=="undefined"&&S&&S.numMode)||0; return (m && numJp(s,m)) || BigInt(s).toLocaleString("ja-JP"); };
-const fmtNum=n=>{ const v=Math.floor(n); if(!((typeof S!=="undefined")&&S&&S.numMode) || Math.abs(v)<1e8 || !isFinite(v)) return v.toLocaleString("ja-JP"); try{ return numStr(BigInt(v).toString()); }catch(e){ return v.toLocaleString("ja-JP"); } };
+const fmtNum=n=>{ if(typeof n==="bigint") return ((typeof S!=="undefined")&&S&&S.numMode && (n>=100000000n||n<=-100000000n)) ? numStr(n.toString()) : n.toLocaleString("ja-JP");   // 大きな数のまま(薔薇ガチャコインへの変換など)
+  const v=Math.floor(n); if(!((typeof S!=="undefined")&&S&&S.numMode) || Math.abs(v)<1e8 || !isFinite(v)) return v.toLocaleString("ja-JP"); try{ return numStr(BigInt(v).toString()); }catch(e){ return v.toLocaleString("ja-JP"); } };
 /* 9000兆を超えても1の位まで数える(キー・薔薇ガチャコイン・種)。
    ふつうの数は9000兆を超えると細かい桁を持てず、小さい足し引きが丸めで消える。消えた分を S.xc[キー] に「端数」としてためておき、
    たまって本体の刻みを超えたら本体に移す。9000兆より小さいあいだは、端数はいつも 0(これまでと同じ) */
@@ -14870,6 +14871,7 @@ $("g-gachaBody").addEventListener("click",e=>{
   const b=e.target.closest && e.target.closest("[data-gm]"); if(b){ switchMachine(b.dataset.gm); return; }
   const v=e.target.closest && e.target.closest("[data-rgv]"); if(v){ rgView=v.dataset.rgv; sfx.tab(); renderGacha(); return; }
   const c=e.target.closest && e.target.closest("[data-cv]"); if(c){ const [i,n]=c.dataset.cv.split("|"); rgSel=+i; rgConvert(+i, n==="all"?Infinity:n[0]==="k"?-(+n.slice(1)):+n); return; }
+  const ri=e.target.closest && e.target.closest("[data-rgi]"); if(ri && +ri.dataset.rgi!==rgSel){ rgSel=+ri.dataset.rgi; sfx.tab(); renderGacha(); return; }   // 薔薇ガチャコインへの変換: 行をクリックして選ぶ
 });
 $("g-gachaHint").addEventListener("click",e=>{
   const m=e.target.closest("[data-gm]"); if(m){ switchMachine(m.dataset.gm); return; }
