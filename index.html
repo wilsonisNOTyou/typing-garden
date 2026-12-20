@@ -14276,11 +14276,11 @@ function megaCardShow(M,y,now){
   if(hit){ M.spotShown[y.id]=1; M.spotMax=ri; }
   if(MEGA_FULL.includes(M.fx) && M.fx!==5){
     const shelf=$("g-megaShelf");
-    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; shelf.firstElementChild.insertAdjacentHTML("afterend",`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`); }
+    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; const h=`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`, fc=shelf.firstElementChild; if(fc) fc.insertAdjacentHTML("afterend",h); else shelf.insertAdjacentHTML("afterbegin",h); }   // 棚が空でも止まらないように
   }
   if(M.fx>=11){
     const full=document.getElementById("g-megaFull"), shelf=null;
-    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; shelf.firstElementChild.insertAdjacentHTML("afterend",`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`); }   // ガチャの画面には、HR 以上の種類を並べる
+    if(shelf && ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; const h=`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`, fc=shelf.firstElementChild; if(fc) fc.insertAdjacentHTML("afterend",h); else shelf.insertAdjacentHTML("afterbegin",h); }   // 棚が空でも止まらないように   // ガチャの画面には、HR 以上の種類を並べる
     if(!full) return false;
     const c=itemOf(y.id), col=RARITY[y.r].color, big=ri>=3, top=ri>=M.top2;
     const lab = big && full.querySelectorAll(".gfl").length<4 ? `<span class="gfl">${c.name}</span>` : "";
@@ -14334,7 +14334,7 @@ function megaCardShow(M,y,now){
     old.replaceWith(el);
   }else if(M.fx===5){   // 札の滝: HR 以上は上の棚に残り、ほかは流れ落ちる
     const fall=$("g-megaFall"), shelf=$("g-megaShelf"); if(!fall) return false;
-    if(ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; shelf.firstElementChild.insertAdjacentHTML("afterend",`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`); }   // 新しいものを左に
+    if(ri>=3 && !M.shelf[y.id]){ M.shelf[y.id]=1; const h=`<div class="gcard ${y.r} pop${up?" gmhit":""}">${megaCardIn(y)}</div>`, fc=shelf && shelf.firstElementChild; if(fc) fc.insertAdjacentHTML("afterend",h); else if(shelf) shelf.insertAdjacentHTML("afterbegin",h); }   // 新しいものを左に
     else{
       if(fall.childElementCount<MEGA_CAP(45)){   // 落ちている途中の札は消さない(多すぎるときは、新しい札を見せないだけ)
         const d=document.createElement("div"); d.className=`gcard ${y.r} gmdrop`; d.innerHTML=megaCardIn(y);
