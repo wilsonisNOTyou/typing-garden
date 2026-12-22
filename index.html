@@ -62,7 +62,7 @@
 /* 通貨「キー」のアイコン(小さなキーキャップ) */
 .kicon{display:inline-block; width:1em; height:.92em; border-radius:.2em; vertical-align:-.1em; margin-right:.15em;
   background:linear-gradient(180deg,#fbf8ee,#d6d0bd); box-shadow:0 .12em 0 #8f8a7a, inset 0 -.06em 0 rgba(0,0,0,.08); position:relative}
-.kicon::after{content:'K'; position:absolute; inset:0; display:grid; place-items:center; font:800 .55em/1 'M PLUS Rounded 1c',sans-serif; color:#4a5a4e}
+.kicon::after{content:'K'; position:absolute; inset:0; display:grid; place-items:center; font:800 .55em/1 "FluentEmojiGame",'M PLUS Rounded 1c',sans-serif; color:#4a5a4e}
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   background:var(--bg);
@@ -72,7 +72,7 @@ body{
     linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px) 0 0/44px 44px,
     radial-gradient(ellipse at 50% -10%, #24382a 0%, var(--bg) 60%);
   color:var(--ink);
-  font-family:'DotGothic16','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
+  font-family:"FluentEmojiGame",'DotGothic16','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;
   min-height:100vh;
   display:flex; align-items:center; justify-content:center;
   overflow-x:hidden;
@@ -291,7 +291,7 @@ body.dishtheme.dishsplit4:not(.garden):not(.washi){
 /* ---- TOEIC 英単語 ---- */
 /* TOEIC 英単語: 紺の単語カード(罫線のノート) */
 .diff-btn.toeic{
-  width:min(220px,90vw); font-family:Georgia,'Times New Roman','Hiragino Mincho ProN',serif;
+  width:min(220px,90vw); font-family:"FluentEmojiGame",Georgia,'Times New Roman','Hiragino Mincho ProN',serif;
   background:
     repeating-linear-gradient(180deg, transparent 0 14px, rgba(255,255,255,.07) 14px 15px),
     linear-gradient(90deg, rgba(255,120,120,.35) 0 2px, transparent 2px) 14px 0/100% 100% no-repeat,
@@ -299,7 +299,7 @@ body.dishtheme.dishsplit4:not(.garden):not(.washi){
   border:2px solid #16305f; box-shadow:0 4px 0 #0f2147;
 }
 .diff-btn.toeic .name{color:#fff; font-weight:700; letter-spacing:.04em; text-shadow:0 2px 0 rgba(10,20,50,.6)}
-.diff-btn.toeic .desc{color:#d6e4ff; font-family:system-ui,sans-serif}
+.diff-btn.toeic .desc{color:#d6e4ff; font-family:"FluentEmojiGame",system-ui,sans-serif}
 .diff-btn.toeic .kbd{color:#b8ceff}
 .diff-btn.toeic:hover,.diff-btn.toeic:focus-visible{border-color:#ffd84a}
 /* チャット: 掲示板のコルク */
@@ -332,8 +332,8 @@ body.dishtheme.dishsplit4:not(.garden):not(.washi){
 .tq-blank{display:inline-block; min-width:5.5em; border-bottom:2px solid #8fc2ff; margin:0 .15em}
 .tq-fillin{color:#7fdc8a; border-bottom:2px solid #7fdc8a; padding:0 .1em}
 .tq-ja{color:var(--steel); font-size:.9rem; min-height:1.2em; margin-top:.2rem}
-.tq-hw{font-family:Georgia,'Times New Roman',serif; color:#fff; font-weight:400; margin-right:.4rem}
-.tq-opt.en{font-family:Georgia,'Times New Roman',serif; font-size:1.05rem}
+.tq-hw{font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; color:#fff; font-weight:400; margin-right:.4rem}
+.tq-opt.en{font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; font-size:1.05rem}
 .tq-big{display:inline-block; font-size:2.6rem; color:var(--amber); font-weight:700; margin:.3rem 0}
 .tq-big small{font-size:1rem; color:var(--steel); font-weight:400; margin-left:.3rem}
 .tq-new{color:#7fdc8a}
@@ -375,35 +375,35 @@ html.mobile .tq-lv small{font-size:.68rem}
 @keyframes wbPeekGlow{50%{box-shadow:0 3px 0 #8a6400, 0 0 22px rgba(242,193,78,.75)}}
 @media (prefers-reduced-motion:reduce){ .game-esc #wbPeekBtn{animation:none} }
 .btn.tq-exb{font-size:.75rem; padding:.1rem .55rem; min-height:0; justify-self:end; align-self:center}
-.tq-ex{grid-column:1/-1; margin:.1rem 0 .3rem; padding:.45rem .7rem; border-left:3px solid var(--amber); background:rgba(255,255,255,.04); border-radius:4px; font-family:Georgia,'Times New Roman',serif; color:#e8e4da; font-size:.92rem; line-height:1.5}
+.tq-ex{grid-column:1/-1; margin:.1rem 0 .3rem; padding:.45rem .7rem; border-left:3px solid var(--amber); background:rgba(255,255,255,.04); border-radius:4px; font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; color:#e8e4da; font-size:.92rem; line-height:1.5}
 .tq-ex b{color:var(--amber)}
-.tq-fx{width:fit-content; max-width:100%; margin:.45rem auto .1rem; font-family:system-ui,sans-serif; font-size:.88rem; line-height:1.5; text-align:left}
+.tq-fx{width:fit-content; max-width:100%; margin:.45rem auto .1rem; font-family:"FluentEmojiGame",system-ui,sans-serif; font-size:.88rem; line-height:1.5; text-align:left}
 .tq-fxl{display:grid; gap:.15rem}
 .tq-fxr{display:flex; gap:.6rem; color:var(--steel)}
-.tq-fxr b{flex:none; min-width:7.5em; color:#e8e4da; font-family:Georgia,'Times New Roman',serif; font-weight:normal}
+.tq-fxr b{flex:none; min-width:7.5em; color:#e8e4da; font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; font-weight:normal}
 .tq-fxr.c b{color:#7fdc8a; font-weight:bold}
 .tq-fxr.c span{color:#cfe9d2}
 .tq-fxn{margin:0 0 .3rem; color:#ffe08a}
 .tq-opt{flex-wrap:wrap}
-.tq-fxn1{margin:.35rem auto 0; max-width:40rem; font-family:system-ui,sans-serif; font-size:.9rem}
-.tq-osub{flex-basis:100%; margin-left:2.2rem; font-family:system-ui,sans-serif; font-size:.8rem; color:var(--steel); line-height:1.3}
+.tq-fxn1{margin:.35rem auto 0; max-width:40rem; font-family:"FluentEmojiGame",system-ui,sans-serif; font-size:.9rem}
+.tq-osub{flex-basis:100%; margin-left:2.2rem; font-family:"FluentEmojiGame",system-ui,sans-serif; font-size:.8rem; color:var(--steel); line-height:1.3}
 .tq-opt.ok .tq-osub{color:#cfe9d2}
 .mtq-opt .tq-osub{margin-left:0; color:#cbbbe8}
 .tq-ex .tq-lq{display:block; color:#fff}
 .tq-fxl.ls .tq-fxr{display:block}
 .tq-fxl.ls .tq-fxr span{display:block; font-size:.82rem; margin-left:1.6em}
-.btn.tq-lrep{font-size:.8rem; padding:.2rem .7rem; min-height:0; margin-top:.4rem; font-family:system-ui,sans-serif}
+.btn.tq-lrep{font-size:.8rem; padding:.2rem .7rem; min-height:0; margin-top:.4rem; font-family:"FluentEmojiGame",system-ui,sans-serif}
 .tq-ex small{display:block; font-family:inherit; color:var(--steel); font-size:.82rem}
-.tq-res .tq-ex small,.tq-lrow .tq-ex small{font-family:system-ui,sans-serif}
+.tq-res .tq-ex small,.tq-lrow .tq-ex small{font-family:"FluentEmojiGame",system-ui,sans-serif}
 .tq-card{position:relative; background:linear-gradient(180deg,var(--panel-hi,#3a414d),var(--panel,#2a2f38)); border:2px solid var(--line); border-radius:12px; padding:1.4rem 1rem 1.2rem; min-height:16rem}
 .tq-pos{display:inline-block; font-size:.8rem; color:#cfe4ff; background:rgba(143,194,255,.15); border-radius:999px; padding:.05rem .7rem}
-.tq-word{font-size:clamp(2rem,7vw,3.2rem); font-family:Georgia,'Times New Roman',serif; color:#fff; letter-spacing:.03em; margin:.3rem 0 .6rem; overflow-wrap:anywhere}
+.tq-word{font-size:clamp(2rem,7vw,3.2rem); font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; color:#fff; letter-spacing:.03em; margin:.3rem 0 .6rem; overflow-wrap:anywhere}
 .tq-bar{height:6px; border-radius:3px; background:rgba(255,255,255,.1); overflow:hidden; max-width:420px; margin:0 auto .7rem}
 .tq-bar i{display:block; height:100%; width:100%; background:#8fc2ff; transform-origin:left}
 .tq-mean{min-height:2.2em; color:var(--ink); font-size:1.05rem; line-height:1.7}
 .tq-mean .rd{color:var(--steel); font-size:.85em}
 .tq-mean.wait{color:var(--steel); font-size:.9rem}
-.tq-typed{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:1.4rem; letter-spacing:.06em; min-height:1.6em; margin-top:.4rem}
+.tq-typed{font-family:"FluentEmojiGame",ui-monospace,Menlo,Consolas,monospace; font-size:1.4rem; letter-spacing:.06em; min-height:1.6em; margin-top:.4rem}
 .tq-typed .done{color:var(--amber)}
 .tq-typed .rest{color:#6b7484}
 .tq-caret{animation:tqCaret 1s steps(1) infinite}
@@ -444,12 +444,12 @@ html.mobile .tq-lv small{font-size:.68rem}
 .tq-slow{display:inline-flex; align-items:center; gap:.4rem; color:var(--steel); font-size:.9rem; cursor:pointer; margin-bottom:.4rem}
 .tq-slow[hidden]{display:none}
 .tq-opts.three{grid-template-columns:repeat(3,1fr)}
-.tq-opt.tq-lo{flex-wrap:wrap; align-content:flex-start; font-family:Georgia,'Times New Roman',serif}
+.tq-opt.tq-lo{flex-wrap:wrap; align-content:flex-start; font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif}
 .tq-opt.tq-lo .tx{flex:1 1 60%; min-width:0}
-.tq-opt.tq-lo .tq-lk{flex-basis:100%; font-family:system-ui,sans-serif; font-size:.72rem; color:var(--steel)}
+.tq-opt.tq-lo .tq-lk{flex-basis:100%; font-family:"FluentEmojiGame",system-ui,sans-serif; font-size:.72rem; color:var(--steel)}
 .tq-opt.hl{outline:2px solid #8fc2ff; outline-offset:1px}
 .tq-lexp{text-align:left; max-width:640px; margin:0 auto; font-size:.95rem}
-.tq-lexp .tq-lq{font-family:Georgia,'Times New Roman',serif; color:#fff; font-size:1.15rem}
+.tq-lexp .tq-lq{font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; color:#fff; font-size:1.15rem}
 .tq-lexp .tq-lja{color:var(--steel)}
 .tq-lexp ul{margin:.3rem 0 0; padding-left:1.2rem}
 .tq-lexp li.c{color:#7fdc8a}
@@ -458,7 +458,7 @@ html.mobile .tq-opt.tq-lo .tq-lk{display:none}
 .tq-fb.ng{color:#ff8a7a}
 .tq-res{list-style:none; padding:0; margin:1rem auto; max-width:620px; text-align:left}
 .tq-res li{display:grid; grid-template-columns:1.8rem 9rem 1fr auto; gap:.5rem; padding:.45rem .3rem; border-bottom:1px dashed var(--line); align-items:baseline}
-.tq-res .w{font-family:Georgia,'Times New Roman',serif; color:#fff}
+.tq-res .w{font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; color:#fff}
 .tq-res .m{color:var(--steel); font-size:.9rem}
 .tq-res .mk{text-align:center}
 .tq-ltabs{display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap; margin-bottom:.6rem}
@@ -478,7 +478,7 @@ html.mobile .tq-opt.tq-lo .tq-lk{display:none}
 .tq-revja{font-size:.9em}
 .tq-lbody{max-height:60vh; overflow:auto; text-align:left; border:1px solid var(--line); border-radius:8px; padding:.3rem .6rem}
 .tq-lrow{display:grid; grid-template-columns:8.5rem 1fr auto auto auto auto; gap:.5rem; padding:.35rem 0; border-bottom:1px dashed var(--line); font-size:.9rem; align-items:baseline}
-.tq-lrow .w{font-family:Georgia,'Times New Roman',serif; color:#fff}
+.tq-lrow .w{font-family:"FluentEmojiGame",Georgia,'Times New Roman',serif; color:#fff}
 .tq-lrow .m{color:var(--steel)}
 .tq-lrow .st{text-align:right; font-size:.8rem; white-space:nowrap}
 .tq-lrow .st.good{color:#7fdc8a}
@@ -523,7 +523,7 @@ body.dishglass:not(.garden):not(.washi) :is(.btn,.diff-btn:not(.poem),.word-pane
 #rosePetals b{position:absolute; top:-30px; width:var(--s); height:calc(var(--s)*.78); background:var(--c); border-radius:80% 0 80% 0; opacity:.6; animation:rpFall linear infinite}
 @keyframes rpFall{to{transform:translate(var(--x),112vh) rotate(var(--r))}}
 .word-panel.bara #wordText{animation:baraWob 1.6s ease-in-out infinite}
-.word-panel.quiz #wordText{font-family:Georgia,serif; letter-spacing:.02em}
+.word-panel.quiz #wordText{font-family:"FluentEmojiGame",Georgia,serif; letter-spacing:.02em}
 .word-panel.quiz #romaji{display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem .8rem; font-size:1rem; letter-spacing:0}
 .word-panel.quiz #romaji .bq{padding:.2rem .6rem; border:1px solid rgba(255,255,255,.35); border-radius:8px}
 .word-panel.quiz #romaji .bq b{margin-right:.4rem; color:#ffd84a}
@@ -797,7 +797,7 @@ body.xmas-play #screen-game .plate{background:linear-gradient(90deg,transparent 
 #wordQ .wq-wait{display:block; font-size:.8rem; color:var(--steel); margin-top:.2rem}
 #wordPanel.wbhide #wordText, #wordPanel.wbhide #wordKana, #wordPanel.wbhide #romaji .rest{visibility:hidden}
 #wordKana{font-size:1rem; color:var(--steel); margin-bottom:.9rem; min-height:1.2em}
-#romaji{font-size:clamp(1.1rem,3.5vw,1.5rem); letter-spacing:.14em; font-family:'DotGothic16',monospace; min-height:1.3em}
+#romaji{font-size:clamp(1.1rem,3.5vw,1.5rem); letter-spacing:.14em; font-family:"FluentEmojiGame",'DotGothic16',monospace; min-height:1.3em}
 #romaji .done{color:var(--ok)}
 #romaji .rest{color:#7f8a9b}
 .word-panel.shake{animation:shake .18s}
@@ -825,7 +825,7 @@ body.xmas-play #screen-game .plate{background:linear-gradient(90deg,transparent 
 }
 .screw .cap{
   position:absolute; inset:0; border-radius:9px; display:grid; place-items:center;
-  font-family:'M PLUS Rounded 1c',sans-serif; font-weight:800; font-size:clamp(.8rem,2.2vw,1.1rem); color:#3a4a3e;
+  font-family:"FluentEmojiGame",'M PLUS Rounded 1c',sans-serif; font-weight:800; font-size:clamp(.8rem,2.2vw,1.1rem); color:#3a4a3e;
   background:linear-gradient(180deg,#fbf8ee,#d9d3c1);
   box-shadow:0 4px 0 #8f8a7a, 0 6px 8px rgba(0,0,0,.4), inset 0 -3px 0 rgba(0,0,0,.07);
   transform:translateY(-4px);
@@ -1023,7 +1023,7 @@ body.mtb #screen-game .game-esc{display:flex; gap:.6rem; justify-content:center}
 .mtq-sent{font-size:clamp(1.05rem,3.4vw,1.35rem); line-height:1.7; color:#fff; margin:.4rem 0 .1rem; text-align:left}
 .mtq-blank{display:inline-block; min-width:5em; border-bottom:2px solid #4ee6ff; margin:0 .2em}
 .mtq-blank.on{min-width:0; color:#6dff9a; border-color:#6dff9a; padding:0 .2em}
-.mtq-opt.en .tx{font-family:Georgia,"Times New Roman",serif; font-size:1.1rem; letter-spacing:.02em}
+.mtq-opt.en .tx{font-family:"FluentEmojiGame",Georgia,"Times New Roman",serif; font-size:1.1rem; letter-spacing:.02em}
 .mtq-opt{display:flex; flex-direction:column; align-items:flex-start; gap:.25rem; text-align:left; padding:.6rem .8rem; min-height:3.4rem; border-radius:10px; background:rgba(20,12,44,.85); border:1px solid rgba(160,110,255,.55); color:#f0e8ff; transition:filter .4s, opacity .3s}
 .mtq-opt .no{display:inline-block; min-width:1.4rem; padding:0 .3rem; border-radius:4px; background:#4ee6ff; color:#07060f; font-weight:bold; font-size:.8rem; text-align:center}
 .mtq-opt .tx{font-size:1rem; line-height:1.4}
@@ -1042,7 +1042,7 @@ body.mtb #screen-game .game-esc{display:flex; gap:.6rem; justify-content:center}
 .mtq-tag.atk{background:rgba(255,90,122,.2); border:1px solid #ff5a7a; color:#ffb3c2}
 .mtq-tag.box{background:rgba(255,210,74,.12); border:1px dashed #ffd24a; color:#ffe9a8}
 .mtq-tag.me{background:rgba(255,210,74,.15); border:1px solid #ffd24a; color:#ffe9a8}
-.mtq-typed{font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.5rem,5vw,2rem); min-height:2.4rem; margin:.4rem 0 .2rem; color:#4ee6ff; letter-spacing:.04em}
+.mtq-typed{font-family:"FluentEmojiGame",Georgia,"Times New Roman",serif; font-size:clamp(1.5rem,5vw,2rem); min-height:2.4rem; margin:.4rem 0 .2rem; color:#4ee6ff; letter-spacing:.04em}
 .mtq-typed .done{color:#4ee6ff; text-shadow:0 0 10px rgba(78,230,255,.6)}
 .mtq-hint{color:#b8a8ff; font-size:.82rem; margin:.2rem 0 .4rem}
 .mtq-hint b{color:#ffd24a}
@@ -1092,7 +1092,7 @@ body.mtb .mt-row{padding:.18rem .55rem}
 #screen-result.mtr .mt-result{margin-top:.2rem}
 .mt-review{margin:1.4rem auto 0; max-width:620px}
 .mt-review h3{color:#ffd24a; letter-spacing:.15em; font-weight:400; text-align:center; margin:0}
-.mt-review .mtr-f{display:block; font-family:system-ui,sans-serif; font-size:.7rem; color:#8a7ab8}
+.mt-review .mtr-f{display:block; font-family:"FluentEmojiGame",system-ui,sans-serif; font-size:.7rem; color:#8a7ab8}
 /* 待合室: ボタンはいつも見えるところに。遊び方は中でスクロール */
 .mt-panel{display:flex; flex-direction:column; max-height:calc(100vh - 1.5rem); overflow:hidden}
 .mt-panel #mtBody{flex:1 1 auto; min-height:0; overflow:auto}
@@ -1262,7 +1262,7 @@ html.mobile #screen-garden .wcmini{right:.5rem; bottom:max(.5rem, env(safe-area-
 .peekbar{position:fixed; left:0; right:0; top:0; z-index:9999; padding:.45rem 1rem; text-align:center; font-size:.9rem; color:#1a1408; background:#ffd24a; box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .peekbar .btn{margin-left:.6rem; padding:.15rem .8rem; font-size:.85rem}
 .peekbar.cover{bottom:0; display:flex; align-items:center; justify-content:center; font-size:1.1rem; background:rgba(20,16,8,.92); color:#ffe08a}
-#asInfo .as-code{margin:.6rem auto; width:fit-content; padding:.4rem 1.2rem; border:2px dashed var(--amber,#f5b942); border-radius:10px; font-size:1.5rem; letter-spacing:.18em; font-family:monospace; color:var(--amber,#f5b942); user-select:text}
+#asInfo .as-code{margin:.6rem auto; width:fit-content; padding:.4rem 1.2rem; border:2px dashed var(--amber,#f5b942); border-radius:10px; font-size:1.5rem; letter-spacing:.18em; font-family:"FluentEmojiGame",monospace; color:var(--amber,#f5b942); user-select:text}
 /* 小窓を開いているあいだは、うしろの画面をスクロールさせない。中の一覧の端まで来ても、うしろへ回さない(二重スクロールにしない) */
 html:has(.bk-modal.open), html:has(#screen-garden .modal.open){overflow:hidden}
 html:has(.bk-modal.open) body, html:has(#screen-garden .modal.open) body{overflow:hidden}
@@ -1280,7 +1280,7 @@ html:has(.bk-modal.open) body, html:has(#screen-garden .modal.open) body{overflo
 .bk-code{
   width:100%; height:5.5rem; resize:vertical; background:#0d0f13; color:#c9d2de;
   border:2px solid var(--line); border-radius:6px; padding:.5rem; font-size:.72rem;
-  font-family:ui-monospace,Menlo,Consolas,monospace; user-select:text;
+  font-family:"FluentEmojiGame",ui-monospace,Menlo,Consolas,monospace; user-select:text;
 }
 .bk-code:focus{outline:none; border-color:var(--amber)}
 .bk-foot{display:flex; align-items:center; justify-content:space-between; gap:.8rem; margin-top:.5rem}
@@ -1288,11 +1288,11 @@ html:has(.bk-modal.open) body, html:has(#screen-garden .modal.open) body{overflo
 .bk-note{color:var(--steel); font-size:.85rem}
 .bk-codein{
   background:#0d0f13; color:var(--ink); border:2px solid var(--line); border-radius:6px;
-  padding:.45rem .7rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9rem;
+  padding:.45rem .7rem; font-family:"FluentEmojiGame",ui-monospace,Menlo,Consolas,monospace; font-size:.9rem;
   letter-spacing:.1em; width:min(260px,70vw); text-transform:uppercase; user-select:text;
 }
 .bk-codein:focus{outline:none; border-color:var(--amber)}
-#bkSyncState b{color:var(--amber); font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.08em}
+#bkSyncState b{color:var(--amber); font-family:"FluentEmojiGame",ui-monospace,Menlo,Consolas,monospace; letter-spacing:.08em}
 #bkSyncState.ro{color:#ffb38a}
 .bk-backups{display:flex; flex-direction:column; gap:.3rem; margin-top:.4rem; color:var(--steel); font-size:.85rem}
 .bk-backups .bk-bkitem{text-align:left; padding:.4rem .8rem; font-size:.82rem}
@@ -1508,7 +1508,7 @@ body.os4 .hud b#score{color:#ff7a3c; text-shadow:0 0 18px rgba(255,90,40,.65)}
 @keyframes tutpulse{0%,100%{box-shadow:0 0 0 4px rgba(255,215,94,.25), 0 0 18px rgba(255,215,94,.55)}50%{box-shadow:0 0 0 8px rgba(255,215,94,.15), 0 0 30px rgba(255,215,94,.85)}}
 #tutBubble{position:fixed; display:none; z-index:71; width:min(380px,calc(100vw - 16px)); text-align:left;
   background:#fffaf0; color:#2f2a1f; border:3px solid #c79100; border-radius:12px; padding:.7rem .9rem .75rem;
-  box-shadow:0 6px 0 #8a6a10, 0 12px 30px rgba(0,0,0,.45); font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif}
+  box-shadow:0 6px 0 #8a6a10, 0 12px 30px rgba(0,0,0,.45); font-family:"FluentEmojiGame",'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif}
 #tutStep{font-size:.72rem; font-weight:800; color:#a8801c; letter-spacing:.08em; margin-bottom:.25rem}
 #tutText{font-size:.95rem; font-weight:700; line-height:1.65; white-space:pre-line}
 #tutActs{display:flex; gap:.4rem; justify-content:flex-end; margin-top:.55rem; flex-wrap:wrap}
@@ -1599,7 +1599,7 @@ html.mobile #screen-books{--bw:88px; --bh:122px; --bg:18px}
 .wb-bart svg{width:100%; height:100%; display:block}
 .wb-dcover .wb-bart{width:44px; height:44px}
 .wb-dcover .wb-bic{font-size:1.7rem}
-.wb-bic{font-size:1.9rem; line-height:1.1; color:hsl(var(--h) 70% 82%); font-family:serif; text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.wb-bic{font-size:1.9rem; line-height:1.1; color:hsl(var(--h) 70% 82%); font-family:"FluentEmojiGame",serif; text-shadow:0 1px 0 rgba(0,0,0,.4)}
 .wb-bt{font-weight:400; font-size:.74rem; line-height:1.3; color:#f4ecd8; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; word-break:break-all}
 .wb-cover small{margin-top:auto; font-size:.66rem; color:hsl(var(--h) 30% 78%)}
 .wb-band{position:absolute; left:14px; right:6px; bottom:5px; height:5px; border-radius:3px; background:rgba(0,0,0,.4)}
@@ -1613,7 +1613,7 @@ html.mobile #screen-books{--bw:88px; --bh:122px; --bg:18px}
 .wb-detail{position:sticky; top:env(safe-area-inset-top,0px); z-index:5; width:min(680px,100%); margin:0 auto; display:flex; gap:.9rem; padding:.8rem .9rem; text-align:left;
   background:linear-gradient(135deg, #1b211d, #141915); border:1px solid hsl(var(--h) 45% 45% / .7); border-radius:10px; box-shadow:0 6px 16px rgba(0,0,0,.5)}
 .wb-dcover{flex:0 0 auto; width:58px; height:80px; border-radius:3px 6px 6px 3px; display:flex; align-items:center; justify-content:center; background:linear-gradient(100deg, hsl(var(--h) 38% 24%) 0 10%, hsl(var(--h) 46% 34%) 12%, hsl(var(--h) 46% 28%)); box-shadow:inset 3px 0 0 rgba(255,255,255,.12), 2px 3px 6px rgba(0,0,0,.5)}
-.wb-dcover span{font-size:1.7rem; font-family:serif; color:hsl(var(--h) 70% 82%)}
+.wb-dcover span{font-size:1.7rem; font-family:"FluentEmojiGame",serif; color:hsl(var(--h) 70% 82%)}
 .wb-dinfo{flex:1; min-width:0; display:flex; flex-direction:column; gap:.3rem}
 .wb-dname{font-weight:400; color:var(--ink); font-size:1.05rem}
 .wb-dtag{margin-left:.5rem; font-size:.7rem; color:var(--amber); border:1px solid var(--amber); border-radius:999px; padding:0 .45rem; vertical-align:middle}
@@ -1736,7 +1736,7 @@ html.mobile .fb-text{font-size:16px !important}
 
 /* ---- キーボード農園のボタン(黄緑)・ランキングの農園タブ ---- */
 .diff-btn.garden{
-  font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;
+  font-family:"FluentEmojiGame",'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;
   width:min(220px,90vw); color:#2f2a1f;
   background:
     repeating-linear-gradient(180deg, rgba(0,0,0,.1) 0 3px, transparent 3px 11px),
@@ -1747,7 +1747,7 @@ html.mobile .fb-text{font-size:16px !important}
 .diff-btn.garden .desc{color:#253316}
 .diff-btn.garden .kbd{color:#e8f3d0}
 .diff-btn.garden:hover,.diff-btn.garden:focus-visible{border-color:#f4c542}
-.rank-tabs .btn.gtab{font-family:'M PLUS Rounded 1c',sans-serif; font-weight:700}
+.rank-tabs .btn.gtab{font-family:"FluentEmojiGame",'M PLUS Rounded 1c',sans-serif; font-weight:700}
 .rank-tabs .btn.gtab.active{color:#1f2a10; background:linear-gradient(180deg,#b9dc7c,#8fbf5a); border-color:#5f8f32}
 
 /* =====================================================
@@ -1760,7 +1760,7 @@ body.garden{
   align-items:flex-start;
 }
 body.garden #app{width:min(960px,96vw); padding:1.2rem 0 2rem}
-#screen-garden{text-align:left; color:#2f2a1f; font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;}
+#screen-garden{text-align:left; color:#2f2a1f; font-family:"FluentEmojiGame",'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;}
 #screen-garden.active{animation:g-fade .25s ease}
 @keyframes g-fade{from{opacity:0}to{opacity:1}}
 #screen-garden{
@@ -2013,7 +2013,7 @@ html:not(.mobile) #screen-garden:has(.modal.open) .toast{font-size:.78rem; paddi
 #screen-garden .pfoot{display:flex; justify-content:space-between; align-items:center; margin-top:.9rem; gap:.6rem; flex-wrap:wrap}
 #screen-garden .pfoot .note{color:var(--ink-l); font-size:.82rem}
 #screen-garden textarea.code{
-  width:100%; height:6.5rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.75rem;
+  width:100%; height:6.5rem; font-family:"FluentEmojiGame",ui-monospace,Menlo,Consolas,monospace; font-size:.75rem;
   border:2px solid #d9ccb0; border-radius:8px; padding:.5rem; resize:vertical; background:#fff; color:var(--ink);
   user-select:text;
 }
@@ -2408,7 +2408,7 @@ html:not(.mobile) #screen-garden:has(.modal.open) .toast{font-size:.78rem; paddi
 .gmfull .gfi svg{width:1.8rem; height:1.8rem}
 .gmfull .big .gfi{font-size:2.6rem} .gmfull .big .gfi svg{width:2.9rem; height:2.9rem}
 .gmfull .top .gfi{font-size:3.4rem; filter:drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 4px #fff)} .gmfull .top .gfi svg{width:3.8rem; height:3.8rem}
-.gmfull .gfl{position:absolute; left:50%; top:100%; transform:translateX(-50%); white-space:nowrap; font:800 .8rem/1.2 sans-serif; color:#fff; padding:.1rem .45rem; border-radius:99px; background:var(--c); box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.gmfull .gfl{position:absolute; left:50%; top:100%; transform:translateX(-50%); white-space:nowrap; font:800 .8rem/1.2 "FluentEmojiGame",sans-serif; color:#fff; padding:.1rem .45rem; border-radius:99px; background:var(--c); box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .gmfull .gfr{position:absolute; top:-4rem; animation:g-frain linear forwards}
 .gmfull .gfr.big .gfi{filter:drop-shadow(0 0 8px var(--c))}
 @keyframes g-frain{to{transform:translateY(115vh) rotate(var(--rot))}}
@@ -2428,7 +2428,7 @@ html:not(.mobile) #screen-garden:has(.modal.open) .toast{font-size:.78rem; paddi
 @keyframes g-swimr{to{transform:translateX(-124vw)}}
 @keyframes g-wave{from{transform:translateY(-.6rem) rotate(-6deg)}to{transform:translateY(.6rem) rotate(6deg)}}
 .gmfull .gstp{position:absolute; width:4.4rem; height:4.4rem; margin:-2.2rem 0 0 -2.2rem; border-radius:50%; border:3px solid var(--c); background:rgba(255,255,255,.82); display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(var(--rot)); box-shadow:inset 0 0 0 3px rgba(255,255,255,.9), inset 0 0 0 5px var(--c); animation:g-stamp .2s cubic-bezier(.3,1.6,.5,1) both}
-.gmfull .gstp .gst{font:900 .6rem/1 sans-serif; color:var(--c); margin-top:.1rem}
+.gmfull .gstp .gst{font:900 .6rem/1 "FluentEmojiGame",sans-serif; color:var(--c); margin-top:.1rem}
 .gmfull .gstp.big{width:6rem; height:6rem; margin:-3rem 0 0 -3rem; border-width:4px}
 .gmfull .gstp.top{width:7.4rem; height:7.4rem; margin:-3.7rem 0 0 -3.7rem; box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 6px var(--c), 0 0 24px 6px var(--c)}
 @keyframes g-stamp{0%{transform:scale(2.6) rotate(var(--rot)); opacity:0}100%{transform:scale(1) rotate(var(--rot)); opacity:1}}
@@ -3420,6 +3420,21 @@ html:not(.mobile) #screen-garden.haslog:has(.modal.open) #g-toasts{top:14px}
 .glog-cat kbd{font:inherit; font-size:.7rem; padding:0 .3rem; border-radius:4px; background:#e8dcc4; color:#6a5438}
 .glog-note{margin-top:.5rem; font-size:.72rem; font-weight:400; color:#8a7058}
 </style>
+<script>
+/* 絵文字の絵: Microsoft の Fluent Emoji(MIT License, Copyright (c) Microsoft Corporation)を絵文字フォントにしたもの。
+   どの端末でも同じ絵にする。読めないブラウザでは端末の絵文字のまま */
+(function(){ if(!window.FontFace||!document.fonts) return;
+  const R="U+200D,U+FE0F,U+203C-3299,U+1F000-1FAFF";
+  const tryF=u=>{ const f=new FontFace("FluentEmojiGame",`url(${u})`,{unicodeRange:R});
+    return f.load().then(()=>{ document.fonts.add(f);
+      const c=document.createElement("canvas"); c.width=c.height=32; const x=c.getContext("2d");
+      x.font='24px "FluentEmojiGame"'; x.textBaseline="top"; x.fillText("\u{1F955}",0,2);
+      const d=x.getImageData(0,0,32,32).data;
+      for(let i=0;i<d.length;i+=4){ if(d[i+3]>100 && Math.abs(d[i]-d[i+2])>60) return true; }
+      document.fonts.delete(f); return false; }).catch(()=>false); };
+  tryF("fe-emoji-sbix.ttf").then(ok=>ok||tryF("fe-emoji-cbdt.ttf"));
+})();
+</script>
 </head>
 <body>
 <div id="app">
