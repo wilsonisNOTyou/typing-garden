@@ -11765,15 +11765,20 @@ function tick(now=Date.now()){
   if(window.PEEK){ S.lastTick=now; return; }   // 見るだけモード: 時間は進めない(本人が最後に保存した時点のまま見る)
   const last=S.lastTick;
   if(now>last){
-    withReal(()=>tickFields(last,now));     // 練習用の畑の間も、本当の畑の時間を進める
-    if(realFields) tickFields(last,now);
+    // 薔薇の案山子は、庭の画面を開いているあいだだけ効く。読み込む前・閉じていたあいだの長い時間には効かせない
+    // (前は、庭を開いたまま読み込むと留守の時間ぜんぶに効き、薔薇農家が何万回も咲かせて画面が固まっていた)
+    const mid = now-last>RSK_RECENT ? now-RSK_RECENT : last;
+    if(mid>last){ withReal(()=>tickFields(last,mid,true)); if(realFields) tickFields(last,mid,true); }
+    withReal(()=>tickFields(mid,now));     // 練習用の畑の間も、本当の畑の時間を進める
+    if(realFields) tickFields(mid,now);
   }
   S.lastTick=now;
 }
-function tickFields(last,now){
+const RSK_RECENT = 60000;   // 薔薇の案山子が効くのは、直前のこの時間まで(タブが裏にあって1分おきにしか進まないときも、ふつうに効く長さ)
+function tickFields(last,now,noRsk){
   {
     const dt=now-last;
-    const open=document.body.classList.contains("garden");   // 薔薇の案山子は、庭の画面を開いているあいだだけ効く
+    const open=!noRsk && document.body.classList.contains("garden");   // 薔薇の案山子は、庭の画面を開いているあいだだけ効く
     S.fields.forEach((f,fi)=>{
       const cov=covered(fi), g3s=gsprSet(fi), rb = open && f[POST].obj==="rsk" ? RSK_RATE : 0;
       for(const k of KEYS){
