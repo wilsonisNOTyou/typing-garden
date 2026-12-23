@@ -5165,7 +5165,7 @@ function completeChunk(romaji){
 }
 /* 「っ」「ん」の見せ方(次の文字で決まる) */
 const sokuShow = i => { const nf=(chunks[i+1].alts[0]||"x")[0]; return VOWEL_N_Y.has(nf) ? chunks[i].alts.find(a=>a.length>1) : nf; };
-const nnShow = i => { const nc=chunks[i+1]; return nc && nc.alts.some(a=>!VOWEL_N_Y.has(a[0])) ? "n" : "nn"; };
+const nnShow = i => { const nc=chunks[i+1], f=nc && nc.alts[0][0]; return f && !VOWEL_N_Y.has(f) && !/[A-Z]/.test(f) ? "n" : "nn"; };   // 次の文字の、見せる打ち方で決める(「う」は wu もあるが u と見せるので nn。大文字の前も nn)
 /* 残りローマ字の表示用文字列 */
 function remainingRomaji(){
   let s="";
